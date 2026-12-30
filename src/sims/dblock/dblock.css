@@ -153,10 +153,8 @@
 :root[data-surface="phone"] .dblock-bench-dock .dblock-stock-choices .bottle{
   min-height:44px;scroll-snap-align:none;
 }
-.dblock-bench-dock{--group-real-body-padding-bottom:28px}
 .dblock-bench-dock .dblock-notebook-reading .log{max-height:none;overflow:visible}
 @media(orientation:landscape) and (max-height:500px){
-  .dblock-bench-dock{--group-real-body-padding-bottom:max(4px,calc(20px - env(safe-area-inset-bottom,0px)))}
   :root[data-surface="phone"] .dblock-bench-dock .shelf-list{padding-bottom:6px}
 }
 @media (prefers-reduced-motion:no-preference){

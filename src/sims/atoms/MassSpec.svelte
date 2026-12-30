@@ -97,7 +97,7 @@
       </div>
     </div>
 
-    <Carousel newDesignPhoneLab noun="samples" listClass="picker" role="group" aria-label="Choose a sample">
+    <Carousel newDesignPhoneLab optionStrip noun="samples" listClass="picker" role="group" aria-label="Choose a sample">
       {#each SAMPLES as s (s.id)}
         <button type="button" class="chip" class:on={!prefs.custom && prefs.sample === s.id} aria-pressed={!prefs.custom && prefs.sample === s.id}
           onclick={() => { prefs.custom = false; prefs.sample = s.id; }}>

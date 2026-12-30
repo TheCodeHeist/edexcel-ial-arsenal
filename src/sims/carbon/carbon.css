@@ -469,11 +469,7 @@
 :root[data-surface="phone"][data-ui="flat"].docked body.sim[data-tool="carbon-alchemy"] .canvas{
   padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));overflow:visible;
 }
-.carbon-dock{--group-real-body-padding-bottom:28px}
 .carbon-drawer-tip{margin:0 14px 10px;color:var(--muted);font-size:12px;text-align:center}
-@media(orientation:landscape) and (max-height:500px){
-  .carbon-dock{--group-real-body-padding-bottom:max(4px,calc(20px - env(safe-area-inset-bottom,0px)))}
-}
 /* Display the neutral shared segments independently of the chemistry
    conditions; compact binary switches keep their visible active state. */
 .bench-reset-slot{display:contents}

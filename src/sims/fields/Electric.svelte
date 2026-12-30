@@ -165,7 +165,7 @@
       </div>
     </div>
 
-    <Carousel newDesignPhoneLab noun="charge arrangements" listClass="picker" role="group" aria-label="Choose charge arrangement">
+    <Carousel newDesignPhoneLab optionStrip noun="charge arrangements" listClass="picker" role="group" aria-label="Choose charge arrangement">
       {#each ELECTRIC_PRESETS as p (p.id)}
         <button type="button" class="chip" class:on={!custom && prefs.preset === p.id} aria-pressed={!custom && prefs.preset === p.id} onclick={() => { custom = null; prefs.preset = p.id; syncedKey = ''; }}>{p.name}</button>
       {/each}

@@ -164,7 +164,7 @@
   <aside class="side">
     <section class="panel" aria-label="Reaction presets and custom sliders">
       <div class="ph"><h2>Four sign quadrants</h2></div>
-      <Carousel newDesignPhoneLab noun="reactions" listClass="picker" role="group" aria-label="Choose a reaction">
+      <Carousel newDesignPhoneLab optionStrip noun="reactions" listClass="picker" role="group" aria-label="Choose a reaction">
         {#each FEAS_PRESETS as p (p.id)}
           <button type="button" class="chip" class:on={!prefs.custom && prefs.preset === p.id} aria-pressed={phoneBeta && !off ? !prefs.custom && prefs.preset === p.id : undefined} onclick={() => pickPreset(p.id)}>{p.name}</button>
         {/each}

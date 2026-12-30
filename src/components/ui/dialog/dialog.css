@@ -109,3 +109,13 @@ button.ui-notch:focus-visible{outline:2px solid var(--accent);outline-offset:1px
   display:grid;place-items:end center;pointer-events:none;z-index:var(--z-sheet)
 }
 :root[data-ui="flat"][data-surface="phone"] .ui-dialog[data-exit-visual] *{pointer-events:none}
+
+/* A phone content-edge pull belongs to its sheet, not a bouncing scroll body.
+   Native scrolling remains in charge everywhere between the two edges. */
+:root[data-surface="phone"][data-ui="flat"] :is(.ui-dialog-body,.ui-persistent-body,.group-pane,.ui-popover[data-sheet]),
+:root[data-surface="phone"][data-ui="flat"] :is(.ui-dialog-box,.ui-popover[data-sheet],[data-sheet]) [data-sheet-scroll] {
+  overscroll-behavior-y:none;
+}
+:root[data-surface="phone"][data-ui="flat"] :is(.ui-dialog-box,.ui-popover[data-sheet],[data-sheet]) {
+  --sheet-safe-top:env(safe-area-inset-top,0px);
+}

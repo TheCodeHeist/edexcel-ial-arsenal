@@ -176,7 +176,7 @@
   </Popover.Trigger>
 
   <Popover.Content class="perf-pop" label="Settings and accessibility" align="end" gap={10}>
-    <div class="perf-settings-scroll">{#if p && t && a}{@render settings(p, t, a)}{/if}</div>
+    <div class="perf-settings-scroll" data-sheet-scroll>{#if p && t && a}{@render settings(p, t, a)}{/if}</div>
   </Popover.Content>
   </Popover.Root>
 </div>

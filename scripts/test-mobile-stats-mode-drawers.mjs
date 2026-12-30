@@ -31,7 +31,7 @@ function lab(page) {
   const main = page.locator(mainSelector);
   const stage = main.locator('.stage');
   const shell = page.locator('.ui-persistent');
-  const dock = shell.locator('.ui-persistent-launcher');
+  const dock = page.locator('.ui-persistent-launcher');
   const body = shell.locator('.ui-persistent-body');
   const notch = shell.locator('.ui-notch');
   const settled = async expanded => {

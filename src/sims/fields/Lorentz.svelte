@@ -81,7 +81,7 @@
       </div>
     </div>
 
-    <Carousel newDesignPhoneLab noun="particles" listClass="picker" role="group" aria-label="Choose a particle">
+    <Carousel newDesignPhoneLab optionStrip noun="particles" listClass="picker" role="group" aria-label="Choose a particle">
       {#each Object.values(PARTICLES) as pt (pt.id)}
         <button type="button" class="chip" class:on={prefs.particle === pt.id} aria-pressed={prefs.particle === pt.id} onclick={() => { prefs.particle = pt.id; if (view2d && prefs.mode === 'orbit') chamberCmp?.fire(pt.id); }}>{pt.name} ({pt.sym})</button>
       {/each}

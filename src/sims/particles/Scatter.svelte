@@ -270,7 +270,7 @@
         </div>
         <div class="ctl">
           <span class="ctl-l">Foil</span>
-          <Carousel newDesignPhoneLab noun="foil options" listClass="picker flat" role="group" aria-label="Foil">
+          <Carousel newDesignPhoneLab optionStrip noun="foil options" listClass="picker flat" role="group" aria-label="Foil">
             {#each TARGETS as x (x.id)}
               <button type="button" class="fchip" aria-pressed={prefs.target === x.id} onclick={() => (prefs.target = x.id)}>{x.name} ({x.sym}, Z = {x.Z})</button>
             {/each}

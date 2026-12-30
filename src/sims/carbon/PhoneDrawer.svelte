@@ -46,7 +46,7 @@
 
 {#if modern}
   <div class="carbon-dock">
-    <Drawer.PersistentGroup panes={[{ id: 'c', label: 'Compounds', icon: compoundIcon }, { id: 'r', label: 'Reagents', icon: reagentIcon }]} bind:this={group} bind:pane bind:open realMorph {compactHeight}
+    <Drawer.PersistentGroup panes={[{ id: 'c', label: 'Compounds', icon: compoundIcon }, { id: 'r', label: 'Reagents', icon: reagentIcon }]} bind:this={group} bind:pane bind:open {compactHeight}
       label="Lab materials" {readSnap} {onSnap}>
       {#snippet content(key)}
         <div class="cb-drawer carbon-materials">

@@ -257,7 +257,7 @@
     <section class="panel" aria-label="Reaction">
       <div class="ph"><h2>Reaction</h2></div>
       <div class="ctls">
-        <Carousel newDesignPhoneLab noun="reactions" listClass="picker flat col" role="group" aria-label="Reaction">
+        <Carousel newDesignPhoneLab optionStrip noun="reactions" listClass="picker flat col" role="group" aria-label="Reaction">
           {#each RX as r (r.id)}<button type="button" class="fchip" aria-pressed={prefs.rx === r.id} onclick={() => (prefs.rx = r.id)}>{r.short}</button>{/each}
         </Carousel>
         <p class="eqn">{rxi.eq}</p>
@@ -410,7 +410,7 @@
       <div class="tq">
         <p class="gh">Which technique for this reaction?</p>
         <p class="eqn big">{tq.rx}</p>
-        <Carousel newDesignPhoneLab noun="techniques" listClass="picker flat" role="group" aria-label="Technique">
+        <Carousel newDesignPhoneLab optionStrip noun="techniques" listClass="picker flat" role="group" aria-label="Technique">
           {#each TECHS as tc (tc.id)}
             <button type="button" class="fchip" class:right={chose !== null && tq.best.includes(tc.id)} class:wrong={chose === tc.id && !tq.best.includes(tc.id)} aria-pressed={chose === tc.id} onclick={() => (chose = tc.id)}>{tc.name.split(' (')[0]}</button>
           {/each}

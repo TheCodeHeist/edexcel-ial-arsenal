@@ -135,7 +135,7 @@
     <div class="stage-head">
       <div class="label-chip"><small>{prefs.kind === 'sync' ? 'Circular collider' : prefs.kind === 'cyclo' ? 'Circular accelerator' : prefs.kind === 'linac' ? 'Straight-line accelerator' : 'Electron source'}</small><span>{NAME[prefs.kind]}</span></div>
     </div>
-    <Carousel newDesignPhoneLab noun="machines" listClass="picker" role="group" aria-label="Machine">
+    <Carousel newDesignPhoneLab optionStrip noun="machines" listClass="picker" role="group" aria-label="Machine">
       {#each MACHINES as [k, long, sh] (k)}
         <button type="button" class="fchip" aria-pressed={prefs.kind === k} onclick={() => (prefs.kind = k)} title={long}>{sh === 'LHC' ? 'Synchrotron (LHC)' : long}</button>
       {/each}

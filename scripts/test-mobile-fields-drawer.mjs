@@ -84,7 +84,8 @@ try {
     }
     await page.waitForFunction(() => document.querySelector('.ui-persistent[data-dragging]'), { timeout: 2000 });
     assert.equal(await shell.getAttribute('data-dragging'), '');
-    assert.ok(await shell.evaluate(e => (getComputedStyle(e).clipPath !== 'none')));
+    assert.equal(await shell.evaluate(e => getComputedStyle(e).clipPath), 'none');
+    assert.ok((await shell.boundingBox()).height > open.height + 10, 'finger changes physical sheet height');
     assert.deepEqual(await geometry(), canvasBox);
     await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
     await settle();

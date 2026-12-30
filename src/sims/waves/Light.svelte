@@ -451,13 +451,13 @@
 {#snippet settings1()}
   <div class="ctls">
       <div class="ctl"><span class="ctl-l">Block</span>
-        <Carousel newDesignPhoneLab noun="blocks" listClass="picker flat" role="group" aria-label="Block">
+        <Carousel newDesignPhoneLab optionStrip noun="blocks" listClass="picker flat" role="group" aria-label="Block">
           {#each SHAPES as [id, name] (id)}<button type="button" class="fchip" aria-pressed={prefs.shape === id} onclick={() => (prefs.shape = id)}>{name}</button>{/each}
         </Carousel>
       </div>
       {#if prefs.shape !== 'tank'}
         <div class="ctl"><span class="ctl-l">{prefs.shape === 'fibre' ? 'Core' : 'Material'}</span>
-          <Carousel newDesignPhoneLab noun="materials" listClass="picker flat" role="group" aria-label="Material">
+          <Carousel newDesignPhoneLab optionStrip noun="materials" listClass="picker flat" role="group" aria-label="Material">
             {#each MATERIALS.filter((m) => m.id !== 'water' || prefs.shape !== 'fibre') as m (m.id)}<button type="button" class="fchip" aria-pressed={prefs.mat === m.id} onclick={() => (prefs.mat = m.id)}>{m.name}{m.id !== 'custom' ? ` ${m.n.toFixed(2)}` : ''}</button>{/each}
           </Carousel>
         </div>

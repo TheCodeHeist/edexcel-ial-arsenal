@@ -282,7 +282,7 @@
             </div></div>
         {:else}
           <div class="ctl"><span class="ctl-l">Water bath</span>
-            <Carousel newDesignPhoneLab noun="bath temperatures" listClass="picker flat" role="group" aria-label="Bath temperature">
+            <Carousel newDesignPhoneLab optionStrip noun="bath temperatures" listClass="picker flat" role="group" aria-label="Bath temperature">
               {#each TEMPS as T (T)}<button type="button" class="fchip" aria-pressed={prefs.T === T} onclick={() => (prefs.T = T)}>{T} °C</button>{/each}
             </Carousel></div>
         {/if}

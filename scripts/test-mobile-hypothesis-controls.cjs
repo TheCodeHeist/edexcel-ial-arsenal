@@ -118,7 +118,7 @@ async function check(browser, [layout, width, height, touch, native]) {
       await observed.press('Escape');
       await page.waitForFunction(() => {
         const box = document.querySelector('.ui-persistent');
-        return box.querySelector('.ui-persistent-launcher').getAttribute('aria-expanded') === 'false'
+        return box.parentElement.querySelector('.ui-persistent-launcher').getAttribute('aria-expanded') === 'false'
           && box.getBoundingClientRect().height <= 55;
       });
       await pause(page);

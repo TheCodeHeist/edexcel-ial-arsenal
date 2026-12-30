@@ -17,7 +17,7 @@ try {
    const main=page.locator('main.layout.dec-two:not([hidden])'), stage=main.locator('.stage');
    const inline=main.locator(':scope>.side'), board=stage.locator('.dec-board');
    await board.waitFor();
-   const shell=page.locator('.ui-persistent'),dock=shell.locator('.ui-persistent-launcher');
+   const shell=page.locator('.ui-persistent'),dock=page.locator('.ui-persistent-launcher');
    const grip=shell.locator('.ui-notch'),setup=shell.locator('.side');
    const resultName=({trees:'Your working',dijkstra:'The rule',routes:'Degrees',cpa:'Results'})[mode];
    const boardNode=await board.elementHandle();

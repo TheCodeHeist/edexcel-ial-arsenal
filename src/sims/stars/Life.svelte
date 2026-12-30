@@ -304,7 +304,7 @@
 {#snippet settings1()}
     <label class="ctl"><span class="ctl-l">Mass <b>{short(prefs.M, 2)} M☉</b></span>
       <input class="slider" type="range" min="0" max="1" step="0.002" value={posOf(prefs.M)} oninput={(e) => setMass(massAt(+e.currentTarget.value))} /></label>
-    <Carousel newDesignPhoneLab noun="mass presets" listClass="presets" role="group" aria-label="Presets">
+    <Carousel newDesignPhoneLab optionStrip noun="mass presets" listClass="presets" role="group" aria-label="Presets">
       {#each PRESETS as p (p.M)}
         <button type="button" class="fchip" aria-pressed={prefs.M === p.M} title={p.like} onclick={() => setMass(p.M)}>{p.label} M☉</button>
       {/each}

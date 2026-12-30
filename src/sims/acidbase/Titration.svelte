@@ -65,7 +65,7 @@
       </div>
     </div>
 
-    <Carousel newDesignPhoneLab noun="titration type" listClass="picker" role="group" aria-label="Choose titration type">
+    <Carousel newDesignPhoneLab optionStrip noun="titration type" listClass="picker" role="group" aria-label="Choose titration type">
       {#each Object.values(TITRATIONS) as t (t.id)}
         <button type="button" class="chip" class:on={prefs.kind === t.id} aria-pressed={prefs.kind === t.id} onclick={() => (prefs.kind = t.id)}>{t.name}</button>
       {/each}
@@ -138,7 +138,7 @@
   <aside class="side">
     <section class="panel" aria-label="Indicator choice">
       <div class="ph"><h2>Indicator choice</h2></div>
-      <Carousel newDesignPhoneLab noun="indicators" listClass="picker" role="group" aria-label="Choose an indicator">
+      <Carousel newDesignPhoneLab optionStrip noun="indicators" listClass="picker" role="group" aria-label="Choose an indicator">
         {#each INDICATORS as i (i.id)}
           <button type="button" class="chip" class:on={prefs.ind === i.id} aria-pressed={manualWorkspace ? prefs.ind === i.id : undefined} onclick={() => (prefs.ind = i.id)}>{i.name}</button>
         {/each}

@@ -63,7 +63,7 @@ try {
     const expanded = Math.min(Math.round(height * .94), height - 8 - (insets?.bottom ?? 0) - Math.max(16,(insets?.top ?? 0)+4)) + 4;
     await drawn(page,shell,compact);
     const compactFrame = await bounds(shell);
-    assert.equal(await shell.evaluate(el=>getComputedStyle(el).borderTopLeftRadius),'31px','sheet uses theme radius');
+    assert.equal(await shell.evaluate(el=>getComputedStyle(el).borderTopLeftRadius),'24px','shared reference radius');
     near(compactFrame.y+compactFrame.height,dockBefore.y+dockBefore.height+4,'compact lip');
     assert.deepEqual(await bounds(dock),dockBefore);
     assert.deepEqual(await bounds(stage),stageBefore);
@@ -114,20 +114,21 @@ try {
     assert.deepEqual(errors,[],'native dialog teardown while focused does not mutate Svelte state');
     await drawn(page,shell,compact);
 
-    // A trusted Notch drag exposes more of the fixed plane; no subsequent
-    // move may change its width/height or the stage/dock geometry.
+    // The same physical surface follows the finger while the rail and stage
+    // remain still. Content keeps a fixed reading width.
     const handle=await bounds(notch);
     const x=Math.round(handle.x+handle.width/2), y=Math.round(handle.y+handle.height/2);
     await client.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
     await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-20}]});
     await page.waitForFunction(()=>document.querySelector('.group-shell').hasAttribute('data-moving'));
-    const layer = await shell.evaluate(el => [el.style.width, el.style.height, el.style.bottom]);
-    let previousCut = await shell.evaluate(el => el.style.clipPath);
+    let previousHeight = (await bounds(shell)).height;
+    const readingWidth = await page.locator('.group-pane:visible').evaluate(el=>el.offsetWidth);
     for (const dy of [45,70,100]) {
       await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-dy}]});
-      await page.waitForFunction(before=>document.querySelector('.group-shell').style.clipPath!==before,previousCut);
-      assert.deepEqual(await shell.evaluate(el=>[el.style.width,el.style.height,el.style.bottom]),layer);
-      previousCut = await shell.evaluate(el=>el.style.clipPath);
+      await page.waitForFunction(before=>document.querySelector('.group-shell').getBoundingClientRect().height>before,previousHeight);
+      previousHeight = (await bounds(shell)).height;
+      assert.equal(await page.locator('.group-pane:visible').evaluate(el=>el.offsetWidth),readingWidth);
+      assert.equal(await shell.evaluate(el=>getComputedStyle(el).clipPath),'none');
       assert.deepEqual(await bounds(dock),dockBefore);
       assert.deepEqual(await bounds(stage),stageBefore);
     }

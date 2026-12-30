@@ -76,7 +76,7 @@
       {/if}
     </div>
 
-    <Carousel newDesignPhoneLab noun="orbitals" listClass="picker" role="group" aria-label="Choose an orbital">
+    <Carousel newDesignPhoneLab optionStrip noun="orbitals" listClass="picker" role="group" aria-label="Choose an orbital">
       {#each ORBITAL_DEFS as o (o.id)}
         <button type="button" class="chip" class:on={prefs.orbital === o.id} aria-pressed={prefs.orbital === o.id} onclick={() => (prefs.orbital = o.id)}>
           {o.id.replace('x2y2', 'x²-y²').replace('z2', 'z²')}

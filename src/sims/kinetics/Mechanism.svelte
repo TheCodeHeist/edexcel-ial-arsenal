@@ -253,7 +253,7 @@
   <section class="panel full" aria-label="Rate equations and slow steps">
     <div class="ph"><h2>Rate equation ⇄ slow step</h2></div>
     <div class="exhead">
-      <Carousel newDesignPhoneLab noun="reactions" listClass="picker flat" role="group" aria-label="Reaction">
+      <Carousel newDesignPhoneLab optionStrip noun="reactions" listClass="picker flat" role="group" aria-label="Reaction">
         {#each EXAMPLES as e (e.id)}<button type="button" class="fchip" aria-pressed={prefs.ex === e.id} onclick={() => (prefs.ex = e.id)}>{e.name}</button>{/each}
       </Carousel>
       <Seg label="Direction" options={[['pick', 'Rate equation → mechanism', 'Pick'], ['write', 'Mechanism → rate equation', 'Write']]} bind:value={prefs.exMode} />

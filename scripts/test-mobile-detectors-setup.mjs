@@ -58,8 +58,8 @@ try {
         await checkInline();
       };
       const close = async () => {
-        await drawer.getByRole('button', { name: 'Done', exact: true }).tap();
-        await launcher.getByText('Controls', { exact: true }).waitFor();
+        await launcher.tap();
+        await page.locator('.ui-persistent-launcher[aria-expanded=false]').waitFor();
       };
 
       await open();

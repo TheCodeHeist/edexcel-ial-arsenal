@@ -67,3 +67,24 @@
 :where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab]>.car-list>:is(button.chip,button.fchip)[aria-pressed="true"]:not([data-sim-toggle],.right,.wrong,.tone,.outline,.t-redox,.t-ligand,.t-acidbase,.t-amph,.t-cond){
   background:var(--accent);color:var(--accent-ink);border-color:var(--accent);box-shadow:none
 }
+
+/* The approved option strip is a full scrollport-height 24px edge overlay,
+   not a circular arrow. Other Carousel surfaces retain their existing paint. */
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab][data-option-strip]>.car-arrow{
+  height:max(44px,var(--car-lab-height,40px));border-radius:0;transition:opacity .18s;
+  transform:translateY(-50%);color:var(--ink)
+}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab][data-option-strip]>.car-arrow::before{
+  inset:auto;top:50%;width:24px;height:var(--car-lab-height,40px);
+  transform:translateY(-50%);border:0;border-radius:0;background:var(--option-strip-backdrop,var(--panel));box-shadow:none
+}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab][data-option-strip]>.car-arrow[data-dir="-1"]{justify-items:start}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab][data-option-strip]>.car-arrow[data-dir="1"]{justify-items:end}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab][data-option-strip]>.car-arrow[data-dir="-1"]::before{left:0}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab][data-option-strip]>.car-arrow[data-dir="1"]::before{right:0}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab][data-option-strip]:dir(rtl)>.car-arrow[data-dir="-1"]{justify-items:end}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab][data-option-strip]:dir(rtl)>.car-arrow[data-dir="1"]{justify-items:start}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab][data-option-strip]:dir(rtl)>.car-arrow[data-dir="-1"]::before{right:0;left:auto}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab][data-option-strip]:dir(rtl)>.car-arrow[data-dir="1"]::before{left:0;right:auto}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab][data-option-strip]>.car-arrow svg{width:16px;height:16px;box-sizing:content-box;padding:4px}
+:where(:root[data-surface="phone"][data-ui="flat"] body.sim) .car-track[data-carousel-lab][data-option-strip]>.car-arrow:active svg{color:var(--accent)}

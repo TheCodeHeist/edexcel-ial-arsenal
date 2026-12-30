@@ -40,7 +40,7 @@ try{
     const wait=async open=>{await p.waitForFunction(open=>{const e=document.querySelector('.ui-persistent');return e&&!e.hasAttribute('data-moving')&&e.classList.contains('open')===open},open);await p.waitForTimeout(120);};
     await launch.tap();await wait(true);
     const compact=await shell.boundingBox();
-    assert.equal(await launch.innerText(),'Done');
+    assert.equal(await launch.innerText(),'Controls');
     await panel.getByRole('heading',{name:heading,exact:true}).waitFor();
     assert.equal(await p.locator('dialog:modal').count(),0);
     sameBox(before,await stage.boundingBox());

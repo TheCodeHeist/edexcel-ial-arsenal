@@ -69,7 +69,7 @@
       {/if}
     </div>
 
-    <Carousel newDesignPhoneLab noun="an acid, base or water" listClass="picker" role="group" aria-label="Choose an acid, base or water">
+    <Carousel newDesignPhoneLab optionStrip noun="an acid, base or water" listClass="picker" role="group" aria-label="Choose an acid, base or water">
       {#each SPECIES as s (s.id)}
         <button type="button" class="chip" class:on={prefs.id === s.id} aria-pressed={prefs.id === s.id} onclick={() => (prefs.id = s.id)}>{s.name}</button>
       {/each}

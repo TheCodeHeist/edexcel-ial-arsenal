@@ -47,8 +47,12 @@ export interface SheetConfig {
 }
 
 export interface SheetSurface {
-  /** drags start on [data-drag-handle] inside this element */
+  /** Header drags start on [data-drag-handle] inside this element. */
   root: HTMLElement;
+  /** Actual scrollport for phone content-edge gestures; not any nested scroller. */
+  edgeScroll?(target: Element): HTMLElement | null;
+  /** Extra safe space above the highest snap, at most a few pixels. */
+  topTravel?(): number;
   /** Optional for surfaces that remain mounted in their closed pose. */
   presented?(): boolean;
   /** This surface stays visible as a dock pill instead of sliding away. */
@@ -128,11 +132,16 @@ export function contentOpeningPlan(points: readonly SnapPoint[], box: HTMLElemen
 
 /** The surface of a Dialog's or Drawer's sheet: it slides, and the backdrop fades out below the lowest snap point. */
 export function dialogSurface(dlg: HTMLElement, box: HTMLElement, syncScrim = false): SheetSurface {
-  let low = 0, closed = 0;
+  let low = 0, closed = 0, topTravel = 0;
   const opacity = (y: number) => y <= low ? 1 : Math.max(0, 1 - (y - low) / ((closed - low) || 1));
   return {
     root: box,
     target: box,
+    edgeScroll(target) {
+      return target.closest<HTMLElement>('[data-sheet-scroll],.ui-dialog-body')
+        ?? (box.matches('.ui-popover[data-sheet]') ? box : null);
+    },
+    topTravel: () => topTravel,
     measure(px) {
       const under = parseFloat(getComputedStyle(box).getPropertyValue('--ui-sheet-under')) || 0;
       let offsets = [0];
@@ -146,6 +155,8 @@ export function dialogSurface(dlg: HTMLElement, box: HTMLElement, syncScrim = fa
       }
       low = offsets[0];
       closed = box.offsetHeight;
+      const safeTop = parseFloat(getComputedStyle(box).getPropertyValue('--sheet-safe-top')) || 0;
+      topTravel = Math.min(8, Math.max(0, screenH() - (closed - under) - safeTop));
       return { offsets, closed };
     },
     place(y) {
@@ -181,7 +192,8 @@ export class SheetMotion {
   private y = 0;
   private offsets: number[] = [0];
   private closedAt = 0;
-  private drag: { id: number; startY: number; from: number; moving: boolean; samples: [number, number][] } | null = null;
+  private drag: { id: number; source: 'pointer' | 'edge'; startY: number; from: number; moving: boolean; samples: [number, number][] } | null = null;
+  private edge: { id: number; scroll: HTMLElement; x: number; y: number; top: boolean; bottom: boolean; claimed: boolean } | null = null;
   private dragged = false;
   private anim: Animation | null = null;
   private companion: Animation | null = null;
@@ -192,7 +204,7 @@ export class SheetMotion {
 
   private on(t: EventTarget, k: string, f: (e: never) => void, o?: AddEventListenerOptions) {
     t.addEventListener(k, f as EventListener, o);
-    this.off.push(() => t.removeEventListener(k, f as EventListener, o));
+    this.off.push(() => t.removeEventListener(k, f as EventListener, o?.capture ?? false));
   }
 
   constructor(private s: SheetSurface, private cfg: () => SheetConfig) {
@@ -201,6 +213,17 @@ export class SheetMotion {
     on(window, 'pointermove', (e: PointerEvent) => this.move(e));
     on(window, 'pointerup', (e: PointerEvent) => this.up(e));
     on(window, 'pointercancel', (e: PointerEvent) => this.up(e));
+    if (s.edgeScroll) {
+      // Observe the first touch movement before native scrolling commits. Once
+      // the browser has chosen scrolling, never take it over mid-gesture.
+      on(window, 'touchstart', (e: TouchEvent) => {
+        if (this.edge && e.touches.length !== 1) this.cancelEdge();
+      }, { capture: true, passive: true });
+      on(s.root, 'touchstart', (e: TouchEvent) => this.edgeStart(e), { capture: true, passive: true });
+      on(s.root, 'touchmove', (e: TouchEvent) => this.edgeMove(e), { capture: true, passive: false });
+      on(window, 'touchend', (e: TouchEvent) => this.edgeEnd(e), { capture: true, passive: true });
+      on(window, 'touchcancel', (e: TouchEvent) => this.edgeEnd(e, true), { capture: true, passive: true });
+    }
     on(window, 'resize', () => {
       if (this.drag) return;
       if (this.s.prepare) this.cancelAnimation();
@@ -277,10 +300,16 @@ export class SheetMotion {
   }
 
   /** Measure and place a persistent surface closed without starting an animation. */
-  park() { this.measure(); this.set(this.closedAt); if (this.s.prepare) this.s.settled?.(this.y); }
+  park() {
+    this.edge = null;
+    if (this.drag?.source === 'edge') { this.drag = null; this.s.held(false); }
+    this.measure(); this.set(this.closedAt); if (this.s.prepare) this.s.settled?.(this.y);
+  }
 
   /** A modal slides away; a persistent sheet eases back into its visible launcher. */
   exit(): Promise<void> {
+    this.edge = null;
+    if (this.drag?.source === 'edge') { this.drag = null; this.s.held(false); }
     return this.s.returnsToDock || this.cfg().modalMotion === 'calm'
       ? this.animateTo(this.closedAt, CALM_MS, CALM_EASE)
       : this.animateTo(this.closedAt, 220, AWAY_EASE);
@@ -343,38 +372,141 @@ export class SheetMotion {
   }
 
   private down(e: PointerEvent) {
-    if (e.button > 0) return;
+    if (e.button > 0 || this.drag?.source === 'edge') return;
     const t = e.target as Element;
     if (!t.closest('[data-drag-handle]') || t.closest('button:not(.ui-notch),a,input,select,textarea,[contenteditable],[data-no-drag]')) return;
+    this.edge = null;
+    this.beginDrag(e.pointerId, e.clientY, e.timeStamp, 'pointer');
+  }
+
+  private beginDrag(id: number, y: number, time: number, source: 'pointer' | 'edge') {
     const position = this.currentY();
     this.cancelAnimation();
     this.set(position);
-    this.drag = { id: e.pointerId, startY: e.clientY, from: this.y, moving: false, samples: [[e.timeStamp, e.clientY]] };
+    this.drag = { id, source, startY: y, from: this.y, moving: false, samples: [[time, y]] };
   }
 
-  private move(e: PointerEvent) {
+  /** Let content scroll normally in either direction. Only an already reached
+   * edge can offer the outward pull to the same runner as the notch. */
+  private edgeStart(e: TouchEvent) {
+    if (this.edge?.claimed && e.touches.length !== 1) { this.cancelEdge(); return; }
+    this.edge = null;
+    if (!e.isTrusted || !calmPhoneDrawers() || e.touches.length !== 1 || this.drag ||
+        this.s.presented?.() === false || this.s.root.closest('[inert]')) return;
+    const target = e.composedPath().find((n): n is Element => n instanceof Element);
+    if (!target || target.closest('input,select,textarea,label,math-field,[contenteditable],[data-no-drag],[data-drag-handle],[role="slider"],[role="application"],canvas,.car-track')) return;
+    // A tap-only list row may start a pan, but an actual graphic or custom
+    // drag surface retains its own gesture. An icon in a normal row is fine.
+    if (target.closest('svg') && !target.closest('button,a,[role="button"]')) return;
+    const scroll = this.s.edgeScroll?.(target);
+    if (!scroll || !this.s.root.contains(scroll)) return;
+    const modal = target.closest('dialog[open]'), owner = this.s.root.closest('dialog[open]');
+    if (modal && modal !== owner) return;
+    if (CSS.supports('selector(:popover-open)')) {
+      const popup = target.closest(':popover-open');
+      if (popup && popup !== this.s.root.closest(':popover-open')) return;
+    }
+    // A nested scroller, graph or custom touch gesture owns its own input,
+    // even when it happens to sit at an edge of the outer sheet.
+    for (let n: Element | null = target; n && n !== scroll; n = n.parentElement) {
+      if (!(n instanceof HTMLElement)) continue;
+      const style = getComputedStyle(n);
+      const action = style.touchAction || '';
+      if (action === 'none' || (action.includes('pan-x') && !action.includes('pan-y')) ||
+          (/(auto|scroll)/.test(style.overflowY) && n.scrollHeight > n.clientHeight + 1) ||
+          (/(auto|scroll)/.test(style.overflowX) && n.scrollWidth > n.clientWidth + 1)) return;
+    }
+    const top = scroll.scrollTop <= 1;
+    const bottom = scroll.scrollTop >= scroll.scrollHeight - scroll.clientHeight - 1;
+    if (!top && !bottom) return;
+    const t = e.touches[0];
+    this.edge = { id: t.identifier, scroll, x: t.clientX, y: t.clientY, top, bottom, claimed: false };
+  }
+
+  private edgeMove(e: TouchEvent) {
+    const edge = this.edge;
+    if (!edge) return;
+    if (e.touches.length !== 1 || !edge.scroll.isConnected || this.s.presented?.() === false || this.s.root.closest('[inert]')) {
+      this.cancelEdge(); return;
+    }
+    const t = e.touches[0];
+    if (t.identifier !== edge.id) { this.cancelEdge(); return; }
+    if (!edge.claimed) {
+      const x = Math.abs(t.clientX - edge.x), dy = t.clientY - edge.y, y = Math.abs(dy);
+      if (x > 4 && x >= y) { this.edge = null; return; }
+      if (y < 4 || y < x * 1.2) return;
+      const outward = dy > 0
+        ? edge.top && edge.scroll.scrollTop <= 1
+        : edge.bottom && edge.scroll.scrollTop >= edge.scroll.scrollHeight - edge.scroll.clientHeight - 1;
+      if (!outward || !e.cancelable) { this.edge = null; return; }
+      edge.claimed = true;
+      // Browsers may hold several pixels of movement before the first
+      // cancelable touchmove. Keep only the small recognition slop on the
+      // first frame, then follow every subsequent physical increment.
+      const anchor = t.clientY - Math.sign(dy) * 4;
+      this.beginDrag(edge.id, anchor, e.timeStamp, 'edge');
+    }
+    if (!e.cancelable) { this.cancelEdge(); return; }
+    e.preventDefault();
+    this.moveDrag(edge.id, t.clientY, e.timeStamp, 'edge');
+  }
+
+  private edgeEnd(e: TouchEvent, cancelled = false) {
+    const edge = this.edge;
+    if (!edge || !Array.from(e.changedTouches).some(t => t.identifier === edge.id)) return;
+    if (cancelled) { this.cancelEdge(); return; }
+    this.edge = null;
+    if (edge.claimed) this.finishDrag(edge.id, e.timeStamp, 'edge');
+  }
+
+  private cancelEdge() {
+    this.edge = null;
+    if (this.drag?.source !== 'edge') return;
+    this.drag = null;
+    this.s.held(false);
+    if (this.s.presented?.() !== false && !this.s.root.closest('[inert]')) {
+      void this.animateTo(this.offsets[this.index()] ?? 0, this.s.realMorph ? CALM_MS : 320,
+        this.s.realMorph ? CALM_EASE : SETTLE_EASE);
+    }
+  }
+
+  private move(e: PointerEvent) { this.moveDrag(e.pointerId, e.clientY, e.timeStamp, 'pointer'); }
+
+  private moveDrag(id: number, clientY: number, time: number, source: 'pointer' | 'edge') {
     const d = this.drag;
-    if (!d || e.pointerId !== d.id) return;
-    const dy = e.clientY - d.startY;
-    if (!d.moving && Math.abs(dy) > (this.s.realMorph ? 6 : 4)) { d.moving = true; this.s.prepare?.(); this.s.held(true); }
+    if (!d || id !== d.id || source !== d.source) return;
+    const dy = clientY - d.startY;
+    if (!d.moving && (source === 'edge' ? Math.abs(dy) >= 4 : Math.abs(dy) > (this.s.realMorph ? 6 : 4))) {
+      d.moving = true; this.s.prepare?.(); this.s.held(true);
+    }
     if (!d.moving) return;
-    d.samples.push([e.timeStamp, e.clientY]);
+    d.samples.push([time, clientY]);
     if (d.samples.length > 6) d.samples.shift();
     let y = d.from + dy;
     const top = this.offsets[this.offsets.length - 1];
-    if (this.s.realMorph) {
-      // The original real surface clamps physical travel; it never spills
-      // above the expanded safe-area stop or stretches the moving box.
-      return this.set(Math.max(top, Math.min(this.s.realTrackHeight?.() ?? this.closedAt, y)));
+    if (source === 'edge' && y < top) {
+      // A fully raised drawer offers a little resistance in its remaining
+      // real safe space, rather than rubber-banding the scrolling contents.
+      y = top - Math.min(this.s.topTravel?.() ?? 0, rubber(top - y));
     }
-    if (y < top) y = top - rubber(top - y);
+    if (source === 'edge' && !this.cfg().dismissible && y > this.offsets[0] && this.s.realMorph) {
+      y = this.offsets[0] + rubber(y - this.offsets[0]);
+    }
+    if (this.s.realMorph) {
+      // The original real surface clamps the normal handle's physical travel.
+      const upper = source === 'edge' ? top - (this.s.topTravel?.() ?? 0) : top;
+      return this.set(Math.max(upper, Math.min(this.s.realTrackHeight?.() ?? this.closedAt, y)));
+    }
+    if (source !== 'edge' && y < top) y = top - rubber(top - y);
     if (!this.cfg().dismissible && y > this.offsets[0]) y = this.offsets[0] + rubber(y - this.offsets[0]);
     this.set(Math.min(y, this.closedAt));
   }
 
-  private up(e: PointerEvent) {
+  private up(e: PointerEvent) { this.finishDrag(e.pointerId, e.timeStamp, 'pointer'); }
+
+  private finishDrag(id: number, time: number, source: 'pointer' | 'edge') {
     const d = this.drag;
-    if (!d || e.pointerId !== d.id) return;
+    if (!d || id !== d.id || source !== d.source) return;
     this.drag = null;
     this.s.held(false);
     if (!d.moving) { if (this.s.prepare) this.s.settled?.(this.y); return; }
@@ -386,7 +518,7 @@ export class SheetMotion {
       // momentum average. A pause before releasing means no velocity.
       const [t1, y1] = d.samples.at(-1)!;
       const [t0, y0] = d.samples.at(-2) ?? d.samples[0];
-      const v = e.timeStamp - t1 < 70 && t1 > t0 ? Math.max(-1.5, Math.min(1.5, (y1 - y0) / (t1 - t0))) : 0;
+      const v = time - t1 < 70 && t1 > t0 ? Math.max(-1.5, Math.min(1.5, (y1 - y0) / (t1 - t0))) : 0;
       const low = this.offsets[0];
       const track = this.s.realTrackHeight?.() ?? this.closedAt;
       const aim = this.y + (Math.abs(this.y - d.from) > 18 ? v * 100 : 0);
@@ -421,6 +553,7 @@ export class SheetMotion {
 
   destroy() {
     this.gone = true;
+    this.edge = null;
     this.cancelAnimation();
     this.off.forEach((f) => f());
     this.s.held(false);

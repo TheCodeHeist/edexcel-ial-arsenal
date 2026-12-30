@@ -123,7 +123,7 @@
       <h3>{g.g}</h3>
       <div class="bin-items">
         {#each g.kinds as k (k)}
-          <button type="button" class="pbtn" title={KINDS[k].note} onpointerdown={(e) => down(e, k)} onlostpointercapture={(e) => { if (onfinish) abort(e); }} onclick={() => { if (!suppress) onadd(k); }}>
+          <button type="button" class="pbtn" data-no-drag title={KINDS[k].note} onpointerdown={(e) => down(e, k)} onlostpointercapture={(e) => { if (onfinish) abort(e); }} onclick={() => { if (!suppress) onadd(k); }}>
             <svg viewBox={VB[k] ?? '-46 -26 92 52'} aria-hidden="true"><Symbol kind={k} p={KINDS[k].defaults} /></svg>
             <span>{KINDS[k].label}</span>
           </button>

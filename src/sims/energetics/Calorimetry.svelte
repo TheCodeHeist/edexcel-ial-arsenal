@@ -165,7 +165,7 @@
       {/if}
     </div>
 
-    <Carousel newDesignPhoneLab noun="reactions" listClass="picker" role="group" aria-label="Choose a reaction">
+    <Carousel newDesignPhoneLab optionStrip noun="reactions" listClass="picker" role="group" aria-label="Choose a reaction">
       {#each CAL_REACTIONS as r (r.id)}
         <button type="button" class="chip" class:on={prefs.rxn === r.id} aria-pressed={prefs.rxn === r.id} onclick={() => pickRxn(r.id)}>{r.name}</button>
       {/each}
