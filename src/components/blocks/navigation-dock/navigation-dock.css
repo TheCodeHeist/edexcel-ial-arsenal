@@ -1,5 +1,5 @@
 /* New Design's phone hub navigation; independent from the labs' persistent drawer family. */
-.nav-dock-frame,.nav-edit-top,.nav-edit-shade{display:none}
+.nav-dock-frame,.nav-edit-top{display:none}
 :root[data-ui="flat"][data-surface="phone"] .nav-dock-frame{
   --nav-side:max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
   /* Approved phone pill geometry: a modest 26px capsule opens to 24px, never an oversized radius. */
@@ -11,7 +11,6 @@
   bottom:var(--nav-bottom);z-index:calc(var(--z-chrome) - 5);pointer-events:none;
   transition:bottom .24s var(--ease-out);
 }
-:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame.editing{z-index:calc(var(--z-chrome) + 2)}
 :root[data-ui="flat"][data-surface="phone"] .nav-dock-frame .nav-dock.app-tabbar{
   display:flex;flex-direction:column-reverse;position:relative;inset:auto;align-items:stretch;z-index:auto;padding:0;
   --nav-rail-height:60px;
@@ -87,9 +86,7 @@
 .nav-dot{position:relative;display:grid;place-items:center;width:24px;min-height:28px;padding:0;border:0;border-radius:999px;background:none;cursor:pointer;color:var(--muted)}
 .nav-dot i{width:4px;height:4px;border-radius:50%;background:currentColor}
 .nav-dot[aria-current="true"]{color:var(--accent)}.nav-dot[aria-current="true"] i{width:6px;height:6px}
-:root[data-ui="flat"][data-surface="phone"] .nav-edit-shade{display:block;position:fixed;inset:0;z-index:var(--z-chrome);background:var(--scrim);animation:nav-shade .36s var(--ease-out)}
-@keyframes nav-shade{from{opacity:0}to{opacity:1}}
-:root[data-ui="flat"][data-surface="phone"] .nav-edit-top{display:grid;gap:3px;position:fixed;top:max(8px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(calc(100% - 2*max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))),360px);z-index:calc(var(--z-chrome) + 3);padding:8px;border-radius:var(--r-xl);background:var(--panel);box-shadow:var(--overlay-shadow);animation:nav-shade .36s var(--ease-out)}
+:root[data-ui="flat"][data-surface="phone"] .nav-edit-top{display:grid;gap:3px;position:fixed;top:max(8px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(calc(100% - 2*max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))),360px);z-index:var(--z-float);padding:8px;border-radius:var(--r-xl);background:var(--panel);box-shadow:var(--overlay-shadow)}
 .nav-edit-top .seg{display:flex;background:var(--raised);border:1px solid var(--hair)}.nav-edit-top .seg button{flex:1}
 .nav-top-line{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;gap:8px}
 .nav-top-line .ui-switch{min-height:36px;gap:6px;font-size:11px}
@@ -123,23 +120,22 @@
 .nav-preview-icons{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:9px;color:var(--muted)}
 .nav-preview-icons>span{display:flex;flex-direction:column;align-items:center;gap:2px}.nav-preview-icons small{font-size:9px}
 .nav-dock .nav-add-page{width:100%;min-height:44px;border-style:dashed;display:flex;justify-content:center;gap:5px}
-.nav-ghost{position:fixed;z-index:calc(var(--z-chrome) + 4);transform:translate(-50%,-110%) scale(1.025);pointer-events:none;display:flex;align-items:center;gap:6px;padding:10px;border-radius:var(--r-md);border:1px solid var(--accent);background:var(--panel);color:var(--ink);box-shadow:var(--overlay-shadow);font-size:12px;font-weight:700}
+.nav-ghost{position:fixed;z-index:var(--z-top);transform:translate(-50%,-110%) scale(1.025);pointer-events:none;display:flex;align-items:center;gap:6px;padding:10px;border-radius:var(--r-md);border:1px solid var(--accent);background:var(--panel);color:var(--ink);box-shadow:var(--overlay-shadow);font-size:12px;font-weight:700}
 .nav-ghost.remove{border-color:var(--redox);color:var(--redox)}
 :root[data-ui="flat"][data-surface="phone"] body.flat[data-nav-paged] .foot{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
 /* Hide the entire fixed dock from hit testing and sequential focus while the
    question explorer is open; descendants can otherwise override visibility. */
 :root[data-ui="flat"][data-surface="phone"][data-ex-open] .nav-dock-frame{display:none}
 @media(max-width:350px){.nav-editor-head h2{font-size:12px}.nav-dock .nav-done{min-width:54px}}
-@media(prefers-reduced-motion:reduce){.nav-dock-frame,.nav-dock,.nav-rail-viewport,.nav-pagination{transition:none!important}.nav-edit-shade,.nav-edit-top,.nav-dock.editing .edit-slot{animation:none!important}.nav-ghost{transform:translate(-50%,-110%)}}
+@media(prefers-reduced-motion:reduce){.nav-dock-frame,.nav-dock,.nav-rail-viewport,.nav-pagination{transition:none!important}.nav-edit-top,.nav-dock.editing .edit-slot{animation:none!important}.nav-ghost{transform:translate(-50%,-110%)}}
 :root[data-motion="reduced"] .nav-dock-frame,:root[data-motion="reduced"] .nav-dock,:root[data-motion="reduced"] .nav-rail-viewport,:root[data-motion="reduced"] .nav-pagination{transition:none!important}
-:root[data-motion="reduced"] .nav-edit-shade,:root[data-motion="reduced"] .nav-edit-top,:root[data-motion="reduced"] .nav-dock.editing .edit-slot{animation:none!important}
-@media print{.nav-dock-frame,.nav-edit-shade,.nav-edit-top{display:none!important}}
+:root[data-motion="reduced"] .nav-edit-top,:root[data-motion="reduced"] .nav-dock.editing .edit-slot{animation:none!important}
+@media print{.nav-dock-frame,.nav-edit-top{display:none!important}}
 
-:root[data-ui="flat"][data-surface="phone"] .nav-edit-shade,:root[data-ui="flat"][data-surface="phone"] .nav-edit-top{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s var(--ease-out),visibility .24s;animation:none}
-:root[data-ui="flat"][data-surface="phone"] .nav-edit-shade.active,:root[data-ui="flat"][data-surface="phone"] .nav-edit-top.active{opacity:1;visibility:visible;pointer-events:auto}
-.nav-edit-shade{touch-action:none;overscroll-behavior:contain}
+:root[data-ui="flat"][data-surface="phone"] .nav-edit-top{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s var(--ease-out),visibility .24s;animation:none}
+:root[data-ui="flat"][data-surface="phone"] .nav-edit-top.active{opacity:1;visibility:visible;pointer-events:auto}
 .nav-ghost.page-ghost{transform:scale(1.025);transform-origin:top left}
-@media(prefers-reduced-motion:reduce){.nav-edit-shade,.nav-edit-top{transition:none!important}.nav-ghost.page-ghost{transform:none}}
+@media(prefers-reduced-motion:reduce){.nav-edit-top{transition:none!important}.nav-ghost.page-ghost{transform:none}}
 
 /* Match the approved calm dock geometry throughout the same 360ms trajectory. */
 :root[data-ui="flat"][data-surface="phone"] .nav-dock-frame{
@@ -155,7 +151,7 @@
 .nav-dock.editing.edit-ready :is(.nav-rail,.nav-visual-rail) .edit-slot{border-radius:calc(var(--r-xl) - 9px)}
 .nav-dock .nav-done{display:inline-flex;justify-content:center;align-items:center;line-height:1;min-height:44px;text-align:center}
 .nav-edit-top .nav-display-label{font:650 11px/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;text-align:left;color:var(--muted);margin:0}
-:root[data-ui="flat"][data-surface="phone"] .nav-edit-shade,:root[data-ui="flat"][data-surface="phone"] .nav-edit-top{transition:opacity .36s cubic-bezier(.2,.8,.23,1),visibility .36s}
+:root[data-ui="flat"][data-surface="phone"] .nav-edit-top{transition:opacity .36s cubic-bezier(.2,.8,.23,1),visibility .36s}
 :root[data-ui="flat"][data-surface="phone"] .nav-dock-frame .nav-dock.choosing{
   height:var(--nav-picker-shell-height);
   border-radius:var(--nav-sheet-radius)
@@ -184,8 +180,8 @@
 :root[data-ui="flat"][data-surface="phone"] .nav-dock .nav-picker .nav-lab-choice svg{
   flex:none;width:16px;height:16px
 }
-:root[data-motion="reduced"] .nav-edit-shade,:root[data-motion="reduced"] .nav-edit-top{transition:none!important}
-@media(prefers-reduced-motion:reduce){.nav-edit-shade,.nav-edit-top{transition:none!important}}
+:root[data-motion="reduced"] .nav-edit-top{transition:none!important}
+@media(prefers-reduced-motion:reduce){.nav-edit-top{transition:none!important}}
 
 /* The prepaint rail is populated from trusted templates, then handed to the
    hydrated one after its preference geometry is settled. No default flash. */
