@@ -81,3 +81,26 @@ until it closes. On a phone it comes up from the bottom as a sheet (the same she
 - Don't write `role="dialog"`, a backdrop, an Escape listener or `focusTrap` in a feature. `pnpm run build`
   (`scripts/ui-check.mjs`) fails if you do.
 - Don't restyle `.ui-dialog-*` from a feature. Add a prop to the component instead.
+
+### In-place modal layer
+
+Use `Dialog.Layer` only when an existing page surface must stay mounted and
+morph in place, and putting a fresh surface inside `Dialog.Content` would
+replace its controls. Give it `open`, `label`, `onDismiss` and the persistent
+children. Optional `initialFocus` and `returnFocus` designate the actual focus
+targets. Set `exiting` while the consumer's visual collapse runs: native modal
+interaction and scroll locking release at dismissal, and the inert exit is
+removed when the collapse finishes. A launcher inside that same surface
+regains focus when it is interactive again, unless the user has already moved
+focus elsewhere. It uses the shared native Dialog scrim
+and stacking, not a page-level backdrop or focus trap. The surface owns its
+own layout and gesture geometry; for ordinary swipe-to-close sheets, use
+`Drawer.Content` instead.
+
+The generic lifecycle fixture is independent of any site feature: start
+`pnpm dev --port 4328` and run
+`ARSENAL_URL=http://127.0.0.1:4328 node scripts/test-dialog-layer.mjs`
+with Playwright installed (or set `PLAYWRIGHT_MODULE` and
+`CHROMIUM_EXECUTABLE` to your test environment). It exercises real native
+focus, nested scroll locking, backdrop interaction, persistent state and
+unmount/reopen on phone and desktop.

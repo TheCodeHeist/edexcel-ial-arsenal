@@ -9,3 +9,5 @@ export { default as Description } from './Description.svelte';
 export { default as Body } from './Body.svelte';
 export { default as Footer } from './Footer.svelte';
 export { default as Close } from './Close.svelte';
+
+export { default as Layer } from './Layer.svelte';

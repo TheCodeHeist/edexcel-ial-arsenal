@@ -53,6 +53,11 @@ Use it like shadcn-svelte, with a namespace import:
 </Dialog.Root>
 ```
 
+For the uncommon case of an existing, mounted surface that must morph into a modal in place, use
+`Dialog.Layer` rather than building a scrim or moving focus in the feature. It temporarily gives the same
+surface native modal semantics and the shared scroll lock; the feature supplies only its own geometry.
+Ordinary dialogs and phone sheets still use `Dialog.Content` / `Drawer.Content`.
+
 A primitive with one part (a `Button`, a `Badge`) exports it by name: `import { Badge } from '../ui/badge'`.
 
 A block's folder is the same, in `src/components/blocks/<name>/`. Its CSS is imported once from the stylesheet of
