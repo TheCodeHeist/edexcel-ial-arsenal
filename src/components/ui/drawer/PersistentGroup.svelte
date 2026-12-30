@@ -112,7 +112,9 @@
           const visibleBottom = viewport - bottom;
           const fallbackTop = Math.max(16, safeTop);
           const requestedHeight = pixels ? Math.max(...pixels) : visibleBottom;
-          const top = persistentHeadroom(root, fallbackTop, Math.max(fallbackTop, visibleBottom - requestedHeight), fullWidth);
+          let top = persistentHeadroom(root, fallbackTop, Math.max(fallbackTop, visibleBottom - requestedHeight), fullWidth);
+          // On a sideways phone the keyboard leaves too little to type in below the header, so cover the header.
+          if (keyboardInset && visibleBottom - top < 240) top = fallbackTop;
           const maximum = Math.max(floor + 2, visibleBottom - top);
           const heights = (pixels ?? [maximum]).map(h => Math.min(maximum, Math.max(floor + 1, Math.round(h))));
           high = Math.max(...heights); low = heights[0];
@@ -183,6 +185,25 @@
     const node = scrolls.get(transfer.pane);
     if (node) node.scrollTop = transfer.top;
   }
+
+  /** Keep the field being typed in on screen once the panel is shorter. */
+  function revealFocused() {
+    const node = scrolls.get(pane), field = document.activeElement;
+    if (!open || !node || !field || !node.contains(field)) return;
+    const view = node.getBoundingClientRect(), at = field.getBoundingClientRect(), gap = 12;
+    if (at.bottom > view.bottom - gap) node.scrollTop += Math.min(at.bottom - view.bottom + gap, at.top - view.top);
+    else if (at.top < view.top) node.scrollTop += at.top - view.top - gap;
+  }
+
+  // The keyboard takes its space from the panel's height. Lifting the panel alone would push its top,
+  // with the notch and often the field itself, off the screen.
+  $effect(() => {
+    const inset = keyboardInset;
+    untrack(() => {
+      if (!open || holding || !motion) return;
+      void motion.refit().then(() => { if (inset && inset === keyboardInset) revealFocused(); });
+    });
+  });
 
   function savedStop(value: P, fallback: number) {
     const desired = readSnap?.(value) ?? fallback;

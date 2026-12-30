@@ -72,7 +72,8 @@ in view.
 When a text field inside the sheet gets focus (an input, a textarea, a maths field), the sheet goes all the way up,
 so the keyboard doesn't cover what is being typed. When focus leaves the text fields, it goes back to where it was:
 half-way if it was half-way, still up if it was up. If the student drags it while
-typing, their choice stays. A sheet never focuses a text field by itself when it opens (it focuses the sheet), so
+typing, their choice stays. A lab's Pull Drawer isn't modal and sits on top of the keyboard, so it also gets shorter
+by the keyboard's height (`refit()` in `sheet.ts`) and scrolls the field into view: its top must never leave the screen. A sheet never focuses a text field by itself when it opens (it focuses the sheet), so
 it doesn't jump up before the student taps one.
 
 ## Moving it

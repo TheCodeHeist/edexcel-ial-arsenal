@@ -45,6 +45,12 @@ async function verifyVisibleViewport(width, height, insets = undefined) {
     await checkAnchor(height-108);
     assert.equal(await shell.evaluate(el=>el.parentElement.style.getPropertyValue('--persistent-keyboard')),'108px');
     assert.equal(await field.evaluate(el=>document.activeElement===el),true);
+    // Typing with the keyboard up: the whole panel fits above it, and the field is really there to tap.
+    await page.waitForFunction(() => {
+      const panel = document.querySelector('.ui-persistent').getBoundingClientRect(), field = document.activeElement;
+      const r = field.getBoundingClientRect();
+      return panel.top >= 0 && field === document.elementFromPoint(r.x+r.width/2, r.y+r.height/2);
+    },null,{timeout:6000});
     await notch.focus();
     await page.evaluate(() => { delete visualViewport.height; visualViewport.dispatchEvent(new Event('resize')); });
     await checkAnchor(height);
@@ -196,7 +202,10 @@ try {
     await page.waitForTimeout(380);
     assert.equal(await launcher.getAttribute('aria-expanded'), 'false');
     assert.equal(await launcher.evaluate(el => document.activeElement === el), true);
-    assert.deepEqual(await shell.evaluate(el => [el.offsetWidth, el.offsetHeight]), [112, 52], method);
+    // As wide as its launcher, whatever the fonts on this machine make of that.
+    const pill = await page.locator('.ui-persistent-rail').evaluate(el => el.offsetWidth);
+    assert.ok(pill >= 44 && pill < 200, 'launcher width ' + pill);
+    assert.deepEqual(await shell.evaluate(el => [el.offsetWidth, el.offsetHeight]), [pill, 52], method);
     assert.equal(await shell.evaluate(el => el.parentElement.style.getPropertyValue('--persistent-keyboard')), '0px');
     assert.equal((await record()).split(':').slice(1).join(':'), '0:0', 'typing did not save a stop');
     await launcher.tap();

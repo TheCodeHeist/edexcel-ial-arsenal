@@ -9,6 +9,7 @@ const evidence = process.env.ARSENAL_EVIDENCE_DIR;
 if (evidence) mkdirSync(evidence, { recursive: true });
 
 const labs = [
+  // Choices use the option strip (a flat 24px edge as tall as the row); rows of tools keep the round arrow.
   ['Reaction', 'chemistry/kinetics-lab/#k'],
   ['Choose an acid, base or water', 'chemistry/acid-base-lab/#strength'],
   ['Choose a reaction', 'chemistry/energetics-lab/#calorimetry'],
@@ -51,7 +52,7 @@ async function metrics(list) {
       return node.contains(document.elementFromPoint(b.x + b.width / 2, b.y + b.height / 2));
     };
     return {
-      x: r.x, y: r.y, right: r.right, w: r.width, h: r.height, max: e.scrollWidth - e.clientWidth, sl: Math.abs(e.scrollLeft),
+      strip: t.hasAttribute('data-option-strip'), x: r.x, y: r.y, right: r.right, w: r.width, h: r.height, max: e.scrollWidth - e.clientWidth, sl: Math.abs(e.scrollLeft),
       mask: style.maskImage, rtl: style.direction === 'rtl', firstGap: items[0]?.getBoundingClientRect().left - r.left - parseFloat(style.paddingInlineStart),
       scrollport: [r.x, r.y, r.width, r.height, style.paddingInlineStart, style.paddingInlineEnd],
       firstHit: !!items[0] && physical(items[0]), lastHit: !!items.at(-1) && physical(items.at(-1)),
@@ -85,11 +86,12 @@ async function state(page, list, pattern) {
   for (const [i, a] of d.arrows.entries()) {
     if (!a.visible) { assert.equal(a.hit, false); continue; }
     near(a.w, 44, 'touch width');
-    near(a.h, 44, 'touch height');
-    near(a.y + 22, d.y + d.h / 2, 'vertical scrollport center');
+    near(a.h, d.strip ? Math.max(44, d.h) : 44, 'touch height');
+    near(a.y + a.h / 2, d.y + d.h / 2, 'vertical scrollport center');
     const left = (i === 0) !== d.rtl;
     near(a.x + (left ? 0 : 44), left ? d.x : d.right, 'actual scrollport edge');
-    assert.deepEqual(a.face, [32, 32, '50%', 'none']);
+    if (d.strip) near(a.face[1], d.h, 'strip as tall as the row');
+    assert.deepEqual(a.face, d.strip ? [24, a.face[1], '0px', 'none'] : [32, 32, '50%', 'none']);
     assert.equal(a.alpha, 255);
     assert.match(a.label, i === 0 ? /^Earlier / : /^Later /);
     assert.equal(a.hit, true);
@@ -133,7 +135,7 @@ async function run([label, route], theme, options = {}, fit = false) {
     assert.deepEqual(back.scrollport, start.scrollport);
     assert.equal(back.firstHit, true);
     if (!back.rtl) near(back.firstGap, 0, 'returns flush');
-    console.log('PASS circle touch, alignment and ends', label, theme, options.width || 390, options.rtl ? 'RTL' : 'LTR');
+    console.log('PASS arrow touch, alignment and ends', label, theme, options.width || 390, options.rtl ? 'RTL' : 'LTR');
   } finally { await page.close(); }
 }
 

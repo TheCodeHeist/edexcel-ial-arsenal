@@ -144,10 +144,12 @@ To check a page, open it in a browser with the API on and run this in the consol
   `scripts/addresses.json`, so their addresses are protected too. Never delete a line to make the check pass: keep the
   page, or redirect it in `vercel.json`.
 - **The phone lab tests** (`scripts/test-mobile-*`, `test-persistent-*`, `test-phone-*` and friends) aren't in the build or CI:
-  run them when you touch a lab or the drawer. Serve `dist/` on port 4321 and set `ARSENAL_URL`, `PLAYWRIGHT_MODULE` and
-  `CHROMIUM_EXECUTABLE`; `test-carbon-mobile` wants the lab's full address in `CARBON_URL`. `test-persistent-group` and
-  `test-persistent-drawer` need `astro dev` instead, because they load a Svelte fixture. The `.cjs` ones take `BASE_URL` and `CHROMIUM_PATH` instead, and `test-dialog-layer` needs `astro dev` too.
-  On 2026-12-30, 12 fail on `main` since the drawer work of 29–30 December (listed in #313). In a
-  new test, pause before lifting a dragged finger: after a flick, Chromium ignores taps for about half a second on any page.
+  run them when you touch a lab or the drawer. After `pnpm run build`, `node scripts/lab-tests.mjs` runs them all (about five
+  minutes), and `node scripts/lab-tests.mjs drawer atoms` only those with one of those words in the name. It starts the
+  servers and gives each test the address it wants. Set `PLAYWRIGHT_MODULE` and `CHROMIUM_EXECUTABLE` if Playwright is
+  installed elsewhere. All of them passed on 2026-12-30, so a failure is news: when a change to the design makes a test
+  wrong, change the test in the same PR. In a new test, pause before lifting a dragged finger: after a flick, Chromium
+  ignores taps for about half a second on any page. And tap well clear of a button you don't mean: Chromium moves a
+  finger's tap to a button a few pixels away.
 - A lab that behaves differently on a phone asks `watchNextPhone` or `isNextPhone`.
 - Never use the class name `.wrap` inside a lab; it's the page wrapper. Scope generic class names under the tab's root.

@@ -15,7 +15,7 @@ const cases=[
   ['induction','.fl-ind',/Magnet & coil/,'Coil controls','Number of turns','Key facts'],
   ['induction','.fl-ind',/AC generator/,'Coil controls','Magnetic flux density','Key facts'],
   ['induction','.fl-ind',/Eddy tubes/,null,null,'Key facts'],
-  ['gravity','.fl-grav',null,null,null,null],
+  ['gravity','.fl-grav',null,'Orbital readings',null,null],   // its radius slider stays on the stage
   ['practice',null,null,null,null,null],
 ];
 try{
@@ -35,17 +35,17 @@ try{
       if(mounted){
         await drawer.waitFor();
         assert.equal(await main.getAttribute('data-app-workspace-manual'),'');
-        const output=main.getByRole('region',{name:result,exact:true});
-        assert.ok(await output.isVisible());
+        const output=result&&main.getByRole('region',{name:result,exact:true});
+        if(output)assert.ok(await output.isVisible());
         const before=await main.locator('.stage').boundingBox();
-        await drawer.getByRole('button',{name:'Controls',exact:true}).press('Enter');
+        await p.locator('.ui-persistent-rail').getByRole('button',{name:'Controls',exact:true}).press('Enter');
         const setup=drawer.getByRole('region',{name:region,exact:true});await setup.waitFor();
         if(slider){
           const input=setup.getByRole('slider',{name:new RegExp(slider,'i')}).first();
           const val=await input.inputValue();
           await input.press('ArrowRight');assert.notEqual(await input.inputValue(),val);
         }
-        assert.ok(await output.isVisible());
+        if(output)assert.ok(await output.isVisible());
         assert.deepEqual(await main.locator('.stage').boundingBox(),before);
         const notch=drawer.getByRole('button',{name:/make this panel taller/i});
         await notch.press('End');
