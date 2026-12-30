@@ -1,0 +1,23 @@
+---
+/* The first paint uses the same trusted server catalogue and dock styles.
+   This is a static, temporary rail, not another interactive navigation system. */
+import ModuleIcon from './ModuleIcon.svelte';
+import { moduleLabel, type DockModule } from './model';
+interface Props { modules: DockModule[]; initial: string[]; tab?: string }
+const { modules, initial, tab } = Astro.props;
+---
+<div class="nav-dock-frame" data-nav-boot-rail data-route-tab={tab??''} hidden>
+  <nav class="nav-dock app-tabbar" aria-label="App navigation" data-display="both">
+    <div class="nav-rail-viewport">
+      <div class="nav-rail" data-nav-boot-slots></div>
+    </div>
+  </nav>
+  <div class="nav-pagination" data-nav-boot-dots aria-hidden="true"></div>
+  {modules.map(m=><template data-nav-boot-module={m.id} data-href={m.href} data-initial={initial.includes(m.id)?'1':undefined}>
+    {m.href?
+      <a class="nav-slot" href={m.href} aria-label={moduleLabel(m)} data-nav-boot-id={m.id}><ModuleIcon path={m.icon}/><span>{m.short}</span></a>:
+      <button class="nav-slot" type="button" disabled aria-label={moduleLabel(m)} data-nav-boot-id={m.id}><ModuleIcon path={m.icon}/><span>{m.short}</span></button>
+    }
+  </template>)}
+  <template data-nav-boot-dot><button class="nav-dot" type="button" disabled><i></i></button></template>
+</div>

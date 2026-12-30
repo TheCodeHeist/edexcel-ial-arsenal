@@ -222,7 +222,7 @@
 <button
   class="perf-btn tool-icon db-btn"
   type="button"
-  aria-label="Formula and Data Booklet (Alt+B)"
+  aria-label="Formula &amp; Data Booklet (Alt+B)"
   aria-expanded={asDock || undefined}
   title="Formula & Data Booklet (Alt+B)"
   onclick={() => (asDock ? hide() : show())}
