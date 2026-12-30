@@ -76,7 +76,9 @@ function run(init: Init) {
 
 /** Whether a link to `url` can soft-navigate from this page. */
 function soft(url: URL) {
-  return started && document.body.hasAttribute('data-softnav') && url.origin === location.origin &&
+  // During the static phone rail's first paint, normal links still work.
+  // Wait for the interactive island before preserving it across body swaps.
+  return started && !document.documentElement.hasAttribute('data-nav-boot') && document.body.hasAttribute('data-softnav') && url.origin === location.origin &&
     !HARD.test(url.pathname) && !/\.[a-z0-9]+$/i.test(url.pathname);
 }
 
@@ -193,7 +195,18 @@ async function go(url: URL, push: boolean, y = 0) {
           newTabs.replaceWith(oldTabs);
         }
       }
+      // The customizable dock is a hydrated island, not a direct body tab bar.
+      // Retain its actual rail when the destination uses the same component;
+      // rehydrating SSR defaults on every swap briefly paints the wrong width.
+      const oldDock = document.body.querySelector('[data-nav-dock]')?.closest('astro-island');
+      const nextDockFrame = body.querySelector<HTMLElement>('[data-nav-dock]');
+      const nextDock = nextDockFrame?.closest('astro-island');
+      const keepDock = oldDock && nextDock && !oldDock.hasAttribute('ssr')
+        && oldDock.getAttribute('component-url') === nextDock.getAttribute('component-url');
+      const nextTab = nextDockFrame?.dataset.navRouteTab ?? '';
+      if (keepDock) nextDock.replaceWith(oldDock);
       document.body.replaceWith(body);
+      if (keepDock) window.dispatchEvent(new CustomEvent('arsenal-navigation-route', {detail:nextTab}));
       // islands that just left the page unmount on this event (Astro's astro-island runtime)
       document.dispatchEvent(new Event('astro:after-swap'));
       dropStyles(doc);

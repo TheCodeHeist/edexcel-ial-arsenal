@@ -20,6 +20,11 @@
   import KeyboardHelp from './KeyboardHelp.svelte';
   import { Switch } from './switch';
 
+  let { navigationDock = false }: { navigationDock?: boolean } = $props();
+  let editNavigationQueued = false;
+  function editNavigation() { editNavigationQueued = true; open = false; }
+  function settingsClosed() { if (!editNavigationQueued) return; editNavigationQueued = false; requestAnimationFrame(() => window.dispatchEvent(new CustomEvent('arsenal-edit-navigation', { detail: host.querySelector('button') }))); }
+
   let t = $state<ThemeState | null>(null);
   let p = $state<PerfState | null>(null);
   let sf = $state<SurfaceState | null>(null);
@@ -175,7 +180,7 @@
     {#if active}<i class="perf-dot" aria-hidden="true"></i>{/if}
   </Popover.Trigger>
 
-  <Popover.Content class="perf-pop" label="Settings and accessibility" align="end" gap={10}>
+  <Popover.Content class="perf-pop" label="Settings and accessibility" align="end" gap={10} onClosed={settingsClosed}>
     <div class="perf-settings-scroll">{#if p && t && a}{@render settings(p, t, a)}{/if}</div>
   </Popover.Content>
   </Popover.Root>
@@ -293,6 +298,11 @@
 
     <div class="pp-sep" aria-hidden="true"></div>
 
+  {#if navigationDock && flat && sf?.surface === 'phone'}
+    <Button class="pp-nav-edit" onclick={editNavigation}>Edit bottom navigation bar <span aria-hidden="true">›</span></Button>
+    <div class="pp-sep" aria-hidden="true"></div>
+  {/if}
+
     <div class="tp-h">
       <b>Performance</b>
       <b class="tp-note">{presetLabel}{p.autoTuned ? ' · Auto' : ''}</b>
@@ -371,3 +381,7 @@
 
 <ProgressModal />
 <KeyboardHelp />
+
+<style>
+:global(.pp-nav-edit){display:flex;justify-content:space-between;align-items:center;min-height:44px;width:100%;text-align:left}
+</style>
