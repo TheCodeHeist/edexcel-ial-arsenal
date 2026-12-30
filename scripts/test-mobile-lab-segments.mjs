@@ -24,7 +24,6 @@ async function context({viewport,surface='phone',layout='next',a11y=null,dark=fa
   const ctx=await browser.newContext({...(surface==='phone'?devices['iPhone 13']:surface==='tablet'?devices['iPad (gen 7)']:{}),
     viewport,screen:viewport,deviceScaleFactor:1,reducedMotion:'no-preference',serviceWorkers:'block'});
   await ctx.addInitScript(({layout,a11y,dark})=>{
-    localStorage.setItem('arsenal-layout',JSON.stringify(layout));
     localStorage.setItem('arsenal-mode',JSON.stringify(dark?'dark':'light'));
     if(a11y)localStorage.setItem('arsenal-a11y',JSON.stringify(a11y));
   },{layout,a11y,dark});

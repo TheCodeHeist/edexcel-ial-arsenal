@@ -3,7 +3,7 @@
 @import "../components/blocks/practice-shell/practice-shell.css";
 @import "./sim-blocks.css";
 
-/* A lab wants the room: a wider column than a reading page, and no Classic page's full-height wrapper. */
+/* A lab wants the room: a wider column than a reading page, and no full-height wrapper. */
 .flat.lab-page .sheet-in{max-width:1440px}
 .flat.lab-page .wrap{min-height:0;max-width:none;margin:0}
 body.flat.lab-page{padding-bottom:0}
@@ -17,7 +17,7 @@ body.flat.lab-page{padding-bottom:0}
 .flat.lab-page :is(.hud,.zb,.dock,.board-selbar,.app-deck-bar,.app-tabbar){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .flat.lab-page :is(.dock,.app-deck-bar,.app-tabbar){background:var(--panel)}
 
-/* Phone: the lab's own app bar and bottom panels (SimHeader, SimWorkspace) fill the screen, as on Classic. The
+/* Phone: the lab's own app bar and bottom panels (SimHeader, SimWorkspace) fill the screen. The
    shell's bar, ribbon, tab bar and footer step aside. The bar's search, booklet and settings stay mounted (the lab's
    ⋯ menu opens them), so its box goes and its buttons hide rather than the whole bar. */
 :root[data-surface="phone"] .flat.lab-page :is(.bar,.bar-r,.perf-wrap){display:contents}
@@ -36,7 +36,7 @@ body.flat.lab-page{padding-bottom:0}
 :root[data-surface="phone"][data-ui="flat"] body.sim .picker[data-lab-option-wrap]>button{
   max-width:100%;white-space:normal;overflow-wrap:anywhere;scroll-snap-align:none
 }
-/* The shell already spans the viewport; only the padded Classic layout needs a negative header margin. */
+/* The shell already spans the viewport, so the header needs no negative margin. */
 :root[data-surface="phone"] body.flat.lab-page .top{margin-inline:0}
 /* the status line's counters at the size of the bar's own (--ctl is the bar's control height) */
 .flat.lab-page .statusbar{--ctl:30px}

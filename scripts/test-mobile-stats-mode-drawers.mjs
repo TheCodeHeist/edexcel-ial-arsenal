@@ -16,7 +16,6 @@ async function open(mode, { width = 390, height = 844, mobile = true, layout = '
     ...(mobile ? devices['iPhone 13'] : {}),
     viewport, screen: viewport, deviceScaleFactor: 1, reducedMotion: 'reduce', serviceWorkers: 'block',
   });
-  await context.addInitScript(value => localStorage.setItem('arsenal-layout', JSON.stringify(value)), layout);
   const page = await context.newPage();
   page.setDefaultTimeout(9000);
   const errors = [];

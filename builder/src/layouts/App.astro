@@ -1,8 +1,8 @@
 ---
 /* The course studio's one page frame (issue #11). The studio is its own small site, apart from the main one
    (docs/decisions.md), so it has none of the site's chrome: no tabs, Kernel or search, just the studio filling the
-   window. It shares the site's look: the same tokens and flat styles, and the same before-first-paint script, so a
-   saved palette and light or dark mode apply before anything is drawn. */
+   window. It has the site's look: the same frame with a flat canvas floating in it (body.flat, src/styles/flat.css),
+   and the same before-first-paint script, so light or dark mode applies before anything is drawn. */
 import '../../../src/styles/global.css';
 import '../../../src/styles/flat.css';
 import 'katex/dist/katex.min.css';
@@ -26,14 +26,15 @@ Astro.csp?.insertScriptHash(await scriptHash(boot));
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <script is:inline set:html={boot}></script>
 </head>
-<body class="studio-body">
+<body class="flat studio-body">
+  <div class="frame" aria-hidden="true"></div>
   <slot />
 </body>
 </html>
 
 <style is:global>
   /* the studio fills the window and its panes scroll on their own; on a phone the page scrolls as usual */
-  :root:has(body.studio-body) { background: var(--bg); }
-  body.studio-body { margin: 0; padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); min-height: 100dvh; }
+  body.flat.studio-body { margin: 0; padding: 0 env(safe-area-inset-right, 0px) 0 env(safe-area-inset-left, 0px); min-height: 100dvh; }
   :root:not([data-surface="phone"]) body.studio-body { height: 100dvh; overflow: hidden; }
+  :root:root:not([data-surface="phone"]) { scrollbar-gutter: auto; }   /* the page itself never scrolls here, so no strip for a scrollbar */
 </style>

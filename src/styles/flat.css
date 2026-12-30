@@ -2,8 +2,9 @@
 @import "../components/blocks/page-header/page-header.css";
 @import "../components/blocks/question-list/question-list.css";
 @import "../components/ui/item/item.css";
-/* Flat design layer (the 2026-12 redesign), loaded by Shell.astro after global.css and scoped to
-   <html data-ui="flat">. The Classic styles under it go in the clean-up after the switch (#313).
+/* The look of every page (the 2026-12 redesign), loaded by Shell.astro and the Course Studio after global.css.
+   Its rules start from <html data-ui="flat"> or body.flat. Both are always there now; they stay in the selectors
+   because dropping them would lower every rule's specificity and change which one wins.
 
    The idea: one flat, calm canvas that floats inside a softly tinted frame, like a browser's web view sitting in its
    window. Colour lives in the frame and in a faint bloom at the top of the canvas, never in translucent glass, so it
@@ -58,8 +59,8 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 :root[data-aurora="off"] .flat .frame::after,:root[data-surface="phone"] .flat .frame::after{display:none}   /* a phone's canvas covers the frame */
 /* Nothing in the redesign blurs what's behind it: the blur is worked out again on every frame the page scrolls, which
-   a weak device can't keep up with. Whatever sits over content gets a solid fill instead. These are the parts shared
-   with Classic that blur there (the rest are under "shared components, flattened"); add any new one here, not with a
+   a weak device can't keep up with. Whatever sits over content gets a solid fill instead. These are the parts
+   whose own styles blur (the rest are under "shared components, flattened"); add any new one here, not with a
    rule for every element, which costs more than it saves. */
 .flat :is(.mock-bar,.bank-bar,.q-jump,.ip-bar){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .flat :is(.mock-bar,.bank-bar,.q-jump,.ip-bar){background:var(--card)!important}
@@ -268,7 +269,7 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
 .flat .db-dock .modal-head .modal-x svg{width:17px;height:17px}
 .flat .db-dock .modal-head .modal-x:hover{color:var(--accent);background:var(--accent-soft)}
 :root:not([data-surface="phone"]) .flat .kx-panel:not(.docked){bottom:max(20px,env(safe-area-inset-bottom));transform-origin:100% 0}
-/* light/dark/auto lives in Settings, so the bar has the Settings gear and no mode switch (Shell renders no ThemePicker) */
+/* light/dark/auto lives in Settings, so the bar has the Settings gear */
 .flat .bar .perf-btn,.flat .bar .seg{background:transparent;border-color:transparent}
 .flat .bar .perf-btn:hover{background:var(--wash)}
 .flat .bar .seg{padding:2px;border:1px solid var(--hair);background:var(--card)}
@@ -276,9 +277,9 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
 .flat .bar .seg svg{width:15px;height:15px;display:block}
 
 /* ---------- shared components, flattened ---------- */
-.flat :is(.glass,.panel,.tabs,.seg,.theme-btn,.perf-btn,.search,.flow,.at,.rx,.ask){
+.flat :is(.glass,.panel,.tabs,.seg,.perf-btn,.search,.flow,.at,.rx,.ask){
   -webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border-color:var(--hair);box-shadow:none}
-.flat :is(.theme-pop,.modal-box){-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border:1px solid var(--hair);
+.flat .modal-box{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card);border:1px solid var(--hair);
   box-shadow:0 28px 70px -24px var(--shadow),0 2px 8px color-mix(in srgb,var(--ink) 7%,transparent)}
 .flat .tabs>a>.ind,.flat .tabs>.ind{box-shadow:none}
 /* the spotlight that follows the mouse takes the card's own subject colour */
@@ -321,7 +322,6 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
   transition:opacity .25s,transform .3s var(--spring)}
 .flat .subject:focus-visible .arrow{opacity:1;transform:none}
 @media (hover:none){ .flat .subject .arrow{opacity:.85;transform:none} }
-.flat .go-row{display:flex;flex-wrap:wrap;gap:4px 16px}
 .flat .go.soft{color:var(--muted)}
 .flat .go.soft:hover{color:var(--ink)}
 .flat .subject.wanted{background:transparent;border:1.5px dashed var(--hair-2)}
@@ -612,7 +612,6 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
 .flat .res-buckets{display:flex;flex-direction:column;gap:14px}
 .flat .res-bucket{position:relative;padding-top:14px;border-top:1px solid var(--hair);scroll-margin-top:84px}
 .flat .res-bucket:first-child{padding-top:0;border-top:0}
-.flat .res-anchor{position:absolute;top:-84px;left:0;width:1px;height:1px;pointer-events:none}
 .flat .res-bhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 10px;margin-bottom:10px}
 .flat .res-bhead :is(h4,h5){margin:0;flex:1 1 18ch;font-size:14.5px;font-weight:650;line-height:1.35}
 .flat .res-bacts{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;margin-left:auto}
@@ -963,4 +962,3 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
 :root[data-a11y-text] .flat .seg>.ind{border-radius:var(--r-md)}
 /* small counts inside chips and legends (their components set them in em, which came out under 10px) */
 .flat :is(.fchip,legend,.if-seen) small,.flat .if-bv small{font-size:11px}
-:root[data-ui="flat"][data-surface="phone"] .app-tabbar .app-tab-l{font-size:11px}

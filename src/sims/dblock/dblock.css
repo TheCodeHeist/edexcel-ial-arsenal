@@ -1,6 +1,6 @@
 /* d-Block Colour Bench: the three-bay bench (stock shelf | test tube on the white tile with the reagent rack |
    notebook) and the colour atlas. Shared pieces (notebook entries, reaction cards, flowcharts, self-test) are in
-   src/styles/sim.css. */
+   src/styles/sim-blocks.css. */
 
 .layout{display:grid;grid-template-columns:230px minmax(0,1fr) minmax(320px,410px);gap:16px;align-items:start}
 

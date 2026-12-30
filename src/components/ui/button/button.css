@@ -4,7 +4,7 @@
 
    The redesign (.flat) draws it flatter: a card surface, a hairline, no inner highlight, and a press that sinks.
 
-   Imported straight after controls.css (global.css, sim.css), where these rules always were, so every rule that
+   Imported straight after controls.css (global.css), where these rules always were, so every rule that
    adjusts a button in one place still wins the same way. Places that change a button's size or width (a phone
    toolbar, a card's footer) keep those rules beside their own layout. */
 .btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rim);background:var(--raised);box-shadow:inset 0 1px 0 var(--hl);border-radius:999px;padding:6px 12px;

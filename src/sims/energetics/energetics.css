@@ -1,4 +1,4 @@
-/* Energetics Lab. Shared 3D frame, HUD chips, readings, layout and practice come from src/styles/sim.css.
+/* Energetics Lab. Shared 3D frame, HUD chips, readings, layout and practice come from src/styles/sim-blocks.css.
    All tab-specific rules below are scoped under .en-* classes. */
 
 /* ===== shared SVG & equation box ===== */
@@ -39,7 +39,7 @@
 /* ===== Entropy ===== */
 .en-ent .en-dg{margin-top:14px;border-top:1px solid var(--line);padding-top:6px}
 
-/* ===== Practice figures (3-column practice layout & topic sidebar come from src/styles/sim.css) ===== */
+/* ===== Practice figures (3-column practice layout & topic sidebar come from src/styles/sim-blocks.css) ===== */
 .enfig{width:100%;max-width:320px;height:auto;font-family:var(--f-mono);overflow:visible}
 .enfig .ax{stroke:var(--ink);stroke-width:1.4}
 .enfig .curve{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round}

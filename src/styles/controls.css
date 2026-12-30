@@ -1,5 +1,5 @@
 /* Chrome and controls shared by the hub and every simulation (design book §2, §3, §6, §7):
-   top bar, tabs, status line, buttons, chips, segmented controls, sub-tabs, filter chips, theme picker. */
+   top bar, tabs, status line, buttons, chips, segmented controls, sub-tabs, filter chips. */
 
 /* ===== Top bar: title | theme pill | tabs ===== */
 /* view-transition-name makes .top a stacking context, so it needs its own z-index for the theme popover to sit above main */
@@ -11,7 +11,6 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .brand h1 a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.28em}
 .brand h1 .logo{flex:none;width:1.05em;height:1.05em;border-radius:.11em;box-shadow:0 4px 14px -6px rgba(0,0,0,.45)}
 .top .top-tools{grid-area:theme;display:flex;align-items:center;gap:8px}
-.top .theme-wrap{grid-area:theme}
 .top .tabs{grid-area:tabs}
 .sim-back-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 8px}
 .sim-back-row .eyebrow{margin:0}
@@ -100,10 +99,6 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 /* ===== Filter chips ===== */
 .filters{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
 
-/* ===== Appearance mode switch (ThemePicker.svelte) ===== */
-.mode-seg{height:var(--ctl);padding:3px;align-items:stretch}
-.mode-seg button{display:inline-flex;align-items:center;justify-content:center;width:36px;padding:0}
-.mode-seg svg{width:16px;height:16px}
 
 /* ===== Settings popover (PerfPicker.svelte) ===== */
 .perf-wrap{position:relative}
@@ -141,8 +136,6 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 .pp-lbl{font:600 11px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .pp-seg{padding:2px}
 .pp-seg button{padding:4px 9px;font-size:12px;display:inline-flex;align-items:center;gap:5px}
-.pp-beta{padding:2px 5px;border-radius:999px;background:var(--accent-soft);color:var(--ink);font:700 9.5px/1 var(--f-mono);letter-spacing:.06em;text-transform:uppercase}
-.seg button[aria-pressed="true"] .pp-beta{background:color-mix(in srgb,var(--bg) 22%,transparent);color:var(--bg)}
 .pp-hint{margin:0 4px 8px;font:500 11px/1.35 var(--f-body);color:var(--muted)}
 .pp-updates{padding:0 4px}.pp-updates .pp-hint{margin:0}
 .pp-upd{display:flex;gap:6px;margin:8px 0}
@@ -335,15 +328,12 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
 }
 @media (max-width:760px){
   .top{padding-block:16px 12px}
-  .mode-seg button{width:32px}
-  .mode-seg svg{width:15px;height:15px}
   .eyebrow{font-size:10px;letter-spacing:.1em;margin-bottom:6px}
   .tabs>a,.tabs>button{padding:0 10px}
 }
 @media (max-width:640px){
   .top, body.sim .top{grid-template-columns:minmax(0,1fr);grid-template-areas:"brand" "theme" "tabs";gap:10px}
   .top .top-tools{justify-content:flex-start;width:100%}
-  .top .top-tools .mode-seg{margin-left:auto}
   .top .tabs, body.sim .top .tabs{justify-self:stretch}
 }
 @media (max-width:560px){
@@ -354,5 +344,5 @@ body.sim .top .tabs{justify-self:start;max-width:100%}
   .statusbar{padding-block:8px}
   .sb-l{font-size:13px}
 }
-@media (max-width:480px){ .tabs .lg{display:none} .tabs .sm{display:inline} .mode-seg button{width:28px} }
+@media (max-width:480px){ .tabs .lg{display:none} .tabs .sm{display:inline} }
 @media (max-width:380px){ .top .tabs>a,.top .tabs>button{font-size:12.5px;padding:0 8px} .top{gap:12px 6px} }

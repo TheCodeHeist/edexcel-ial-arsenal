@@ -146,8 +146,8 @@ To check a page, open it in a browser with the API on and run this in the consol
 - **The phone lab tests** (`scripts/test-mobile-*`, `test-persistent-*`, `test-phone-*` and friends) aren't in the build or CI:
   run them when you touch a lab or the drawer. Serve `dist/` on port 4321 and set `ARSENAL_URL`, `PLAYWRIGHT_MODULE` and
   `CHROMIUM_EXECUTABLE`; `test-carbon-mobile` wants the lab's full address in `CARBON_URL`. `test-persistent-group` and
-  `test-persistent-drawer` need `astro dev` instead, because they load a Svelte fixture. All 43 passed on 2026-12-29. In a
+  `test-persistent-drawer` need `astro dev` instead, because they load a Svelte fixture. The `.cjs` ones take `BASE_URL` and `CHROMIUM_PATH` instead, and `test-dialog-layer` needs `astro dev` too.
+  On 2026-12-30, 12 fail on `main` since the drawer work of 29–30 December (listed in #313). In a
   new test, pause before lifting a dragged finger: after a flick, Chromium ignores taps for about half a second on any page.
-- A lab that behaves differently on the redesign's phones asks `watchNextPhone` or `isNextPhone`, which go by the page
-  it's on. Don't read the saved design (`getLayout`) for it.
+- A lab that behaves differently on a phone asks `watchNextPhone` or `isNextPhone`.
 - Never use the class name `.wrap` inside a lab; it's the page wrapper. Scope generic class names under the tab's root.

@@ -18,7 +18,6 @@ try {
     [devices['Desktop Chrome'], 'next'],
   ]) {
     const context = await browser.newContext({ ...device, reducedMotion: 'reduce', serviceWorkers: 'block' });
-    await context.addInitScript(choice => localStorage.setItem('arsenal-layout', JSON.stringify(choice)), layout);
     try {
       const page = await context.newPage();
       page.setDefaultTimeout(12000);

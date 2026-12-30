@@ -280,9 +280,8 @@ overlay while the first drawer is animating away. The New Design phone lab uses 
 that popover is not itself a bottom sheet. Preserve native destination focus and handoff.
 
 The phone New Beta Modes sheet opts into `syncSheetScrim`: its native backdrop and sheet use the shared
-motion timing, and the scrim fades only below the lowest snap point. Classic and other drawers retain
-their default behavior. An optional `SimHeader.onPhoneOverlayChange(open, kind)` lets an owning workspace
-stage its own launcher around the native overlay; it doesn't render or control the launcher.
+motion timing, and the scrim fades only below the lowest snap point. Other drawers retain
+their default behavior.
 
 To smoke-test on the Kinetics route, start the local dev server and run
 `ARSENAL_URL=http://localhost:4329 node scripts/test-native-sim-header.mjs`. Install Playwright and Chromium in

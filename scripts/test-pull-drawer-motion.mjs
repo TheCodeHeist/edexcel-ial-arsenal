@@ -18,7 +18,7 @@ const near=(a,b,t=1)=>assert.ok(Math.abs(a-b)<=t,`${a} vs ${b}`);
 try {
  for(const [width,height,scheme] of [[320,568,'light'],[390,844,'dark'],[667,375,'light']]){
   const page=await browser.newPage({...devices['iPhone 13'],viewport:{width,height},deviceScaleFactor:1,colorScheme:scheme,reducedMotion:'no-preference'});
-  await page.addInitScript(scheme=>{localStorage.setItem('arsenal-layout','"next"');localStorage.setItem('arsenal-mode',JSON.stringify(scheme));},scheme);
+  await page.addInitScript(scheme=>{localStorage.setItem('arsenal-mode',JSON.stringify(scheme));},scheme);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   for(const [path,label] of cases){
    await page.goto(base+'/'+path,{waitUntil:'domcontentloaded'});

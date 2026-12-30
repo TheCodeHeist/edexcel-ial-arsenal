@@ -25,7 +25,6 @@ async function page(width,height,layout,{desktop=false,motion='no-preference'}={
     const hideToolbar=()=>{const bar=document.querySelector('astro-dev-toolbar');if(bar)bar.style.display='none';};
     const observer=new MutationObserver(hideToolbar); observer.observe(document,{childList:true,subtree:true});
   });
-  await p.addInitScript(layout=>localStorage.setItem('arsenal-layout',JSON.stringify(layout)),layout);
   return {p,errors};
 }
 async function rest(p,height){

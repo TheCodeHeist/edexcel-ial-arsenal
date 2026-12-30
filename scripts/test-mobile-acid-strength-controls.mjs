@@ -20,7 +20,6 @@ async function run(layout,size,phone){
  const ctx=await browser.newContext({...touch,viewport:size,screen:size,deviceScaleFactor:1,serviceWorkers:'block'});
  try{
    await ctx.addInitScript(layout=>{
-     localStorage.setItem('arsenal-layout',JSON.stringify(layout));
      window.acidGl=new Map();
      const get=HTMLCanvasElement.prototype.getContext;
      HTMLCanvasElement.prototype.getContext=function(type,...args){

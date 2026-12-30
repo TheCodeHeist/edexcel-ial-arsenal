@@ -61,7 +61,7 @@ Ordinary dialogs and phone sheets still use `Dialog.Content` / `Drawer.Content`.
 A primitive with one part (a `Button`, a `Badge`) exports it by name: `import { Badge } from '../ui/badge'`.
 
 A block's folder is the same, in `src/components/blocks/<name>/`. Its CSS is imported once from the stylesheet of
-the pages that use it (`practice-shell.css` from `sim.css`, since only labs have a Practice tab).
+the pages that use it (`practice-shell.css` from `lab-next.css`, since only labs have a Practice tab).
 
 ## Rules for primitives
 
@@ -75,7 +75,7 @@ the pages that use it (`practice-shell.css` from `sim.css`, since only labs have
    `matchMedia('(max-width…')`). A CSS width query that only reflows content to fit the space is fine.
 3. **Looks come from tokens only:** colours, `--scrim`, the `--z-*` stacking scale and the `--sheet-*` values in
    `tokens.css`. No hex, no `rgba()`, no bare z-index numbers. It has to work in every palette, in light and dark,
-   with glass on or off, and in the redesign (`data-ui="flat"`).
+   and with glass on or off.
 4. **Variants are props, not extra classes.** `<Button variant="ghost" size="sm">`, `<Badge tone="bad">`. The
    component sets `data-variant`/`data-size`/`data-tone`, and its CSS file styles those attributes. Every part also
    takes a `class` prop that is added to its own, for layout tweaks (margins, grid placement), never to restyle it.
@@ -85,7 +85,7 @@ the pages that use it (`practice-shell.css` from `sim.css`, since only labs have
    either mounts one Svelte feature that uses the parts, or uses the primitive's `.astro` twin plus its `.ts`
    behaviour (for example `data-dialog` attributes wired up once per page). Both emit the same classes, so they
    look the same.
-7. **Each primitive's CSS file is imported once**, from `src/styles/ui.css`, which `global.css` and `sim.css` load.
+7. **Each primitive's CSS file is imported once**, from `src/styles/ui.css`, which `global.css` loads.
    Features don't import primitive CSS themselves.
 8. **Write a short "why" comment at the top of each part**, like the rest of the code, and list the primitive in
    the table below when you add it.
@@ -118,7 +118,7 @@ Status: **planned** → **built** → **adopted** (every copy moved over). Count
 |---|---|---|
 | `dialog` | built: KeyboardHelp, ProgressModal, FunctionsGuide, the search palette (CommandPalette), the booklet as a pop-up (DataBooklet; docked it waits for `sidebar`); ContributionDialog stays an Astro `<dialog>` but is the same sheet on a phone (`dialog/native.ts`) ([page](../design-system/ui/dialog.md)) | none. cropZoom's full-screen picture viewer is left on purpose: dragging it pans the picture |
 | `alert-dialog` | built: `ask()` for loading a saved copy over your answers (SolveBar), a big question-bank PDF. The other four `confirm()`s became Undo toasts. The build fails on a new `confirm()` or `alert()` ([page](../design-system/ui/alert-dialog.md)) | none |
-| `drawer` | built: SimHeader's Modes and Tools sheets, Carbon's Classic phone drawer and New Design phone real-morph material rail (`sims/carbon/PhoneDrawer.svelte`), and the engine and notch behind `SimWorkspace`'s docked lab panels and every Popover on a phone ([page](../design-system/ui/drawer.md)) | none |
+| `drawer` | built: SimHeader's Modes sheet, Carbon's phone real-morph material rail (`sims/carbon/PhoneDrawer.svelte`), and the engine and notch behind `SimWorkspace`'s docked lab panels and every Popover on a phone ([page](../design-system/ui/drawer.md)) | none |
 | `sheet` | built (`ui/sheet/`, a Dialog from the side; a bottom sheet on a phone); nothing uses it yet ([page](../design-system/ui/sheet.md)) | nothing hand-built yet. It's here so a side panel over the page is never built inside a feature again |
 | `sidebar` | built (`ui/sidebar/`: `roomFor`, `dock`, `lineUp`, `resizer`, `<Sidebar.Resize>`); the question list (`explorerDock.ts`) and Kernel and the booklet (`sideWindow.svelte.ts`) run on it, and the boot scripts use the same widths; a new hand-written `role="separator"` fails the build ([page](../design-system/ui/sidebar.md)) | `SideTabs` (the right-hand window's Kernel/Booklet switch: its own slide between the two windows' copies). The two windows still dock at different widths on purpose (1024px left, 1100px right), now in one place |
 | `popover` | built: settings (PerfPicker), OwnAI's and AskElsewhere's cards (the plain-HTML one through `openPopover`), PaperExplorer's panel, InkPad's thickness box; a bottom sheet on a phone ([page](../design-system/ui/popover.md)) | none |
@@ -198,8 +198,8 @@ used everywhere. Counts are files and uses in `src/` (December 2026).
 | `question-list` | built (`blocks/question-list/`: Root, Head, Row; `Root.astro`); paper, topic, bank and mock lists use it ([page](../design-system/ui/question-list.md)) | the question list window (`.pq-ex`, `.qt-row`); docked, it's a `sidebar` |
 | `unit-picker` | built (`blocks/unit-picker/`); all 7 unit rails use it ([page](../design-system/ui/unit-picker.md)) | the `.unit-rail` / `.u-pill` row (code, name, count) |
 | `page-header` | built (`blocks/page-header/PageHeader.astro`, and `PageHeader.svelte` for the labs on the redesign's shell); every redesign page head uses it ([page](../design-system/ui/page-header.md)). `typography` (eyebrows, ledes elsewhere) is still planned | `.pp-head`, `.pp-back`, `.lede` |
-| `section` | built as `section-header` (`blocks/section-header/`, Astro and Svelte); Classic's `.section-h` and the redesign's `.sec-h` are one markup now ([page](../design-system/ui/section-header.md)). `.sec` stays a class | `.sec` with `.sec-h` / `.section-h` headings |
-| `credit-note` | built (`blocks/credit-note/`: `CreditNote.astro`, `Sources.astro`, `PAPER_SOURCES`); every credit on Classic and the redesign uses it, and one written by hand fails the build ([page](../design-system/ui/credit-note.md)). `.paper-note` is the Alert primitive | `.credit-note`, `.pp-credit`, `.pq-credit` |
+| `section` | built as `section-header` (`blocks/section-header/`, Astro and Svelte); `.section-h` and `.sec-h` are one markup now ([page](../design-system/ui/section-header.md)). `.sec` stays a class | `.sec` with `.sec-h` / `.section-h` headings |
+| `credit-note` | built (`blocks/credit-note/`: `CreditNote.astro`, `Sources.astro`, `PAPER_SOURCES`); every credit uses it, and one written by hand fails the build ([page](../design-system/ui/credit-note.md)). `.paper-note` is the Alert primitive | `.credit-note`, `.pp-credit`, `.pq-credit` |
 | `empty-state` | built: it is `ui/empty`'s card form, used by every "nothing here yet" view | `.empty-state` / `.empty` (37 files), built on the `empty` primitive |
 | `ask-pair` | built (`blocks/ask-pair/`: `AskPair.astro`, `AskPair.svelte`); paper, topic and answer rows use it ([page](../design-system/ui/ask-pair.md)). The labs' two copies wait while the labs are on hold | the "Ask Kernel" + "Ask elsewhere" button pair (`.kx-ask-pair`) |
 | `tool-card` | exists (`ToolCard.svelte`) | tool tiles on hub pages |

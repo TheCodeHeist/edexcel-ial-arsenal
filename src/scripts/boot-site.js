@@ -1,7 +1,6 @@
 /* Before first paint: restore palette, mode, perf, accessibility, and surface (phone/tablet/desktop, respecting Desktop Mode). */
 (function () {
   var r = document.documentElement, g = function (k, d) { try { var v = localStorage.getItem('arsenal-' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } };
-  var isFlat = r.getAttribute('data-ui') === 'flat';
   var m = g('mode', 'auto'); if (m !== 'light' && m !== 'dark') m = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   var pal = g('palette', null); if (!pal) pal = matchMedia('(prefers-contrast: more)').matches ? 'hc' : 'catppuccin';
   r.setAttribute('data-palette', pal); r.setAttribute('data-mode', m);
@@ -11,7 +10,7 @@
   /* Kernel or the booklet was open beside the last page: make room now, so the page doesn't jump when it loads
      (sideWindow.svelte.ts, with the same limits; arsenalDockMin is ui/sidebar's, pasted in by bootScript.ts) */
   try {
-    if (isFlat && sf === 'desktop' && w >= arsenalDockMin.right && sessionStorage.getItem('arsenal-side')) {
+    if (sf === 'desktop' && w >= arsenalDockMin.right && sessionStorage.getItem('arsenal-side')) {
       var dw = parseInt(g('booklet-dock-w', 0), 10);
       r.setAttribute('data-booklet-docked', '');
       if (dw > 0) r.style.setProperty('--db-dock-w', Math.round(Math.min(Math.max(dw, 320), Math.min(760, w * 0.6))) + 'px');

@@ -1,8 +1,8 @@
-/* Practice shell (blocks/practice-shell): the Practice tab of every lab. Imported once, from src/styles/sim.css, since
+/* Practice shell (blocks/practice-shell): the Practice tab of every lab. Imported once, from src/styles/sim-blocks.css, since
    only labs have one. A lab may tweak its own figure, prompt size or option grid under its own class
    (.mc-practice .figure …) but never rebuilds the layout or the topic list.
 
-   The grid rules use .practice:where(.layout) on purpose: one class beats the generic :where(.layout) grid in sim.css
+   The grid rules use .practice:where(.layout) on purpose: one class beats the generic :where(.layout) grid in sim-blocks.css
    whatever the order, while a lab's own .layout.practice rule (stars.css) still beats this one. */
 
 /* Layout: question + figure, with the topic list as a first column when the lab has one. */
@@ -23,7 +23,7 @@
 .layout.practice .topicsel .ui-select{width:100%}
 .layout.practice .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
-/* Question (the option buttons, verdict and working share their look with the labs' Predict tabs, in sim.css) */
+/* Question (the option buttons, verdict and working share their look with the labs' Predict tabs, in sim-blocks.css) */
 .layout.practice .qprompt{font-size:16px;line-height:1.55;white-space:pre-line}
 
 /* Figure (one class only, so a lab can set its own padding) */

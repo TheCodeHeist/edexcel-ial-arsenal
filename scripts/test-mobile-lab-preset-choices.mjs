@@ -8,7 +8,6 @@ const viewport={width:390,height:844};
 async function context(theme,layout='next'){
  const ctx=await browser.newContext({...devices['iPhone 13'],viewport,screen:viewport,deviceScaleFactor:1,serviceWorkers:'block'});
  await ctx.addInitScript(({theme,layout})=>{
-   localStorage.setItem('arsenal-layout',JSON.stringify(layout));
    localStorage.setItem('arsenal-mode',JSON.stringify(theme));
  },{theme,layout});
  return ctx;

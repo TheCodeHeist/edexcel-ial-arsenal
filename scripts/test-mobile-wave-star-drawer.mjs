@@ -20,7 +20,6 @@ try {
     const page=await browser.newPage({...(mobile?devices['iPhone 13']:{}),viewport:{width,height:844},reducedMotion:'reduce'});
     page.setDefaultTimeout(12000);
     await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
-    await page.addInitScript(layout=>localStorage.setItem('arsenal-layout',JSON.stringify(layout)),layout);
     const errors=[];
     page.on('pageerror',error=>errors.push(error.message));
     for (const [route,hash,view,result,control,role='slider'] of rows.filter(r=>!process.env.ARSENAL_DRAWER_CASES || r[0].startsWith(process.env.ARSENAL_DRAWER_CASES))) {

@@ -45,7 +45,6 @@ async function check(browser, item, [layout, width, height, touch, native]) {
   page.setDefaultTimeout(12000);
   try {
     await page.addInitScript((choice) => {
-      localStorage.setItem('arsenal-layout', JSON.stringify(choice));
       localStorage.setItem('arsenal-motion', '"reduced"');
     }, layout);
     await page.goto(new URL(`/maths/mechanics-lab/#${item.mode}`, base).href, { waitUntil: 'domcontentloaded' });

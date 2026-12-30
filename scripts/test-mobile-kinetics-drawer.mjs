@@ -6,7 +6,6 @@ import { createRequire } from 'node:module';
 const { chromium, devices } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-webgl']});try{
  const page=await b.newPage({...devices['iPhone 13'],viewport:{width:390,height:820},reducedMotion:'reduce'});page.setDefaultTimeout(7500);
- await page.addInitScript(()=>{if(!localStorage.getItem('arsenal-layout'))localStorage.setItem('arsenal-layout','"next"')});
  const url=(process.env.ARSENAL_URL ?? 'http://127.0.0.1:4382')+'/chemistry/kinetics-lab/';
  const route=m=>page.goto(url+'?mode='+m+'#'+m,{waitUntil:'domcontentloaded'});
  const group=page.getByRole('group',{name:'Kinetics workspace panels'});
@@ -63,6 +62,6 @@ const { chromium, devices } = createRequire(import.meta.url)(process.env.PLAYWRI
  assert.ok(await state(true) > initial);
  console.log('PASS short landscape touch expands the same drawer');
  await route('practice');await page.locator('.layout.practice').waitFor();assert.equal(await group.count(),0);
- await page.evaluate(()=>localStorage.setItem('arsenal-layout','"next"'));await page.setViewportSize({width:1280,height:800});await route('orders');await page.locator('.layout.kn-orders>.side').waitFor();assert.equal(await group.count(),0);
+ await page.setViewportSize({width:1280,height:800});await route('orders');await page.locator('.layout.kn-orders>.side').waitFor();assert.equal(await group.count(),0);
  console.log('PASS Practice/desktop legacy routes');
 }finally{await b.close()}})().catch(e=>{console.error(e);process.exit(1)});

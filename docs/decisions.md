@@ -52,7 +52,7 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **The labs live in the redesign's shell** (owner, 2026-12-23; this replaces "one version, two looks"). All 16 moved
   one at a time on 2026-12-23. Each lab's page is on `LabShell.astro`: the same
   frame, bar, Ask button and footer as every redesigned page, and the redesign's page header (back pill to the
-  subject, title, mode tabs) drawn by `SimHeader.svelte` when it finds the shell. A new lab needs one page. On a phone
+  subject, title, mode tabs) drawn by `SimHeader.svelte`. A new lab needs one page. On a phone
   the lab keeps its own app bar and panels, and the shell's bar, ribbon, tab bar and footer step aside (`lab-next.css`).
 - **New Design phone lab fidelity is judged against the original reviewed mobile preview** (contributor direction,
   2026-12-24): [original PR #171 preview](https://mobile-tools-refresh.ial-arsenal-dev.pages.dev/next/),
@@ -62,7 +62,7 @@ usually after the alternative was tried. Add a short entry when you make a new d
   geometry at rest and in motion, hit targets during motion, content/outer insets, and the same controls in portrait
   and landscape. Keep focus/keyboard access, safe-area protection, reduced motion, and semantic state without visible
   substitutions where feasible. Adopt and verify the lab-specific opt-in one lab at a time; the first is d-Block
-  Colour Bench. Do not change unrelated tools, Classic, tablet, desktop, or upstream history as part of this review.
+  Colour Bench. Do not change unrelated tools, tablet, desktop, or upstream history as part of this review.
 - **The redesign must never be heavier than Classic** (owner, 2026-12-16), judged on a computer with no graphics card and
   a slow processor. So on its pages and in the labs' flat look: nothing moves on its own in the background, nothing
   blurs what's behind it, `:has()` stays off big containers, and scripts don't measure the page while it loads (use an

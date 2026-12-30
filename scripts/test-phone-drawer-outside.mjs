@@ -9,7 +9,6 @@ for(const [width,height] of [[390,844],[667,375]]){
  for(const [tool,subject,mode,trigger] of specs){
   const p=await b.newPage({...devices['iPhone 13'],viewport:{width,height},deviceScaleFactor:1,reducedMotion:'reduce'});
   const errors=[];p.on('pageerror',e=>errors.push(e.message));p.setDefaultTimeout(10000);
-  await p.addInitScript(()=>localStorage.setItem('arsenal-layout','"next"'));
   await p.goto(base+'/'+subject+'/'+tool+'/#'+mode,{waitUntil:'domcontentloaded'});
   const launcher=p.locator(trigger).first(), prop='aria-expanded';
   const state=async v=>p.waitForFunction(({trigger,prop,v})=>document.querySelector(trigger)?.getAttribute(prop)===String(v),{trigger,prop,v});

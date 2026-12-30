@@ -17,7 +17,6 @@ async function check(test) {
   const context=await browser.newContext({...devices['iPhone 13'],viewport:size,screen:size,deviceScaleFactor:1,
     reducedMotion:reduced?'reduce':'no-preference',serviceWorkers:'block'});
   try{
-    await context.addInitScript(()=>localStorage.setItem('arsenal-layout',JSON.stringify('next')));
     const page=await context.newPage();
     page.setDefaultTimeout(12000);
     await page.goto(new URL(path,base).href,{waitUntil:'domcontentloaded',timeout:35000});

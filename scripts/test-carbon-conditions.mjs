@@ -3,12 +3,10 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const candidate = process.env.CARBON_URL || 'http://127.0.0.1:4332/chemistry/carbon-alchemy/';
-const baseline = process.env.CARBON_BASELINE || 'http://127.0.0.1:4330/chemistry/carbon-alchemy/';
 const browser = await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE,args:['--no-sandbox','--disable-dev-shm-usage']});
-async function open(viewport, url, layout='next') {
+async function open(viewport, url) {
   const context=await browser.newContext({viewport,hasTouch:viewport.width<800,isMobile:viewport.width<800,reducedMotion:'reduce'});
   const page=await context.newPage();
-  await page.addInitScript(layout=>localStorage.setItem('arsenal-layout',JSON.stringify(layout)),layout);
   await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(url).origin&&!r.request().url().includes('/_vercel/')?r.continue():r.abort());
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(url);
@@ -49,18 +47,11 @@ async function assertPhone(viewport) {
 try{
   await assertPhone({width:390,height:844});
   await assertPhone({width:667,height:375});
-  for(const target of [{viewport:{width:1280,height:900},layout:'next'},{viewport:{width:390,height:844},layout:'classic'}]){
-    const path=target.layout==='classic'?'/chemistry/carbon-alchemy/':'/chemistry/carbon-alchemy/';
-    const old=await open(target.viewport,new URL(path,baseline).href,target.layout);
-    const next=await open(target.viewport,new URL(path,candidate).href,target.layout);
-    for(const test of [old,next]){
-      assert.equal(await test.page.locator('.carbon-dock').count(),0);
-      const uv=test.page.locator('.stage2:visible .bench').getByRole('button',{name:'UV light'});
-      await uv.click();assert.equal(await uv.getAttribute('aria-pressed'),'true');await uv.click();
-      assert.equal(await uv.getAttribute('aria-pressed'),'false');
-      assert.deepEqual(test.errors,[]);
-    }
-    if(target.layout==='classic'){assert.equal(await old.page.locator('nav.dock button').count(),await next.page.locator('nav.dock button').count());assert.equal(await old.page.locator('nav.dock button').first().innerText(),await next.page.locator('nav.dock button').first().innerText());}
-    await old.context.close();await next.context.close();console.log('PASS unchanged legacy drawer scope and condition interaction',target);
-  }
+  // desktop keeps the bench without the phone rail
+  const {context,page:p,errors}=await open({width:1280,height:900},candidate);
+  assert.equal(await p.locator('.carbon-dock').count(),0);
+  const uv=p.locator('.stage2:visible .bench').getByRole('button',{name:'UV light'});
+  await uv.click();assert.equal(await uv.getAttribute('aria-pressed'),'true');
+  await uv.click();assert.equal(await uv.getAttribute('aria-pressed'),'false');
+  assert.deepEqual(errors,[]);await context.close();console.log('PASS desktop bench');
 }finally{await browser.close();}

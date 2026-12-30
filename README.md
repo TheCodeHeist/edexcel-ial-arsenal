@@ -151,7 +151,7 @@ The past-paper pipeline (the Python scripts that turn PDFs into the question lib
 | Path | What lives there |
 |---|---|
 | `src/data/` | Tools, subjects, units and palettes. **`tools.ts` lists every tool**, and the cards, subject pages, unit maps and stats all read from it |
-| `src/styles/` | The design system as CSS: `tokens` → `base` → `controls` → `motion`, then `flat.css` (the look of every page), with `sim.css` for simulation building blocks |
+| `src/styles/` | The design system as CSS: `tokens` → `base` → `controls` → `motion`, then `flat.css` (the look of every page), with `sim-blocks.css` for the labs' building blocks |
 | `src/lib/` | Shared TypeScript: `theme` (palette engine), `motion` (sliding indicators, crossfades, staggers, glint), `perf` + `bloom` (performance settings and lazy 3D bloom), `progress` (revision progress and backup), `chem` (formula formatting), `molecule` (SMILES → SVG), `stats` (statistical tables), `papers/` (registry, crops, solving and marking, question bank, mock builder and PDFs, insights), `util`, `persist.svelte` (scores saved to the browser) |
 | `src/lib/ai.ts`, `src/lib/kernel/` | Kernel: `ai.ts` talks to Puter or Gemini; `kernel/` holds the chat store, the site-wide tools (`tools.ts`), the live-tool registry labs plug into (`live.ts`), the same tools for a browser's own AI (`webmcp.ts`) and the Markdown/KaTeX renderer |
 | `src/lib/control/` | What the control centre (Ctrl+K) can do: places, settings, commands, the open page's actions, sums and units |
@@ -182,7 +182,7 @@ The past-paper pipeline (the Python scripts that turn PDFs into the question lib
 3. Add an entry to `src/data/tools.ts`. That's it: the card, subject page, unit map, command palette and Kernel's index pick it up automatically. 🎉
 4. *(Optional)* Let Kernel drive it: call `provideKernelTools()` from `src/lib/kernel/live.ts` in the lab's `onMount`. The comment at the top of that file shows how.
 
-Reach for `src/components/ui/` and the classes in `sim.css` before inventing new ones (design book §1.4).
+Reach for `src/components/ui/` and the classes in `sim-blocks.css` before inventing new ones (design book §1.4).
 
 ### 🎨 Theming
 

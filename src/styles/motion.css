@@ -37,7 +37,6 @@
 .entry.fresh{animation:slidein .45s var(--ease-out),flash 1.2s ease}
 .swap{animation:fadeSwap .45s var(--ease-out)}
 .ask:not([hidden]){animation:popin .32s var(--spring)}
-.theme-pop{animation:popin .3s var(--spring);transform-origin:top right}
 .qz{animation:fadeSwap .35s var(--ease-out)}
 
 /* answer feedback: right pulses, wrong shakes */
@@ -45,22 +44,17 @@
 .opts button.wrong,.qz button.wrong,.idgrid button.wrong{animation:shake .42s ease}
 
 /* tactile controls: press = scale .96; hover lifts only where hovering exists */
-.btn,.fchip,.tp-row,.pp-row,.theme-btn,.perf-btn,.seg button,.subtabs button,.card,.subject,.reagent,.bottle,.opts button,.qz button,.idgrid button,.fbox{
+.btn,.fchip,.tp-row,.pp-row,.perf-btn,.seg button,.subtabs button,.card,.subject,.reagent,.bottle,.opts button,.qz button,.idgrid button,.fbox{
   transition:transform .3s var(--spring),background-color .25s,border-color .25s,box-shadow .3s,color .25s,opacity .25s}
-.btn:active:not(:disabled),.fchip:active,.tp-row:active,.pp-row:active,.theme-btn:active,.perf-btn:active,.seg button:active,.reagent:active:not(:disabled),.bottle:active,
+.btn:active:not(:disabled),.fchip:active,.tp-row:active,.pp-row:active,.perf-btn:active,.seg button:active,.reagent:active:not(:disabled),.bottle:active,
 .opts button:active:not(:disabled),.qz button:active:not(:disabled),.idgrid button:active:not(:disabled){transform:scale(.96)}
 .card:active,.subject:active{transform:scale(.98)}
 @media (hover:hover){
-  .btn:hover:not(:disabled),.theme-btn:hover,.perf-btn:hover{transform:translateY(-1px)}
+  .btn:hover:not(:disabled),.perf-btn:hover{transform:translateY(-1px)}
   .reagent:hover:not(:disabled){transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--hl),0 10px 22px -12px var(--shadow)}
   .fbox:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 var(--hl),0 14px 28px -12px var(--shadow)}
   .bottle:hover .flask{animation:wobble .6s ease}
   .reagent:hover .dot{transform:scale(1.3)}
-  .theme-btn .dots i{transition:transform .35s var(--spring)}
-  .theme-btn:hover .dots i{transform:translateY(-2px)}
-  .theme-btn:hover .dots i:nth-child(2){transition-delay:.03s}
-  .theme-btn:hover .dots i:nth-child(3){transition-delay:.06s}
-  .theme-btn:hover .dots i:nth-child(4){transition-delay:.09s}
 }
 .dot{transition:transform .3s var(--spring)}
 

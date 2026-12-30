@@ -9,7 +9,6 @@ try {
  for(const mode of ['sort','bins']){
   for(const [device,layout] of [[devices['iPhone 13'],'next'],[devices['Desktop Chrome'],'next']]){
    const ctx=await browser.newContext({...device,reducedMotion:'reduce',serviceWorkers:'block'});
-   await ctx.addInitScript(l=>localStorage.setItem('arsenal-layout',JSON.stringify(l)),layout);
    const page=await ctx.newPage();page.setDefaultTimeout(12000);
    const errors=[];page.on('pageerror',e=>errors.push(e.message));
    await page.goto(base+'#'+mode);

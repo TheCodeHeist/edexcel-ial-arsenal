@@ -10,8 +10,6 @@ body{line-height:1.55}
 .hero h2{font-size:clamp(30px,4.4vw,56px);line-height:1.04;max-width:16ch}
 .hero .lede{font-size:clamp(15px,1.4vw,17px);color:var(--muted);max-width:52ch;margin:16px 0 22px}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:10px}
-.hero-art{width:100%;max-width:420px;justify-self:center;aspect-ratio:1}
-.hero-art svg{width:100%;height:100%;overflow:visible}
 .orbit{transform-origin:0 0;animation:spin 90s linear infinite}
 .orbit.r{animation-direction:reverse;animation-duration:120s}
 
@@ -78,6 +76,5 @@ body{line-height:1.55}
 @media (max-width:980px){ .subjects{grid-template-columns:minmax(0,1fr)} }
 @media (max-width:760px){
   .hero{grid-template-columns:minmax(0,1fr)}
-  .hero-art{max-width:260px;grid-row:1}
   .finder .ui-search{max-width:none}
 }

@@ -50,7 +50,6 @@ async function checkCase(browser, item, [layout, width, height, touch, useNative
   page.setDefaultTimeout(12000);
   try {
     await page.addInitScript((choice) => {
-      localStorage.setItem('arsenal-layout', JSON.stringify(choice));
       localStorage.setItem('arsenal-motion', '"reduced"');
     }, layout);
     await page.goto(new URL(`/chemistry/${item.path}/#${item.mode}`, base).href, { waitUntil: 'domcontentloaded' });

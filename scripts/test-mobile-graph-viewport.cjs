@@ -40,8 +40,6 @@ async function openGraph(browser, { layout, mode, width, height, phone }) {
     deviceScaleFactor: 1,
   });
   page.setDefaultTimeout(12000);
-  await page.addInitScript((chosenLayout) =>
-    localStorage.setItem('arsenal-layout', JSON.stringify(chosenLayout)), layout);
   const url = new URL(`/maths/graph-lab/#${mode}`, base);
   await page.goto(url.href, { waitUntil: 'domcontentloaded' });
   await page.addStyleTag({ content: 'astro-dev-toolbar{display:none!important}' });

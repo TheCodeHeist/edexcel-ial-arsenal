@@ -13,7 +13,6 @@ async function metric(l) { return await l.evaluate(e => { const r = e.getBoundin
 const pause = ms => new Promise(r => setTimeout(r, ms));
 async function scope(b, layout, width, height, mobile = true) {
     const size = { width, height }, c = await b.newContext({ ...mobile ? devices['iPhone 13'] : {}, viewport: size, screen: size, reducedMotion: 'reduce' });
-    await c.addInitScript(v => localStorage.setItem('arsenal-layout', JSON.stringify(v)), layout);
     await c.route('**/*', r => new URL(r.request().url()).origin === base.origin ? r.continue() : r.abort());
     const p = await c.newPage();
     await p.goto(new URL('/physics/circuit-builder/#build', base).href, { waitUntil: 'domcontentloaded' });

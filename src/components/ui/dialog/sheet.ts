@@ -83,10 +83,9 @@ export interface SheetSurface {
   destroy?(): void;
 }
 
-/** Real drawer callers use the original, non-overshooting motion only on New Design phones. */
+/** Real drawer callers use the original, non-overshooting motion only on phones. */
 export function calmPhoneDrawers(): boolean {
-  const { surface, ui } = document.documentElement.dataset;
-  return surface === 'phone' && ui === 'flat';
+  return document.documentElement.dataset.surface === 'phone';
 }
 
 const reduced = () =>

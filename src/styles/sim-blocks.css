@@ -1,5 +1,5 @@
 /* The labs' building blocks (panels, the white tile, mini test tubes, the notebook, reaction cards, flowcharts, the
-   predict overlay, self-test): sim.css without the shared base, so a lab on the redesign's shell (LabShell.astro),
+   predict overlay, self-test): sim-blocks.css without the shared base, so a lab on the redesign's shell (LabShell.astro),
    which already loads global.css, doesn't load the base twice. */
 
 body.sim{padding-bottom:40px}

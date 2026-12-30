@@ -42,7 +42,7 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
     measured = true;
     sign = sel.rtl && getComputedStyle(list).direction === 'rtl' ? -1 : 1;
     max = list.scrollWidth - list.clientWidth;
-    if (labOptions && max > 2 && root.dataset.surface === 'phone' && root.dataset.ui === 'flat') {
+    if (labOptions && max > 2 && root.dataset.surface === 'phone') {
       // The wrapper may include list margins. Align to the scrolling viewport.
       // These reads only happen on measurement, not horizontal scrolling.
       const outer = track.getBoundingClientRect(), inner = list.getBoundingClientRect();
@@ -109,7 +109,7 @@ export function carousel(track: HTMLElement, sel: { list: string; arrow: string;
     if (measured) measure();
   });
   mo.observe(list, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['hidden', 'class', 'dir'] });
-  const rootChanges = [...(sel.rtl ? ['dir'] : []), ...(labOptions ? ['data-surface', 'data-ui'] : [])];
+  const rootChanges = [...(sel.rtl ? ['dir'] : []), ...(labOptions ? ['data-surface'] : [])];
   if (rootChanges.length) mo.observe(root, { attributes: true, attributeFilter: rootChanges });
   syncChoices();
 

@@ -155,7 +155,7 @@ async function native(page,label,action,bodySelector,rootSelector){
 try{
  for(const [width,height] of [[390,844],[667,375]].filter(v=>!process.env.WIDTH||v[0]===+process.env.WIDTH)){
   const page=await browser.newPage({...devices['iPhone 13'],viewport:{width,height},deviceScaleFactor:1,reducedMotion:'no-preference'});
-  await page.addInitScript(()=>localStorage.setItem('arsenal-layout','"next"'));const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
   if(!process.env.ONLY||process.env.ONLY==='pull'){
    await page.goto(base+'/chemistry/kinetics-lab/#collide',{waitUntil:'domcontentloaded'});
    await page.locator('.group-rail').getByRole('button',{name:'Learn',exact:true}).tap();await wait(430);

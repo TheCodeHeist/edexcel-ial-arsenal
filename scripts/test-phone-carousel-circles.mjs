@@ -28,7 +28,6 @@ async function open(theme = 'light', { width = 390, height = 844, desktop = fals
   page.setDefaultNavigationTimeout(45000);
   await page.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
   await page.addInitScript(({ theme, next, rtl }) => {
-    localStorage.setItem('arsenal-layout', JSON.stringify(next ? 'next' : 'classic'));
     localStorage.setItem('arsenal-mode', JSON.stringify(theme));
     if (rtl) document.documentElement.dir = 'rtl';
   }, { theme, next, rtl });

@@ -2,7 +2,7 @@
 // the trusted server templates, before the hydrated dock can paint.
 const root = document.documentElement;
 const rail = document.querySelector('[data-nav-boot-rail]');
-if (rail && root.dataset.ui === 'flat' && root.dataset.surface === 'phone') {
+if (rail && root.dataset.surface === 'phone') {
   try {
     const stored = localStorage.getItem('arsenal-' + NAV_KEY);
     if (stored !== null) {

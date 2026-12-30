@@ -151,7 +151,6 @@ try {
     }
     await p.route('**/*', r => new URL(r.request().url()).origin === origin ? r.continue() : r.abort());
     await p.addInitScript(theme => {
-     localStorage.setItem('arsenal-layout', '"next"');
      localStorage.setItem('arsenal-mode', JSON.stringify(theme));
     }, theme);
     for (const [route,...steps] of configs) {
