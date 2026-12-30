@@ -1,6 +1,6 @@
 /* Carbon Alchemy: three-bay layouts, compound and reagent cards, the transmutation circle, synthesis brief and
    route, identification rack and tubes, codex cards, apparatus drawings, and the drawer contents.
-   Shared pieces (molecules, notebook, flowcharts, self-test, drawer, copy button, search) are in src/styles/sim.css. */
+   Shared pieces (molecules, notebook, flowcharts, self-test, drawer, copy button, search) are in src/styles/sim-blocks.css. */
 
 :root{--tilebg:#f5f7f9;--tilegrid:#e2e7ec}
 .fchip.t-subst[aria-pressed="true"]{background:var(--ligand);border-color:var(--ligand)}
@@ -207,7 +207,6 @@
 .route .rt .rr{font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
 .route li.fresh{animation:slidein .45s var(--ease-out),flash 1.2s ease}
 .route li.hit .n{box-shadow:0 0 0 3px color-mix(in srgb,var(--amph) 45%,transparent)}
-.parline{font:600 12px/1.3 var(--f-mono);color:var(--muted);padding:0 14px 8px;margin:0}
 .win{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 18px;text-align:center;flex:1;justify-content:center}
 .win h3{font:700 clamp(26px,3vw,36px)/1.05 var(--f-display);margin:0}
 .win h3 i{color:var(--amph)}

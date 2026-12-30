@@ -39,9 +39,9 @@
   interface TopicUnit { code: string; title: string; groups: { id: string; title: string; points: Point[] }[] }
   interface Unit { code: string; badge: string; title: string; level?: string; questions: number }
 
-  let { subject, subjectName, units, years, kinds, topicUnits, total, flat = false }: {
+  let { subject, subjectName, units, years, kinds, topicUnits, total }: {
     subject: string; subjectName: string; units: Unit[]; years: number[];
-    kinds: { kind: PartKind; label: string; n: number }[]; topicUnits: TopicUnit[]; total: number; flat?: boolean;
+    kinds: { kind: PartKind; label: string; n: number }[]; topicUnits: TopicUnit[]; total: number;
   } = $props();
   const papersBase = $derived(`/papers/${subject}`);
   const topicsBase = $derived(`/papers/${subject}/topics`);
@@ -302,14 +302,13 @@
   }
 
   $effect(() => {
-    if (!flat || !searched || !shown.length) return;
+    if (!searched || !shown.length) return;
     const d = mountExplorerDock((open) => { exOpen = open; });
     return d.destroy;
   });
 
   let wasExOpen = false;
   $effect(() => {
-    if (!flat) return;
     const open = exOpen;
     const restore = wasExOpen && !open && !document.documentElement.hasAttribute('data-explorer')
       && !!document.getElementById('pq-ex')?.contains(document.activeElement);
@@ -501,275 +500,62 @@
   });
 </script>
 
-<form class={cardClass({ class: 'bank-form' })} class:rise={!flat} class:bk-flat={flat} onsubmit={(e) => { e.preventDefault(); search(); }}>
-  {#if flat}
-    <div class="bk-top">
-      <SearchField class="bk-search" label="Words in the question" placeholder="Search, e.g. terminal velocity" bind:value={fText} />
-      <Button variant="primary" size="lg" type="submit" disabled={busy}>{busy ? 'Searching…' : 'Search'}</Button>
-    </div>
-
-    <div class="bk-quick">
-      <fieldset>
-        <legend>Units <small>{fUnits.length ? `${fUnits.length} chosen` : 'all'}</small></legend>
-        <UnitPicker {units} class="bk-unit-track" label="Filter by units" pressed={(u) => fUnits.includes(u.code)} onpick={(u) => (fUnits = toggle(fUnits, u.code))}
-          count={(u) => u.questions} noun={() => 'questions'} />
-      </fieldset>
-
-      <fieldset>
-        <legend>Question types <small>{fKinds.length ? `${fKinds.length} chosen` : 'any'}</small></legend>
-        <div class="chips">
-          {#each kinds as k (k.kind)}
-            <Toggle pressed={fKinds.includes(k.kind)} onclick={() => (fKinds = toggle(fKinds, k.kind))}>{k.label} <small>{k.n}</small></Toggle>
-          {/each}
-        </div>
-      </fieldset>
-    </div>
-
-    <div class="bk-toggles">
-      <Button aria-expanded={showTopics} onclick={() => (showTopics = !showTopics)}>
-        {showTopics ? 'Hide spec points' : 'Spec points'}
-        {#if fTopics.length}<Badge variant="count">{fTopics.length}</Badge>{/if}
-      </Button>
-      <Button aria-expanded={showMore} onclick={() => (showMore = !showMore)}>
-        {showMore ? 'Hide more filters' : 'More filters'}
-        {#if moreCount > 0}<Badge variant="count">{moreCount}</Badge>{/if}
-      </Button>
-      <Button aria-expanded={showQuery} onclick={() => (showQuery = !showQuery)}>
-        {showQuery ? 'Hide query' : 'Query'}
-        {#if advanced.trim()}<Badge variant="count">1</Badge>{/if}
-      </Button>
-      {#if formCount || advanced.trim() || sortKeys.length}
-        <Button onclick={() => { clearForm(); advanced = ''; sortKeys = []; error = null; }}>Reset</Button>
-      {/if}
-      {#if !ran}<span class="hint bk-total">{thousands(total)} questions</span>{/if}
-    </div>
-
-    {#if fTopics.length && !showTopics}
-      <p class="picked bk-picked">
-        {fTopics.slice(0, 4).map((id) => topicName.get(id) ?? id).join(' · ')}{fTopics.length > 4 ? ` +${fTopics.length - 4}` : ''}
-        <button type="button" class="linkish" onclick={() => (fTopics = [])}>Clear</button>
-      </p>
-    {/if}
-
-    {#if showTopics}
-      <div class="bk-drawer">
-        <div class="inline">
-          <Input class="textin" type="search" placeholder="Narrow the list: momentum, 4.12 …" bind:value={topicFilter} aria-label="Narrow the spec points"
-            onkeydown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
-          {#if fTopics.length}<Button onclick={() => (fTopics = [])}>Clear ({fTopics.length})</Button>{/if}
-        </div>
-        <div class="topic-pick">
-          {#each filteredTopicUnits as u (u.code)}
-            <details class={collapsibleClass()} open={!!topicFilter.trim() || filteredTopicUnits.length === 1}>
-              <summary><b>{u.code}</b> {u.title}</summary>
-              {#each u.groups as g (g.id)}
-                <div class="tgroup">
-                  <h4>{g.id} {g.title}</h4>
-                  <div class="chips">
-                    {#each g.points as p (p.id)}
-                      <Toggle pressed={fTopics.includes(p.id)} title={`${p.id}: ${p.text}`}
-                        onclick={() => (fTopics = toggle(fTopics, p.id))}>{p.short} <small>{p.n}</small></Toggle>
-                    {/each}
-                  </div>
-                </div>
-              {/each}
-            </details>
-          {:else}
-            <p class="hint">No spec point matches that.</p>
-          {/each}
-        </div>
-      </div>
-    {/if}
-
-    {#if showMore}
-      <div class="bk-drawer">
-        <div class="row cols">
-          <fieldset>
-            <legend>Series</legend>
-            <div class="inline">
-              <label>From <NativeSelect size="sm" bind:value={fFrom}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</NativeSelect></label>
-              <label>to <NativeSelect size="sm" bind:value={fTo}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</NativeSelect></label>
-            </div>
-            <div class="chips">
-              {#each MONTHS as [m, name] (m)}
-                <Toggle pressed={fMonths.includes(m)} onclick={() => (fMonths = toggle(fMonths, m))}>{name}</Toggle>
-              {/each}
-            </div>
-            <div class="inline">
-              <span class="lbl">Paper</span>
-              <ToggleGroup.Root label="Paper" bind:value={fVariant} options={[['any', 'Any'], ['main', 'Main'], ['A', 'A papers']]} />
-            </div>
-            {#if hasLevels}
-              <div class="inline">
-                <span class="lbl">Level</span>
-                <ToggleGroup.Root label="Level" bind:value={fLevel} options={[['', 'Any'], ['AS', 'AS'], ['A2', 'A2']]} />
-              </div>
-            {/if}
-          </fieldset>
-
-          <fieldset>
-            <legend>Marks &amp; flags</legend>
-            <div class="inline">
-              <span class="lbl">Part marks</span>
-              <Input size="sm" mono class="numin" inputmode="numeric" placeholder="min" bind:value={fMarksMin} aria-label="Fewest marks for a part" />
-              <span>to</span>
-              <Input size="sm" mono class="numin" inputmode="numeric" placeholder="max" bind:value={fMarksMax} aria-label="Most marks for a part" />
-            </div>
-            <div class="inline">
-              <span class="lbl">Question</span>
-              <Input size="sm" mono class="numin" inputmode="numeric" placeholder="min" bind:value={fQMin} aria-label="Fewest marks for the whole question" />
-              <span>to</span>
-              <Input size="sm" mono class="numin" inputmode="numeric" placeholder="max" bind:value={fQMax} aria-label="Most marks for the whole question" />
-            </div>
-            <Checkbox bind:checked={fSynoptic}>Synoptic: tests another unit's spec</Checkbox>
-            <Checkbox bind:checked={fSkill}>Practical skills</Checkbox>
-            <Checkbox bind:checked={fHuman}>Checked by a person</Checkbox>
-          </fieldset>
-
-          <fieldset>
-            <legend>Sort &amp; show</legend>
-            {#each sortKeys as k, i (i)}
-              <div class="inline sortrow">
-                <span class="lbl">{i ? 'then' : 'by'}</span>
-                <NativeSelect size="sm" class="sort-sel" bind:value={k.field} aria-label="Sort by">{#each SORTS as [v, l]}<option value={v}>{l}</option>{/each}</NativeSelect>
-                {#if k.field !== 'random'}
-                  <Button onclick={() => (k.desc = !k.desc)} aria-label="Direction">{k.desc ? 'High → low' : 'Low → high'}</Button>
-                {/if}
-                <Button aria-label="Remove this sort" onclick={() => (sortKeys = sortKeys.filter((_, j) => j !== i))}>×</Button>
-              </div>
-            {/each}
-            {#if sortKeys.length < 3}
-              <Button onclick={() => (sortKeys = [...sortKeys, { field: sortKeys.length ? 'marks' : 'date', desc: !sortKeys.length }])}>Add a sort</Button>
-            {/if}
-            <ToggleGroup.Root label="Show" bind:value={mode} options={[['questions', 'Whole questions'], ['parts', 'Matching parts']]} />
-            <div class="inline"><span class="lbl">Per page</span><ToggleGroup.Root label="Per page" bind:value={perPage} onValueChange={changePer} options={[['10', '10'], ['20', '20'], ['50', '50']]} /></div>
-          </fieldset>
-        </div>
-      </div>
-    {/if}
-
-    {#if showQuery}
-      <fieldset class="bk-drawer">
-        <legend>Query <small>combined with any filters above · Ctrl+Enter searches</small></legend>
-        <Textarea mono class="query" aria-invalid={error?.src !== undefined} rows={2} spellcheck="false" bind:value={advanced} onkeydown={onKey}
-          placeholder={'e.g. kind = calc and marks >= 4 and year >= 2021 order by marks desc'} aria-label="Query" />
-        {#if error?.src !== undefined}
-          <div class="qerr" role="alert">
-            <pre aria-hidden="true">{error.src}{'\n'}{' '.repeat(Math.min(error.pos ?? 0, error.src.length))}^</pre>
-            <p>{error.msg}</p>
-          </div>
-        {/if}
-        <div class="inline">
-          <button type="button" class="linkish" aria-expanded={showRef} onclick={() => (showRef = !showRef)}>{showRef ? 'Hide' : 'Show'} the query language</button>
-          {#if formQuery}<button type="button" class="linkish" onclick={editAsQuery}>Turn the filters into a query</button>{/if}
-        </div>
-        {#if showRef}
-          <div class="ref">
-            <p>Conditions are joined with <code>and</code>, <code>or</code>, <code>not</code> and brackets (a space means
-              <code>and</code>). Compare with <code>=</code> (or <code>:</code>), <code>!=</code>, <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code>
-              <code>&gt;=</code>, <code>~</code> (contains, or <code>/regex/</code>), <code>in (a, b)</code>,
-              <code>between 2 and 5</code> or <code>2..5</code>. Sort with <code>order by year desc, marks</code>.</p>
-            <p class="eg">Try:
-              {#each EXAMPLES as ex}<Badge onclick={() => (advanced = ex)}>{ex}</Badge>{/each}
-            </p>
-            <table class="ui-table compact">
-              <thead><tr><th>Field</th><th>What it is</th><th>Example</th></tr></thead>
-              <tbody>
-                {#each FIELDS.filter((f) => f.name !== 'random') as f (f.name)}
-                  <tr>
-                    <td><code>{f.name}</code>{#if f.aliases}<small> {f.aliases.join(', ')}</small>{/if}{#if f.sort}<small class="sortable" title="can be sorted by"> ↕</small>{/if}</td>
-                    <td>{f.help}{f.kind === 'bool' ? ' (on its own)' : f.kind === 'set' || f.kind === 'topic' ? ' (any of them)' : ''}</td>
-                    <td>{#if f.eg}<code>{f.eg}</code>{/if}</td>
-                  </tr>
-                {/each}
-              </tbody>
-            </table>
-          </div>
-        {/if}
-      </fieldset>
-    {/if}
-
-    {#if error && error.src === undefined}<p class={alertClass({ tone: 'bad', variant: 'inline', class: 'err' })} role="alert">{error.msg}</p>{/if}
-    {#if formQuery}<p class="asq">As a query: <code>{formQuery}{orderQuery}</code></p>{/if}
-  {:else}
-  <div class="row">
-    <fieldset>
-      <legend>Units <small>{fUnits.length ? `${fUnits.length} chosen` : 'all'}</small></legend>
-      <div class="chips">
-        {#each units as u (u.code)}
-          <Toggle pressed={fUnits.includes(u.code)} title={u.title}
-            onclick={() => (fUnits = toggle(fUnits, u.code))}>{u.code} <small>{u.questions}</small></Toggle>
-        {/each}
-      </div>
-      {#if hasLevels}
-        <div class="inline">
-          <span class="lbl">Level</span>
-          <ToggleGroup.Root label="Level" bind:value={fLevel} options={[['', 'Any'], ['AS', 'AS'], ['A2', 'A2']]} />
-        </div>
-      {/if}
-    </fieldset>
+<form class={cardClass({ class: 'bank-form bk-flat' })} onsubmit={(e) => { e.preventDefault(); search(); }}>
+  <div class="bk-top">
+    <SearchField class="bk-search" label="Words in the question" placeholder="Search, e.g. terminal velocity" bind:value={fText} />
+    <Button variant="primary" size="lg" type="submit" disabled={busy}>{busy ? 'Searching…' : 'Search'}</Button>
   </div>
 
-  <div class="row cols">
+  <div class="bk-quick">
     <fieldset>
-      <legend>Series</legend>
-      <div class="inline">
-        <label>From <NativeSelect size="sm" bind:value={fFrom}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</NativeSelect></label>
-        <label>to <NativeSelect size="sm" bind:value={fTo}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</NativeSelect></label>
-      </div>
-      <div class="chips">
-        {#each MONTHS as [m, name] (m)}
-          <Toggle pressed={fMonths.includes(m)} onclick={() => (fMonths = toggle(fMonths, m))}>{name}</Toggle>
-        {/each}
-      </div>
-      <div class="inline">
-        <span class="lbl">Paper</span>
-        <ToggleGroup.Root label="Paper" bind:value={fVariant} options={[['any', 'Any'], ['main', 'Main'], ['A', 'A papers']]} />
-      </div>
+      <legend>Units <small>{fUnits.length ? `${fUnits.length} chosen` : 'all'}</small></legend>
+      <UnitPicker {units} class="bk-unit-track" label="Filter by units" pressed={(u) => fUnits.includes(u.code)} onpick={(u) => (fUnits = toggle(fUnits, u.code))}
+        count={(u) => u.questions} noun={() => 'questions'} />
     </fieldset>
 
     <fieldset>
-      <legend>Type and marks</legend>
+      <legend>Question types <small>{fKinds.length ? `${fKinds.length} chosen` : 'any'}</small></legend>
       <div class="chips">
         {#each kinds as k (k.kind)}
           <Toggle pressed={fKinds.includes(k.kind)} onclick={() => (fKinds = toggle(fKinds, k.kind))}>{k.label} <small>{k.n}</small></Toggle>
         {/each}
       </div>
-      <div class="inline">
-        <span class="lbl">Part marks</span>
-        <Input size="sm" mono class="numin" inputmode="numeric" placeholder="min" bind:value={fMarksMin} aria-label="Fewest marks for a part" />
-        <span>to</span>
-        <Input size="sm" mono class="numin" inputmode="numeric" placeholder="max" bind:value={fMarksMax} aria-label="Most marks for a part" />
-      </div>
-      <div class="inline">
-        <span class="lbl">Question marks</span>
-        <Input size="sm" mono class="numin" inputmode="numeric" placeholder="min" bind:value={fQMin} aria-label="Fewest marks for the whole question" />
-        <span>to</span>
-        <Input size="sm" mono class="numin" inputmode="numeric" placeholder="max" bind:value={fQMax} aria-label="Most marks for the whole question" />
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Words and more</legend>
-      <Input class="textin" type="search" placeholder="Words in the question, e.g. terminal velocity" bind:value={fText} aria-label="Words in the question" />
-      <Checkbox bind:checked={fSynoptic}>Synoptic: tests another unit's spec</Checkbox>
-      <Checkbox bind:checked={fSkill}>Practical skills</Checkbox>
-      <Checkbox bind:checked={fHuman}>Checked by a person</Checkbox>
     </fieldset>
   </div>
 
-  <fieldset>
-    <legend>Spec points <small>{fTopics.length ? `${fTopics.length} chosen: any of them` : 'any'}</small></legend>
-    <div class="inline">
-      <Button aria-expanded={showTopics} onclick={() => (showTopics = !showTopics)}>{showTopics ? 'Hide spec points' : 'Choose spec points'}</Button>
-      {#if fTopics.length}
-        <Button onclick={() => (fTopics = [])}>Clear</Button>
-        <span class="picked">{fTopics.slice(0, 4).map((id) => topicName.get(id) ?? id).join(' · ')}{fTopics.length > 4 ? ` +${fTopics.length - 4}` : ''}</span>
-      {/if}
-    </div>
-    {#if showTopics}
-      <Input class="textin" type="search" placeholder="Narrow the list: momentum, 4.12 …" bind:value={topicFilter} aria-label="Narrow the spec points"
-        onkeydown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
+  <div class="bk-toggles">
+    <Button aria-expanded={showTopics} onclick={() => (showTopics = !showTopics)}>
+      {showTopics ? 'Hide spec points' : 'Spec points'}
+      {#if fTopics.length}<Badge variant="count">{fTopics.length}</Badge>{/if}
+    </Button>
+    <Button aria-expanded={showMore} onclick={() => (showMore = !showMore)}>
+      {showMore ? 'Hide more filters' : 'More filters'}
+      {#if moreCount > 0}<Badge variant="count">{moreCount}</Badge>{/if}
+    </Button>
+    <Button aria-expanded={showQuery} onclick={() => (showQuery = !showQuery)}>
+      {showQuery ? 'Hide query' : 'Query'}
+      {#if advanced.trim()}<Badge variant="count">1</Badge>{/if}
+    </Button>
+    {#if formCount || advanced.trim() || sortKeys.length}
+      <Button onclick={() => { clearForm(); advanced = ''; sortKeys = []; error = null; }}>Reset</Button>
+    {/if}
+    {#if !ran}<span class="hint bk-total">{thousands(total)} questions</span>{/if}
+  </div>
+
+  {#if fTopics.length && !showTopics}
+    <p class="picked bk-picked">
+      {fTopics.slice(0, 4).map((id) => topicName.get(id) ?? id).join(' · ')}{fTopics.length > 4 ? ` +${fTopics.length - 4}` : ''}
+      <button type="button" class="linkish" onclick={() => (fTopics = [])}>Clear</button>
+    </p>
+  {/if}
+
+  {#if showTopics}
+    <div class="bk-drawer">
+      <div class="inline">
+        <Input class="textin" type="search" placeholder="Narrow the list: momentum, 4.12 …" bind:value={topicFilter} aria-label="Narrow the spec points"
+          onkeydown={(e) => { if (e.key === 'Enter') e.preventDefault(); }} />
+        {#if fTopics.length}<Button onclick={() => (fTopics = [])}>Clear ({fTopics.length})</Button>{/if}
+      </div>
       <div class="topic-pick">
         {#each filteredTopicUnits as u (u.code)}
           <details class={collapsibleClass()} open={!!topicFilter.trim() || filteredTopicUnits.length === 1}>
@@ -790,86 +576,119 @@
           <p class="hint">No spec point matches that.</p>
         {/each}
       </div>
-    {/if}
-  </fieldset>
-
-  <fieldset>
-    <legend>Query <small>optional, combined with the filters above</small></legend>
-    <Textarea mono class="query" aria-invalid={error?.src !== undefined} rows={2} spellcheck="false" bind:value={advanced} onkeydown={onKey}
-      placeholder={'e.g. kind = calc and marks >= 4 and year >= 2021 order by marks desc'} aria-label="Query" />
-    {#if error?.src !== undefined}
-      <div class="qerr" role="alert">
-        <pre aria-hidden="true">{error.src}{'\n'}{' '.repeat(Math.min(error.pos ?? 0, error.src.length))}^</pre>
-        <p>{error.msg}</p>
-      </div>
-    {/if}
-    <div class="inline">
-      <button type="button" class="linkish" aria-expanded={showRef} onclick={() => (showRef = !showRef)}>{showRef ? 'Hide' : 'Show'} the query language</button>
-      {#if formQuery}<button type="button" class="linkish" onclick={editAsQuery}>Turn the filters into a query</button>{/if}
     </div>
-    {#if showRef}
-      <div class="ref">
-        <p>Conditions are joined with <code>and</code>, <code>or</code>, <code>not</code> and brackets (a space means
-          <code>and</code>). Each is tested on every part; a question matches when any part does. Compare with
-          <code>=</code> (or <code>:</code>), <code>!=</code>, <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code>
-          <code>&gt;=</code>, <code>~</code> (contains, or a <code>/regex/</code>), <code>in (a, b)</code>,
-          <code>between 2 and 5</code> or a range <code>2..5</code>. <code>*</code> is a wildcard. Words on their own,
-          or in quotes, search the question's text. Sort with <code>order by year desc, marks</code>.</p>
-        <p class="eg">Try:
-          {#each EXAMPLES as ex}<Badge onclick={() => (advanced = ex)}>{ex}</Badge>{/each}
-        </p>
-        <table class="ui-table compact">
-          <thead><tr><th>Field</th><th>What it is</th><th>Example</th></tr></thead>
-          <tbody>
-            {#each FIELDS.filter((f) => f.name !== 'random') as f (f.name)}
-              <tr>
-                <td><code>{f.name}</code>{#if f.aliases}<small> {f.aliases.join(', ')}</small>{/if}{#if f.sort}<small class="sortable" title="can be sorted by"> ↕</small>{/if}</td>
-                <td>{f.help}{f.kind === 'bool' ? ' (on its own)' : f.kind === 'set' || f.kind === 'topic' ? ' (any of them)' : ''}</td>
-                <td>{#if f.eg}<code>{f.eg}</code>{/if}</td>
-              </tr>
-            {/each}
-          </tbody>
-        </table>
-      </div>
-    {/if}
-  </fieldset>
+  {/if}
 
-  <div class="row cols tail">
-    <fieldset>
-      <legend>Sort</legend>
-      {#each sortKeys as k, i (i)}
-        <div class="inline sortrow">
-          <span class="lbl">{i ? 'then' : 'by'}</span>
-          <NativeSelect size="sm" class="sort-sel" bind:value={k.field} aria-label="Sort by">{#each SORTS as [v, l]}<option value={v}>{l}</option>{/each}</NativeSelect>
-          {#if k.field !== 'random'}
-            <Button onclick={() => (k.desc = !k.desc)} aria-label="Direction">{k.desc ? 'High → low' : 'Low → high'}</Button>
+  {#if showMore}
+    <div class="bk-drawer">
+      <div class="row cols">
+        <fieldset>
+          <legend>Series</legend>
+          <div class="inline">
+            <label>From <NativeSelect size="sm" bind:value={fFrom}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</NativeSelect></label>
+            <label>to <NativeSelect size="sm" bind:value={fTo}><option value="">any</option>{#each years as y}<option value={String(y)}>{y}</option>{/each}</NativeSelect></label>
+          </div>
+          <div class="chips">
+            {#each MONTHS as [m, name] (m)}
+              <Toggle pressed={fMonths.includes(m)} onclick={() => (fMonths = toggle(fMonths, m))}>{name}</Toggle>
+            {/each}
+          </div>
+          <div class="inline">
+            <span class="lbl">Paper</span>
+            <ToggleGroup.Root label="Paper" bind:value={fVariant} options={[['any', 'Any'], ['main', 'Main'], ['A', 'A papers']]} />
+          </div>
+          {#if hasLevels}
+            <div class="inline">
+              <span class="lbl">Level</span>
+              <ToggleGroup.Root label="Level" bind:value={fLevel} options={[['', 'Any'], ['AS', 'AS'], ['A2', 'A2']]} />
+            </div>
           {/if}
-          <Button aria-label="Remove this sort" onclick={() => (sortKeys = sortKeys.filter((_, j) => j !== i))}>×</Button>
+        </fieldset>
+
+        <fieldset>
+          <legend>Marks &amp; flags</legend>
+          <div class="inline">
+            <span class="lbl">Part marks</span>
+            <Input size="sm" mono class="numin" inputmode="numeric" placeholder="min" bind:value={fMarksMin} aria-label="Fewest marks for a part" />
+            <span>to</span>
+            <Input size="sm" mono class="numin" inputmode="numeric" placeholder="max" bind:value={fMarksMax} aria-label="Most marks for a part" />
+          </div>
+          <div class="inline">
+            <span class="lbl">Question</span>
+            <Input size="sm" mono class="numin" inputmode="numeric" placeholder="min" bind:value={fQMin} aria-label="Fewest marks for the whole question" />
+            <span>to</span>
+            <Input size="sm" mono class="numin" inputmode="numeric" placeholder="max" bind:value={fQMax} aria-label="Most marks for the whole question" />
+          </div>
+          <Checkbox bind:checked={fSynoptic}>Synoptic: tests another unit's spec</Checkbox>
+          <Checkbox bind:checked={fSkill}>Practical skills</Checkbox>
+          <Checkbox bind:checked={fHuman}>Checked by a person</Checkbox>
+        </fieldset>
+
+        <fieldset>
+          <legend>Sort &amp; show</legend>
+          {#each sortKeys as k, i (i)}
+            <div class="inline sortrow">
+              <span class="lbl">{i ? 'then' : 'by'}</span>
+              <NativeSelect size="sm" class="sort-sel" bind:value={k.field} aria-label="Sort by">{#each SORTS as [v, l]}<option value={v}>{l}</option>{/each}</NativeSelect>
+              {#if k.field !== 'random'}
+                <Button onclick={() => (k.desc = !k.desc)} aria-label="Direction">{k.desc ? 'High → low' : 'Low → high'}</Button>
+              {/if}
+              <Button aria-label="Remove this sort" onclick={() => (sortKeys = sortKeys.filter((_, j) => j !== i))}>×</Button>
+            </div>
+          {/each}
+          {#if sortKeys.length < 3}
+            <Button onclick={() => (sortKeys = [...sortKeys, { field: sortKeys.length ? 'marks' : 'date', desc: !sortKeys.length }])}>Add a sort</Button>
+          {/if}
+          <ToggleGroup.Root label="Show" bind:value={mode} options={[['questions', 'Whole questions'], ['parts', 'Matching parts']]} />
+          <div class="inline"><span class="lbl">Per page</span><ToggleGroup.Root label="Per page" bind:value={perPage} onValueChange={changePer} options={[['10', '10'], ['20', '20'], ['50', '50']]} /></div>
+        </fieldset>
+      </div>
+    </div>
+  {/if}
+
+  {#if showQuery}
+    <fieldset class="bk-drawer">
+      <legend>Query <small>combined with any filters above · Ctrl+Enter searches</small></legend>
+      <Textarea mono class="query" aria-invalid={error?.src !== undefined} rows={2} spellcheck="false" bind:value={advanced} onkeydown={onKey}
+        placeholder={'e.g. kind = calc and marks >= 4 and year >= 2021 order by marks desc'} aria-label="Query" />
+      {#if error?.src !== undefined}
+        <div class="qerr" role="alert">
+          <pre aria-hidden="true">{error.src}{'\n'}{' '.repeat(Math.min(error.pos ?? 0, error.src.length))}^</pre>
+          <p>{error.msg}</p>
         </div>
-      {/each}
-      {#if !sortKeys.length}<p class="hint">Newest series first, then unit and question number.</p>{/if}
-      {#if sortKeys.length < 3}
-        <Button onclick={() => (sortKeys = [...sortKeys, { field: sortKeys.length ? 'marks' : 'date', desc: !sortKeys.length }])}>Add a sort</Button>
+      {/if}
+      <div class="inline">
+        <button type="button" class="linkish" aria-expanded={showRef} onclick={() => (showRef = !showRef)}>{showRef ? 'Hide' : 'Show'} the query language</button>
+        {#if formQuery}<button type="button" class="linkish" onclick={editAsQuery}>Turn the filters into a query</button>{/if}
+      </div>
+      {#if showRef}
+        <div class="ref">
+          <p>Conditions are joined with <code>and</code>, <code>or</code>, <code>not</code> and brackets (a space means
+            <code>and</code>). Compare with <code>=</code> (or <code>:</code>), <code>!=</code>, <code>&lt;</code> <code>&lt;=</code> <code>&gt;</code>
+            <code>&gt;=</code>, <code>~</code> (contains, or <code>/regex/</code>), <code>in (a, b)</code>,
+            <code>between 2 and 5</code> or <code>2..5</code>. Sort with <code>order by year desc, marks</code>.</p>
+          <p class="eg">Try:
+            {#each EXAMPLES as ex}<Badge onclick={() => (advanced = ex)}>{ex}</Badge>{/each}
+          </p>
+          <table class="ui-table compact">
+            <thead><tr><th>Field</th><th>What it is</th><th>Example</th></tr></thead>
+            <tbody>
+              {#each FIELDS.filter((f) => f.name !== 'random') as f (f.name)}
+                <tr>
+                  <td><code>{f.name}</code>{#if f.aliases}<small> {f.aliases.join(', ')}</small>{/if}{#if f.sort}<small class="sortable" title="can be sorted by"> ↕</small>{/if}</td>
+                  <td>{f.help}{f.kind === 'bool' ? ' (on its own)' : f.kind === 'set' || f.kind === 'topic' ? ' (any of them)' : ''}</td>
+                  <td>{#if f.eg}<code>{f.eg}</code>{/if}</td>
+                </tr>
+              {/each}
+            </tbody>
+          </table>
+        </div>
       {/if}
     </fieldset>
-    <fieldset>
-      <legend>Show</legend>
-      <ToggleGroup.Root label="Show" bind:value={mode} options={[['questions', 'Whole questions'], ['parts', 'Matching parts']]} />
-      <p class="hint">{mode === 'parts' ? 'Each matching part on its own, with the opening it needs.' : 'Each question whole, its matching parts marked.'}</p>
-      <div class="inline"><span class="lbl">Per page</span><ToggleGroup.Root label="Per page" bind:value={perPage} onValueChange={changePer} options={[['10', '10'], ['20', '20'], ['50', '50']]} /></div>
-    </fieldset>
-  </div>
-
-  <div class="go">
-    <Button variant="primary" size="lg" type="submit" disabled={busy}>{busy ? 'Searching…' : 'Search'}</Button>
-    {#if formCount || advanced.trim() || sortKeys.length}
-      <Button onclick={() => { clearForm(); advanced = ''; sortKeys = []; error = null; }}>Reset</Button>
-    {/if}
-    <span class="hint">{total} questions in the bank. Ctrl+Enter searches from the query box.</span>
-    {#if error && error.src === undefined}<p class={alertClass({ tone: 'bad', variant: 'inline', class: 'err' })} role="alert">{error.msg}</p>{/if}
-  </div>
-  {#if formQuery}<p class="asq">As a query: <code>{formQuery}{orderQuery}</code></p>{/if}
   {/if}
+
+  {#if error && error.src === undefined}<p class={alertClass({ tone: 'bad', variant: 'inline', class: 'err' })} role="alert">{error.msg}</p>{/if}
+  {#if formQuery}<p class="asq">As a query: <code>{formQuery}{orderQuery}</code></p>{/if}
 </form>
 
 <div id="bank-results" class="bank-results">
@@ -897,7 +716,7 @@
       {/if}
     </div>
 
-    {#if flat && shown.length}
+    {#if shown.length}
       {@const curItem = shown[cur] ?? shown[0]}
       {@const curInfo = info(curItem.hit)}
       {@const curSrc = curInfo.paper.source.replace(/ · no mark scheme yet$/, '')}
@@ -947,17 +766,15 @@
           <Icon name="chevron-right" bare />
         </button>
       </div>
-    {:else if pages > 1}
-      {@render pager()}
     {/if}
 
-    <div class:pq-one={flat} class:ready={flat}>
+    <div class="pq-one ready">
     <ol class="questions bank-list" class:loading={pageBusy}>
       {#each shown as s, idx (s.key)}
         {@const x = info(s.hit)}
-        <QuestionCard.Root on={flat && idx === cur} data-kq={`${x.paper.id}_${ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : `q${x.q.n}`}`}>
+        <QuestionCard.Root on={idx === cur} data-kq={`${x.paper.id}_${ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : `q${x.q.n}`}`}>
           <QuestionCard.Head title={`${x.paper.source} · Q${ranMode === 'parts' ? x.q.parts[s.hit.parts[0]].l : x.q.n}`} href={`${papersBase}/${x.slug}/#q${x.q.n}`}
-            marks={ranMode === 'parts' ? x.marks : x.q.m} sizer={flat && !!s.mq}>
+            marks={ranMode === 'parts' ? x.marks : x.q.m} sizer={!!s.mq}>
             <span class="kinds">{#each x.kinds as k}<Badge>{KIND_LABEL[k] ?? k}</Badge>{/each}</span>
           </QuestionCard.Head>
           {#if !s.mq}
@@ -966,14 +783,10 @@
             {@const mq = s.mq}
             {#if mq.note}<Alert class="paper-note" title="Note">{mq.note}</Alert>{/if}
             {#if mq.article}
-              {#if flat}
-                <div class="pq-article">
-                  <span>Question {mq.number} is based on the pre-released scientific article ({mq.article.length} pages).</span>
-                  <Button onclick={() => openArticle(mq)}>Open article</Button>
-                </div>
-              {:else}
-                <ArticlePanel pages={mq.article} number={mq.number} />
-              {/if}
+              <div class="pq-article">
+                <span>Question {mq.number} is based on the pre-released scientific article ({mq.article.length} pages).</span>
+                <Button onclick={() => openArticle(mq)}>Open article</Button>
+              </div>
             {/if}
             <QuestionCard.Crops crops={mq.stem} />
             {#if ranMode === 'parts'}
@@ -1002,19 +815,14 @@
     </ol>
     </div>
 
-    {#if flat && shown.length}
+    {#if shown.length}
       {@const absIdx = (page - 1) * per + cur + 1}
       <PaginationSteps label="Results" busy={pageBusy} prev={absIdx > 1 ? `Result ${absIdx - 1}` : undefined}
         next={absIdx < hits.length ? `Result ${absIdx + 1}` : undefined} onprev={() => stepHit(-1)} onnext={() => stepHit(1)} />
-    {:else if pages > 1}
-      {@render pager()}
     {/if}
   {/if}
 </div>
 
-{#snippet pager()}
-  <Pagination label="Result pages" {page} {pages} busy={pageBusy} onpage={go} range={`${(page - 1) * per + 1}–${Math.min(page * per, hits.length)} of ${hits.length}`} />
-{/snippet}
 
 <style>
   .bank-form { padding: clamp(14px, 3vw, 24px); display: grid; gap: 16px; border-radius: var(--r-lg); margin-bottom: 16px; }

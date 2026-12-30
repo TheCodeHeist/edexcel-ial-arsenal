@@ -29,10 +29,6 @@
   let p = $state<PerfState | null>(null);
   let sf = $state<SurfaceState | null>(null);
   let a = $state<A11ySettings | null>(null);
-  // the redesign has no glass or blur, in its pages or its labs, so it needs no switch for them. Its glow holds still,
-  // and its labs have none.
-  let flat = $state(false);
-  onMount(() => { const d = document.documentElement.dataset; flat = d.ui === 'flat'; });
   let open = $state(false);
   let upd = $state<'' | 'busy' | 'new' | 'same' | 'offline'>('');
   let updDate = $state('');
@@ -101,7 +97,7 @@
     if (!open) window.dispatchEvent(new CustomEvent('arsenal-pop', { detail: host }));
   }
 
-  function flip(k: 'glass' | 'aurora' | 'bloom' | 'reducedMotion' | 'showFps') {
+  function flip(k: 'aurora' | 'bloom' | 'reducedMotion' | 'showFps') {
     if (p) setPerf({ [k]: !p[k] });
   }
 
@@ -260,15 +256,6 @@
         </span>
       </Switch>
 
-      {#if !flat}
-        <Switch class="pp-row" checked={!p.glass} onCheckedChange={() => flip('glass')}>
-          <span class="pp-txt">
-            <span class="nm">Reduce transparency</span>
-            <span class="vn">{!p.glass ? 'Solid panels, no blur' : 'Some panels are see-through'}</span>
-          </span>
-        </Switch>
-      {/if}
-
       <Switch class="pp-row" checked={a.colorBlind} onCheckedChange={() => flipA11y('colorBlind')}>
         <span class="pp-txt">
           <span class="nm">Colour-blind mode</span>
@@ -298,7 +285,7 @@
 
     <div class="pp-sep" aria-hidden="true"></div>
 
-  {#if navigationDock && flat && sf?.surface === 'phone'}
+  {#if navigationDock && sf?.surface === 'phone'}
     <Button class="pp-nav-edit" onclick={editNavigation}>Edit bottom navigation bar <span aria-hidden="true">›</span></Button>
     <div class="pp-sep" aria-hidden="true"></div>
   {/if}
@@ -319,8 +306,8 @@
     <div class="pp-list">
       <Switch class="pp-row" checked={p.aurora} onCheckedChange={() => flip('aurora')}>
         <span class="pp-txt">
-          <span class="nm">{flat ? 'Background glow' : 'Aurora glow'}</span>
-          <span class="vn">{flat ? (p.aurora ? 'Soft colour behind the page' : 'Plain background') : p.aurora ? 'Drifting ambient blobs' : 'Clean static background'}</span>
+          <span class="nm">Background glow</span>
+          <span class="vn">{p.aurora ? 'Soft colour behind the page' : 'Plain background'}</span>
         </span>
       </Switch>
 

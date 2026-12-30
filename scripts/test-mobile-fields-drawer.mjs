@@ -12,7 +12,6 @@ try {
     [devices['Desktop Chrome'], 'next', 'reduce'],
   ]) {
     const ctx = await browser.newContext({ ...device, reducedMotion: motion, serviceWorkers: 'block' });
-    await ctx.addInitScript(choice => localStorage.setItem('arsenal-layout', JSON.stringify(choice)), layout);
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));

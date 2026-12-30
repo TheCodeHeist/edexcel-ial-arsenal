@@ -10,7 +10,6 @@ try {
    const context = await browser.newContext({ viewport, hasTouch:true, isMobile:true, deviceScaleFactor:1 });
    const p = await context.newPage();
    const errors=[]; p.on('pageerror',e=>errors.push(e.message));
-   await p.addInitScript(()=>localStorage.setItem('arsenal-layout',JSON.stringify('next')));
    await p.route('**/*',r=>{const u=new URL(r.request().url());return u.origin===origin&&!u.pathname.startsWith('/_vercel/')?r.continue():r.abort()});
    await p.goto(url); const rail=p.locator('.carbon-dock .group-rail');
    const shell=p.locator('.carbon-dock .group-shell');

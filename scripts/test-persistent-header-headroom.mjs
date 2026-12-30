@@ -29,7 +29,6 @@ const sameStage=(actual,expected)=>assert.ok(actual?.length===expected?.length&&
 async function check([path,selector,trigger,lip],size,insets) {
   const context=await browser.newContext({...devices['iPhone 13'],viewport:size,screen:size,deviceScaleFactor:1,serviceWorkers:'block'});
   try{
-    await context.addInitScript(()=>localStorage.setItem('arsenal-layout',JSON.stringify('next')));
     const page=await context.newPage();
     page.setDefaultTimeout(12000);
     const cdp=await context.newCDPSession(page);

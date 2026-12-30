@@ -10,7 +10,6 @@ const url = base + '/chemistry/kinetics-lab/#collide';
 async function pageFor(choice, options = {}) {
   const p = await browser.newPage({ ...devices['iPhone 13'], ...options });
   p.setDefaultTimeout(8000);
-  await p.addInitScript(choice => localStorage.setItem('arsenal-layout', JSON.stringify(choice)), choice);
   await p.goto(url,{waitUntil:'domcontentloaded'});
   await p.locator('h1:visible').first().waitFor();
   return p;

@@ -8,10 +8,8 @@
      docking itself is in lib/ui/sideWindow.svelte.ts. Its hide button tucks it away without losing its
      place (tab, search, scroll); the booklet button brings it back. The gutter between the two windows is the resize
      handle: drag it (or focus it and use the arrow keys) to resize; the width is kept.
-     The choice is remembered. Docking is only on the redesigned pages (<html data-ui="flat">), whose bar and layout
-     are built to give way for it: the old Liquid Glass header breaks when squeezed, so each page gains docking as it
-     moves to the redesign. It's also off on phones and tablets and in windows too narrow for two columns.
-     A page can lend the panel something to read beside it: the redesigned paper page puts Biology Unit 5's scientific
+     The choice is remembered. Docking is off on phones and tablets and in windows too narrow for two columns.
+     A page can lend the panel something to read beside it: the paper page puts Biology Unit 5's scientific
      article in an element with data-booklet-article (its question number and page images), which becomes the first
      tab, "Article"; the 'arsenal-booklet' event with 'article' opens it there.
      As a pop-up it is a Dialog (ui/dialog), so on a phone it is the usual sheet: half-way up, rising while the

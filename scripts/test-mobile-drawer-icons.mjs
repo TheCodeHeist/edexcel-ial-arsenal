@@ -23,7 +23,7 @@ try{
   const ctx=await browser.newContext({...devices['iPhone 13'],viewport:{width,height},colorScheme:scheme,reducedMotion:'reduce',serviceWorkers:'block'});
   await ctx.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
   await ctx.addInitScript(scheme=>{
-   localStorage.setItem('arsenal-layout','"next"');localStorage.setItem('arsenal-mode',JSON.stringify(scheme));
+   localStorage.setItem('arsenal-mode',JSON.stringify(scheme));
   },scheme);
   const page=await ctx.newPage();page.setDefaultTimeout(16000);
   const errors=[];page.on('pageerror',e=>errors.push(e.message));

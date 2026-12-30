@@ -25,7 +25,6 @@ async function openCase(browser, test, width, height, reduced=false, layout='nex
   const c=await browser.newContext({...devices['iPhone 13'],viewport,screen:viewport,deviceScaleFactor:1,
     reducedMotion:reduced?'reduce':'no-preference', serviceWorkers:'block'});
   await c.addInitScript(({layout,preferences})=>{
-    localStorage.setItem('arsenal-layout',JSON.stringify(layout));
     for(const [name,value] of Object.entries(preferences)) localStorage.setItem(name,JSON.stringify(value));
   }, {layout,preferences});
   const p=await c.newPage();

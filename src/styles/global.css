@@ -1,4 +1,4 @@
-/* Hub stylesheet: the shared design system plus the hub layout. Simulations import sim.css instead. */
+/* Hub stylesheet: the shared design system plus the hub layout. The labs add sim-blocks.css (lab-next.css). */
 @import "./tokens.css";
 @import "./base.css";
 @import "../components/ui/toggle/toggle.css";

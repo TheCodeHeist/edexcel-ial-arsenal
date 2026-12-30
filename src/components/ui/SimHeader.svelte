@@ -1,22 +1,14 @@
 <script lang="ts" generics="T extends string">
-  /* The simulation top bar: title | tools | mode tabs (design book §2).
-     On phone (data-surface="phone"), collapses into a native 48px app bar:
-     [←] Title | [Mode ▾] (for 5+ mode labs, opens a 2-column native Mode Sheet) | [⋯] (opens a Quick Tools popover on New Design phones).
-     On desktop & tablet, renders the standard header & mode strip untouched.
-     Inside the redesign's shell (LabShell.astro) the page already has the bar with search, the
-     booklet, settings and Ask, so on desktop and tablet this draws the redesign's page header (back pill to the
-     subject, eyebrow, title) with the mode tabs under it, and none of its own tools. A phone keeps the app bar. */
+  /* A lab's header (LabShell.astro). The page's bar already has search, the booklet, settings and Ask, so on desktop
+     and tablet this draws the page header (back pill to the subject, eyebrow, title) with the mode tabs under it.
+     On a phone it's a native 48px app bar instead:
+     [←] Title | [Mode ▾] (for 5+ mode labs, opens a 2-column native Mode Sheet) | [⋯] (opens the Quick Tools popover). */
   import { tick, onMount } from 'svelte';
-  import ThemePicker from './ThemePicker.svelte';
-  import PerfPicker from './PerfPicker.svelte';
-  import CommandPalette from './CommandPalette.svelte';
-  import DataBooklet from './DataBooklet.svelte';
   import { indicator } from '../../lib/motion';
   import * as Drawer from './drawer';
   import * as Popover from './popover';
   import { coverModesDock, resetModesDock, revealModesDock } from './drawer/modesDock';
   import { buttonClass } from './button';
-  import { inShell as pageInShell } from '../../lib/watchNextPhone';
   import { getSurface, onSurface } from '../../lib/surface';
   import { kernel } from '../../lib/kernel/store.svelte';
   import AskElsewhere from '../kernel/AskElsewhere.svelte';
@@ -24,34 +16,26 @@
   import PageHeader from '../blocks/page-header/PageHeader.svelte';
   import { SUBJECTS } from '../../data/subjects';
 
-  type Overlay = 'modes' | 'tools';
   type Tool = 'cmd' | 'booklet' | 'ai' | 'settings';
 
-  let { title, accent = 1, eyebrow, back, tabs, value, onselect, onPhoneOverlayChange, phoneHeaderFidelity = false }: {
+  let { title, accent = 1, eyebrow, back, tabs, value, onselect, phoneHeaderFidelity = false }: {
     title: string; accent?: number; eyebrow: string; back: { href: string; label: string };
     tabs: readonly (readonly [T, string, string?])[]; value: T; onselect: (v: T) => void;
-    onPhoneOverlayChange?: (open: boolean, kind: Overlay) => void;
     /** Roll the reviewed compact phone header/popup into one lab at a time. */
     phoneHeaderFidelity?: boolean;
   } = $props();
 
   let tabEl = $state<HTMLElement>();
   let modeSheet = $state(false);
-  let toolsSheet = $state(false);
   let quickOpen = $state(false);
   let kernelReturn = $state<HTMLElement | null>(null);
   let phone = $state(typeof window !== 'undefined' && getSurface().surface === 'phone');
-  let activeOverlay: Overlay | null = null;
+  let modesOpen = false;   // until the sheet has finished closing
   const modesOwner = {};
-  let queuedTool: Tool | null = null;
   let queuedQuickTool: Tool | null = null;
-  // The labs are client-only apps, so the shell is already in the document when this runs: no flash of the other header.
-  const inShell = pageInShell();
-  const betaPhone = $derived(inShell && phone);
-  const originalHeader = $derived(betaPhone && phoneHeaderFidelity);
-  // In the shell the back pill names the subject page it goes to, as on every redesign page.
-  const backLabel = $derived(inShell ? (SUBJECTS.find((s) => back.href.replace(/\//g, '') === s.id)?.name ?? back.label) : back.label);
-  const shellHead = $derived(inShell && !phone);
+  const originalHeader = $derived(phone && phoneHeaderFidelity);
+  // The back pill names the subject page it goes to, as on every page.
+  const backLabel = $derived(SUBJECTS.find((s) => back.href.replace(/\//g, '') === s.id)?.name ?? back.label);
 
   onMount(() => {
     phone = getSurface().surface === 'phone';
@@ -59,7 +43,6 @@
     return () => {
       offSurface();
       resetModesDock(modesOwner);
-      if (activeOverlay) onPhoneOverlayChange?.(false, activeOverlay);
     };
   });
 
@@ -72,37 +55,22 @@
     onselect(v);
   }
 
-  function toggleOverlay(kind: Overlay, trigger?: HTMLButtonElement) {
-    const opening = !(kind === 'modes' ? modeSheet : toolsSheet);
-    if (betaPhone && opening) {
-      if (activeOverlay) return;
-      activeOverlay = kind;
-      if (kind === 'modes') {
-        // Preserve the native dialog's return target even when a phone does not focus the tapped button.
-        trigger?.focus({ preventScroll: true });
-        coverModesDock(modesOwner);
-      }
-      onPhoneOverlayChange?.(true, kind);
+  function toggleModes(trigger: HTMLButtonElement) {
+    const opening = !modeSheet;
+    if (opening) {
+      if (modesOpen) return;
+      modesOpen = true;
+      // Preserve the native dialog's return target even when a phone does not focus the tapped button.
+      trigger.focus({ preventScroll: true });
+      coverModesDock(modesOwner);
     }
-    modeSheet = kind === 'modes' && opening;
-    toolsSheet = kind === 'tools' && opening;
+    modeSheet = opening;
   }
 
   $effect(() => {
-    if (!betaPhone) resetModesDock(modesOwner);
-    else if (!modeSheet && activeOverlay === 'modes') revealModesDock(modesOwner);
+    if (!phone) resetModesDock(modesOwner);
+    else if (!modeSheet && modesOpen) revealModesDock(modesOwner);
   });
-
-  function overlayClosed(kind: Overlay) {
-    if (activeOverlay !== kind) return;
-    activeOverlay = null;
-    onPhoneOverlayChange?.(false, kind);
-    if (kind === 'tools' && queuedTool) {
-      const tool = queuedTool;
-      queuedTool = null;
-      launchTool(tool);
-    }
-  }
 
   function runTool(which: Tool) {
     if (quickOpen) {
@@ -118,12 +86,6 @@
       void tick().then(() => launchTool(which, true));
       return;
     }
-    if (activeOverlay === 'tools') {
-      queuedTool ??= which;
-      toolsSheet = false;
-      return;
-    }
-    toolsSheet = false;
     launchTool(which);
   }
 
@@ -184,7 +146,7 @@
   </div>
 {/snippet}
 
-{#if shellHead}
+{#if !phone}
   <PageHeader id="lab-h" class="lab-head" {title} {eyebrow} back={{ href: back.href, label: backLabel }} after={modeTabs} />
 {:else}
 <header class="top" class:many-tabs={manyTabs} class:original-phone-header={originalHeader}>
@@ -208,7 +170,7 @@
         class="app-mode-pill"
         aria-haspopup="dialog"
         aria-expanded={modeSheet}
-        onclick={(event) => toggleOverlay('modes', event.currentTarget)}
+        onclick={(event) => toggleModes(event.currentTarget)}
       >
         <span>{activeLabel}</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -216,52 +178,28 @@
         </svg>
       </button>
     {/if}
-    {#if betaPhone}
-      <Popover.Root bind:open={quickOpen} onOpenChange={(open) => { if (open) queuedQuickTool = null; }}>
-        <Popover.Trigger class="perf-btn app-more-btn" aria-label="Tools and settings">
-          {@render moreIcon()}
-        </Popover.Trigger>
-        <Popover.Content label="Tools and settings" align="end" sheet={false} class="app-quick-tools"
-          presentation={originalHeader ? 'lab-quick' : undefined} onClosed={quickClosed}>
-          <h2>Tools &amp; Settings</h2>
-          <div class="app-action-list">
-            {@render toolActions()}
-          </div>
-        </Popover.Content>
-      </Popover.Root>
-    {:else}
-    <button
-      type="button"
-      class="perf-btn app-more-btn"
-      aria-label="Tools and settings"
-      aria-haspopup="dialog"
-      aria-expanded={toolsSheet}
-      onclick={() => toggleOverlay('tools')}
-    >
-      {@render moreIcon()}
-    </button>
-    {/if}
-    <!-- in the shell these are the bar's; a second copy would answer Ctrl+K twice -->
-    {#if !inShell}
-      <div class="desktop-tools">
-        <CommandPalette />
-        <DataBooklet />
-        <ThemePicker />
-        <PerfPicker />
-      </div>
-    {/if}
+    <Popover.Root bind:open={quickOpen} onOpenChange={(open) => { if (open) queuedQuickTool = null; }}>
+      <Popover.Trigger class="perf-btn app-more-btn" aria-label="Tools and settings">
+        {@render moreIcon()}
+      </Popover.Trigger>
+      <Popover.Content label="Tools and settings" align="end" sheet={false} class="app-quick-tools"
+        presentation={originalHeader ? 'lab-quick' : undefined} onClosed={quickClosed}>
+        <h2>Tools &amp; Settings</h2>
+        <div class="app-action-list">
+          {@render toolActions()}
+        </div>
+      </Popover.Content>
+    </Popover.Root>
   </div>
 
   {@render modeTabs()}
 
   <Drawer.Root bind:open={modeSheet}>
-    <Drawer.Content label={`Switch ${title} mode`} class={betaPhone ? 'app-mode-sheet' : ''} fitInitialSnap={betaPhone} sheetPreset={betaPhone ? 'calm-dim' : undefined}
-      syncSheetScrim={betaPhone} onClosed={() => overlayClosed('modes')}>
-      <Drawer.Header title={`${title} · Modes`} close={!betaPhone}>
+    <Drawer.Content label={`Switch ${title} mode`} class="app-mode-sheet" fitInitialSnap sheetPreset="calm-dim"
+      syncSheetScrim onClosed={() => { modesOpen = false; }}>
+      <Drawer.Header title={`${title} · Modes`} close={false}>
         {#snippet actions()}
-          {#if betaPhone}
-            <Drawer.Close class={buttonClass({ class: 'app-mode-done' })}>Done</Drawer.Close>
-          {/if}
+          <Drawer.Close class={buttonClass({ class: 'app-mode-done' })}>Done</Drawer.Close>
         {/snippet}
       </Drawer.Header>
       <Drawer.Body class="app-mode-grid">
@@ -278,17 +216,6 @@
       </Drawer.Body>
     </Drawer.Content>
   </Drawer.Root>
-
-  {#if !betaPhone}
-  <Drawer.Root bind:open={toolsSheet}>
-    <Drawer.Content label="Tools and settings" onClosed={() => overlayClosed('tools')}>
-      <Drawer.Header title="Tools & Settings" />
-      <Drawer.Body class="app-action-list">
-        {@render toolActions()}
-      </Drawer.Body>
-    </Drawer.Content>
-  </Drawer.Root>
-  {/if}
 </header>
 {/if}
 

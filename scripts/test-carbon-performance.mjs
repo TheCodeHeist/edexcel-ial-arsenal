@@ -12,7 +12,6 @@ try{
  const context=await browser.newContext({viewport:{width:390,height:844},hasTouch:true,isMobile:true,deviceScaleFactor:1});
  const p=await context.newPage();
  await p.addInitScript(()=>{
-   localStorage.setItem('arsenal-layout',JSON.stringify('next'));
    window.__longTasks=[];
    try {new PerformanceObserver(list=>window.__longTasks.push(...list.getEntries().map(e=>({duration:e.duration,startTime:e.startTime})))).observe({type:'longtask',buffered:true})}catch{}
  });

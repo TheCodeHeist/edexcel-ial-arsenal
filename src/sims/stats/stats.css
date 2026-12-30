@@ -24,7 +24,6 @@
 
 /* inputs */
 .st-two .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-width:0}
-.st-two .row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
 .st-two .inp,.st-practice .inp{width:100%;min-width:0;padding:7px 10px;border-radius:var(--r-sm);border:1px solid var(--line);
   background:var(--surf);color:var(--ink);font:600 13.5px/1.25 var(--f-mono)}
 .st-two textarea.inp{resize:vertical;min-height:60px;line-height:1.4}
@@ -116,15 +115,11 @@
 .st-ai-btn{display:inline-flex;align-items:center;gap:6px}
 .st-twinkle{flex:none;color:var(--accent)}
 
-/* practice tab (3-column layout & topic sidebar come from src/styles/sim.css) */
+/* practice tab (3-column layout & topic sidebar come from src/styles/sim-blocks.css) */
 .st-practice .figure{padding:12px;min-width:0}
 .st-practice .qprompt{font-size:17px}
 .st-practice .opts{grid-template-columns:1fr}
 .st-practice .opts button{font-size:13.5px}
-
-@media (max-width:760px){
-  .st-two .row3{grid-template-columns:1fr 1fr}
-}
 @media (max-width:700px){
   .st-two .stage-head .label-chip{font-size:15px}
   .reads.three{grid-template-columns:1fr 1fr;margin:0 14px}
@@ -137,8 +132,7 @@
 :root[data-surface="phone"] .st-two .ctls{padding:4px 10px 12px;gap:10px}
 :root[data-surface="phone"] .st-two .inp,
 :root[data-surface="phone"] .st-practice .inp{min-height:40px;font-size:16px;padding:8px 10px}
-:root[data-surface="phone"] .st-two .row2,
-:root[data-surface="phone"] .st-two .row3{gap:8px}
+:root[data-surface="phone"] .st-two .row2{gap:8px}
 :root[data-surface="phone"] .st-two .stage-head .seg{width:100%}
 :root[data-surface="phone"] .st-two .stage-head .seg button{flex:1;min-height:36px}
 :root[data-surface="phone"] .reads.three{margin:0 10px}

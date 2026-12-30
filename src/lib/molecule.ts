@@ -1,6 +1,6 @@
 /* Molecule engine: SMILES → 2D layout → inline SVG, from the Carbon Alchemy design (design book §9).
    Three styles: skeletal, displayed (every atom, right-angle grid) and structural (text, handled by the caller).
-   Heteroatoms get colour classes (.e-O, .e-N, .e-X, .e-Mg, .e-Na) styled in sim.css; with hl:true the
+   Heteroatoms get colour classes (.e-O, .e-N, .e-X, .e-Mg, .e-Na) styled in sim-blocks.css; with hl:true the
    functional-group atoms glow in --hc. Extended SMILES: '*' marks a polymer end; '{NO2|O2N}' is a drawn group label
    (left|right reading). Results are cached. Pure string output: safe on the server. */
 

@@ -1,4 +1,4 @@
-/* Fields Lab. Shared 3D frame, HUD chips, readings, layout and practice come from src/styles/sim.css.
+/* Fields Lab. Shared 3D frame, HUD chips, readings, layout and practice come from src/styles/sim-blocks.css.
    All tab-specific rules below are scoped under .fl-* classes and respect global flat-UI / text-scale tokens. */
 
 /* ===== shared SVG styling ===== */
@@ -25,7 +25,7 @@
 .fl-grav .fl-tbl thead th{font:700 11px/1.2 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 .fl-grav .fl-tbl tbody th{font-weight:600;color:var(--ink);white-space:nowrap}
 
-/* ===== Practice figures (3-column practice layout & topic sidebar come from src/styles/sim.css) ===== */
+/* ===== Practice figures (3-column practice layout & topic sidebar come from src/styles/sim-blocks.css) ===== */
 .flfig{width:100%;max-width:320px;height:auto;font-family:var(--f-mono);overflow:visible}
 .flfig .ax{stroke:var(--ink);stroke-width:1.4}
 .flfig .curve{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round}

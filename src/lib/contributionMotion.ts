@@ -87,10 +87,7 @@ export function createContributionMotion(dialog: HTMLDialogElement, opts: { shee
     if (title && cardTitle) title.textContent = cardTitle;
     // a phone gets the sheet: half-way up, focus on the sheet rather than a field, so no keyboard comes up until one
     // is tapped
-    if (phone() && opts.sheet) sheet = opts.sheet(dialog, dialog, () => {
-      if (doc.documentElement.dataset.ui === 'flat') close();
-      else { endSheet(); if (dialog.open) dialog.close(); }
-    });
+    if (phone() && opts.sheet) sheet = opts.sheet(dialog, dialog, close);
     dialog.showModal();
     if (body) body.scrollTop = 0;
     if (sheet) { sheet.enter(); return; }
@@ -122,12 +119,10 @@ export function createContributionMotion(dialog: HTMLDialogElement, opts: { shee
       closing = true;
       const version = ++exitVersion;
       const exit = sheet.exit();
-      if (doc.documentElement.dataset.ui === 'flat') {
-        dialog.dataset.exitVisual = '';
-        dialog.inert = true;
-        dialog.setAttribute('aria-hidden','true');
-        dialog.close();
-      }
+      dialog.dataset.exitVisual = '';
+      dialog.inert = true;
+      dialog.setAttribute('aria-hidden','true');
+      dialog.close();
       void exit.then(() => {
         if (version !== exitVersion) return;
         endSheet(); if (dialog.open) dialog.close(); closing = false;

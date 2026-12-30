@@ -49,7 +49,7 @@ const units = s.units.map((u) => ({ u, p: pool(s.id, u.code) })).filter((x) => x
         <p>Mocks can be made once {s.name} papers have been split into questions and checked.</p>
       </div>
     ) : (
-      <MockPaper client:load subject={s.id} subjectName={s.name} units={units} flat />
+      <MockPaper client:load subject={s.id} subjectName={s.name} units={units} />
     )}
     <CreditNote variant="line">
       Questions and mark schemes © Pearson Education Ltd, shared for free by{' '}

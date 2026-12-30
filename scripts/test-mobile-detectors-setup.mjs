@@ -15,7 +15,6 @@ try {
   ]) {
     const context = await browser.newContext({ ...(mobile ? devices['iPhone 13'] : {}), viewport: { width, height }, reducedMotion: 'reduce', serviceWorkers: 'block' });
     await context.addInitScript(([choice, theme]) => {
-      localStorage.setItem('arsenal-layout', JSON.stringify(choice));
       localStorage.setItem('arsenal-mode', JSON.stringify(theme));
     }, [layout, width === 390 ? 'dark' : 'light']);
     const page = await context.newPage();

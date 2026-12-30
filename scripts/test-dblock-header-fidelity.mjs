@@ -18,7 +18,7 @@ function contextOptions({w,h,theme,reduced,desktop}) {
 }
 async function setup(c,layout='next',route='chemistry/d-block-colour-bench/#explore') {
   const ctx=await b.newContext(contextOptions(c));
-  await ctx.addInitScript(({layout,theme})=>{localStorage.setItem('arsenal-layout',JSON.stringify(layout));localStorage.setItem('arsenal-mode',JSON.stringify(theme));},{layout,theme:c.theme});
+  await ctx.addInitScript(({layout,theme})=>{localStorage.setItem('arsenal-mode',JSON.stringify(theme));},{layout,theme:c.theme});
   const p=await ctx.newPage();p.setDefaultTimeout(20000);
   const errors=[];p.on('pageerror',e=>errors.push(String(e)));
   if(c.w===667){const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets:{left:44,right:44,bottom:21}});}

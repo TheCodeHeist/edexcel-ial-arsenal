@@ -1,5 +1,5 @@
 /* Sidebar (design-system/ui/sidebar.md): what every window docked beside the page shares, so they all behave alike.
-   On the redesigned pages two windows can dock: the question list on the left (papers/explorerDock.ts) and, on the
+   Two windows can dock: the question list on the left (papers/explorerDock.ts) and, on the
    right, Kernel or the formula booklet (lib/ui/sideWindow.svelte.ts). Each keeps its own choices; this file is the rest:
    - roomFor(edge): whether there's room to dock on that edge here (one rule, both widths in one place);
    - dock(attr, on): turns the <html> attribute that makes the page give way on or off. Docking turns the canvas into
@@ -14,10 +14,9 @@ export const DOCK_MIN = { left: 1024, right: 1100 } as const;
 
 const root = () => document.documentElement;
 
-/** Whether a window can dock on `edge`: the redesign, on a desktop, in a window wide enough. */
+/** Whether a window can dock on `edge`: on a desktop, in a window wide enough. */
 export function roomFor(edge: Edge): boolean {
-  const r = root();
-  return r.dataset.ui === 'flat' && r.dataset.surface === 'desktop' && innerWidth >= DOCK_MIN[edge];
+  return root().dataset.surface === 'desktop' && innerWidth >= DOCK_MIN[edge];
 }
 
 const canvas = () => document.querySelector<HTMLElement>('.flat .canvas');

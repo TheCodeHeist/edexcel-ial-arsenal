@@ -44,7 +44,6 @@ async function testPage(width,height,layout,{desktop=false,motion='reduce',inset
       errors.push(`HTTP ${r.status()} ${r.url()}`);
   });
   await p.route('**/*',r=>new URL(r.request().url()).origin===origin?r.continue():r.abort());
-  await p.addInitScript(layout=>localStorage.setItem('arsenal-layout',JSON.stringify(layout)),layout);
   const cdp=await p.context().newCDPSession(p);
   if(insets)await cdp.send('Emulation.setSafeAreaInsetsOverride',{insets});
   await p.goto(lab+'#shapes',{waitUntil:'domcontentloaded'});

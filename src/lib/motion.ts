@@ -29,7 +29,7 @@ function measureInd(c: HTMLElement, instant: boolean): () => void {
   const ind = c.querySelector<HTMLElement>(':scope>.ind')!;
   const sel = c.querySelector<HTMLElement>(':scope>[aria-selected="true"],:scope>[aria-pressed="true"]');
   if (!sel || !sel.offsetParent) return () => { ind.style.opacity = '0'; ind.dataset.placed = ''; };
-  const compactLab = c.matches(':root[data-ui="flat"][data-surface="phone"] body.sim .seg[data-density="lab-compact"]');
+  const compactLab = c.matches(':root[data-surface="phone"] body.sim .seg[data-density="lab-compact"]');
   const previous = compactLab ? compactLabSelections.get(c) : undefined;
   // Wrapped lab choices have no neighbour along a diagonal. Switch directly
   // between rows, but preserve the same-row slide and every other indicator.

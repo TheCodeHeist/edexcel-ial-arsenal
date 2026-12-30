@@ -64,11 +64,9 @@ try{
    await ctx.close();
   }
  }
- // Classic has retired. Verify the canonical phone route still uses its
- // drawer with an old saved preference, and that wider surfaces remain inline.
+ // A phone uses the drawer; wider screens keep the panel inline.
  for(const [width,height,phone] of [[390,844,true],[850,1024,false],[1280,850,false]]){
   const p=await browser.newPage({...phone?devices['iPhone 13']:{},viewport:{width,height}});
-  if(phone)await p.addInitScript(()=>localStorage.setItem('arsenal-layout','"classic"'));
   await p.goto(base+'/chemistry/atoms-bonding-lab/#shapes',{waitUntil:'domcontentloaded'});
   await p.locator('main.layout:not([hidden]) .stage').first().waitFor();
   const launcher=p.locator('.ui-persistent-launcher:visible');

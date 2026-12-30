@@ -65,7 +65,7 @@ More pages are added here as each primitive is built (issue #136).
 
 **Colour and surface.** Colours come only from the CSS variables in `src/styles/tokens.css`. Overlays use the
 `--overlay-*` surface tokens (`--overlay-bg`, `--overlay-blur`, `--overlay-border`, `--overlay-border-w`,
-`--overlay-shadow`). Those tokens already change for the redesign (`data-ui="flat"`), flat labs, glass off, the
+`--overlay-shadow`). Those tokens already change for glass off, the
 high-contrast palette, `prefers-contrast` and forced colours. A component that uses them works in all of those
 without its own rules.
 

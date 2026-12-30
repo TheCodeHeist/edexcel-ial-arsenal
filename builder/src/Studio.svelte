@@ -10,8 +10,8 @@
   import { onMount } from 'svelte';
   import { Icon } from '../../src/components/ui/icon';
   import { toast } from '../../src/components/ui/toast';
-  import ThemePicker from '../../src/components/ui/ThemePicker.svelte';
   import { store } from '../../src/lib/util';
+  import { initTheme } from '../../src/lib/theme';
   import { SITE, type Credit } from '../../src/lib/contribute';
   import { fromFile, loadDrafts, newDraft, readDraftFile, saveDraft, dropDraft, type BuilderData, type Draft } from '../../src/components/courses/builder/draft.svelte';
   import CourseList from './CourseList.svelte';
@@ -103,6 +103,7 @@
   const here = $derived(route.page === 'course' ? 'courses' : route.page);
 
   onMount(() => {
+    initTheme();
     const w = store.get<Partial<Credit>>('course-writer', {});
     you = { name: w.name ?? '', github: w.github ?? '' };
     refresh();
@@ -136,7 +137,6 @@
       {/each}
     </ul>
     <div class="cms-end">
-      <ThemePicker />
       <a class="cms-site" href={`${SITE}/${subject}/courses/`}>Back to the site</a>
     </div>
   </nav>
@@ -160,8 +160,9 @@
 </div>
 
 <style>
-  .cms{display:grid;grid-template-columns:220px minmax(0,1fr);height:100dvh}
-  .cms-nav{display:flex;flex-direction:column;gap:18px;padding:16px 12px;border-right:1px solid var(--hair);background:var(--card);overflow-y:auto}
+  /* the menu sits on the frame, and the page is the canvas floating in it, as on the site (flat.css) */
+  .cms{position:relative;z-index:1;display:grid;grid-template-columns:220px minmax(0,1fr);height:100dvh}
+  .cms-nav{display:flex;flex-direction:column;gap:18px;padding:calc(var(--gap) + 12px) 12px 16px;overflow-y:auto}
   .cms-brand{display:flex;flex-direction:column;line-height:1.2;padding:0 8px;color:var(--ink);text-decoration:none}
   .cms-brand b{font-family:var(--f-display);font-size:19px}
   .cms-brand span{font:600 10.5px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -171,8 +172,8 @@
   .cms-nav li a:hover{background:var(--card-hover)}
   .cms-nav li a[aria-current]{background:var(--accent-soft);font-weight:600}
   .cms-end{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0 4px}
-  .cms-site{font-size:13px;color:var(--muted)}
-  .cms-page{overflow-y:auto;min-width:0}
+  .cms-site{font-size:13px;color:var(--ink)}
+  .cms-page{overflow-y:auto;min-width:0;margin:var(--gap) var(--gap) var(--gap) 0;background:var(--canvas);border:1px solid var(--hair);border-radius:var(--r-canvas)}
   .cms-brand i{display:none;font:700 15px/1 var(--f-display);font-style:normal}
   @media (min-width:761px){
     :root:not([data-surface="phone"]) .cms.rail{grid-template-columns:60px minmax(0,1fr)}
@@ -188,12 +189,12 @@
   /* a phone or a narrow window: the menu becomes a bar along the top, and the page scrolls as usual */
   @media (max-width:760px){
     .cms{display:flex;flex-direction:column;height:auto;min-height:100dvh}
-    .cms-nav{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px;border-right:0;border-bottom:1px solid var(--hair)}
+    .cms-nav{flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 12px}
     .cms-brand span{display:none}
     .cms-nav ul{flex-direction:row;flex-wrap:wrap;gap:4px;order:3;width:100%}
     .cms-end{margin:0 0 0 auto;flex-direction:row;align-items:center}
     .cms-site{display:none}
-    .cms-page{overflow:visible}
+    .cms-page{overflow:visible;flex:1;margin:0;border-width:1px 0 0;border-radius:0}
   }
   :root[data-surface="phone"] .cms{display:flex;flex-direction:column;height:auto;min-height:100dvh}
 </style>

@@ -5,8 +5,6 @@
 /* Hidden on desktop and tablet */
 .app-tabbar{display:none}
 .pp-mode-row{display:none}
-.sim-ai-btn{display:none}
-.desktop-tools{display:contents}
 .app-mode-pill,.app-more-btn,.app-deck-bar,.app-deck-cap,.tray-scope,.board-selbar{display:none}
 
 /* ===== Shared touch-app ergonomics (phone & tablet) ===== */
@@ -29,8 +27,6 @@
 :root[data-surface="tablet"] .fchip{min-height:38px;padding:6px 13px}
 :root[data-surface="phone"] .btn,
 :root[data-surface="tablet"] .btn{min-height:38px}
-:root[data-surface="phone"] .paper-link,
-:root[data-surface="tablet"] .paper-link{min-height:34px;padding:6px 10px}
 
 /* ==========================================================================
    PHONE APP SHELL (data-surface="phone")
@@ -68,7 +64,6 @@
 :root[data-surface="phone"] body:not(.sim) .top h1 .logo{width:26px;height:26px}
 :root[data-surface="phone"] .top .top-tools{justify-content:flex-end;width:auto;gap:6px}
 /* Appearance mode moves inside the Settings bottom sheet on phones so the app bar stays uncluttered */
-:root[data-surface="phone"] .top .mode-seg{display:none}
 :root[data-surface="phone"] .pp-mode-row{display:flex}
 
 /* Compact sticky simulation header: native 48px app bar [← Title | Mode ▾ | ⋯] */
@@ -105,9 +100,6 @@
 }
 :root[data-surface="phone"] body.sim .top .top-tools{gap:6px}
 /* Hide desktop tool trigger buttons on phone sim bar without unmounting their modals/sheets */
-:root[data-surface="phone"] body.sim .desktop-tools>button,
-:root[data-surface="phone"] body.sim .desktop-tools .perf-btn,
-:root[data-surface="phone"] body.sim .desktop-tools .mode-seg{display:none}
 :root[data-surface="phone"] body.sim .app-mode-pill{
   display:inline-flex;align-items:center;gap:5px;
   height:34px;max-width:136px;padding:0 10px 0 12px;
@@ -212,7 +204,7 @@
 :root[data-surface="phone"] .sb-l{font-size:12.5px}
 :root[data-surface="phone"] .stat{padding:4px 9px}
 
-/* Unified Phone Simulation Workspace (applies across all 15 tools sharing sim.css) */
+/* Unified Phone Simulation Workspace (applies across all 15 tools sharing sim-blocks.css) */
 :root[data-surface="phone"] body.sim .layout{gap:12px}
 :root[data-surface="phone"] body.sim .side{gap:12px}
 :root[data-surface="phone"] body.sim .panel{border-radius:var(--r-lg)}
@@ -276,24 +268,8 @@
   transition:color .2s,transform .22s var(--spring);
 }
 :root[data-surface="phone"] .app-tabbar a:active{transform:scale(.92)}
-:root[data-surface="phone"] .app-tabbar .app-tab-i{
-  display:grid;
-  place-items:center;
-  width:42px;
-  height:26px;
-  border-radius:999px;
-  transition:background-color .22s,color .22s;
-}
 :root[data-surface="phone"] .app-tabbar svg{width:20px;height:20px}
-:root[data-surface="phone"] .app-tabbar .app-tab-l{
-  font:700 10.5px/1.1 var(--f-body);
-  letter-spacing:.01em;
-  white-space:nowrap;
-}
 :root[data-surface="phone"] .app-tabbar a[aria-current="page"]{color:var(--accent)}
-:root[data-surface="phone"] .app-tabbar a[aria-current="page"] .app-tab-i{
-  background:var(--accent-soft);
-}
 
 /* Lift Kernel launcher above the phone bottom tab bar */
 :root[data-surface="phone"] body:not(.sim) .kx-fab{
@@ -605,7 +581,6 @@
   display:flex;
   flex-direction:column;
 }
-:root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.gl-two:not([hidden])>.stage .ggb-wrap,
 :root[data-surface="phone"][data-app-workspace="1"] body.sim .layout.build:not([hidden])>.stage .board-box{
   flex:1 1 0;
   min-height:160px;
@@ -674,8 +649,7 @@
 :root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .layout:not([hidden])>.side+*:not(.stage){
   margin-top:44px;
 }
-:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .ex-body,
-:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .mb-grid{
+:root[data-surface="phone"][data-app-workspace="1"][data-app-deck="learn"] body.sim .ex-body{
   grid-template-columns:1fr !important;
 }
 
@@ -823,7 +797,7 @@
 
 /* Print: never show app chrome */
 @media print{
-  .app-tabbar,.app-deck-bar,.sim-ai-fab{display:none !important}
+  .app-tabbar,.app-deck-bar{display:none !important}
 }
 
 

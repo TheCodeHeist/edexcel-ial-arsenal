@@ -10,7 +10,6 @@ try {
     const page=await browser.newPage({...device,reducedMotion:'reduce',serviceWorkers:'block'});
     page.setDefaultTimeout(20000);
     await page.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
-    await page.addInitScript(x=>localStorage.setItem('arsenal-layout',JSON.stringify(x)),layout);
     const errors=[];page.on('pageerror',e=>errors.push(e.message));
     await page.goto(base+'/maths/stats-lab/#dist',{waitUntil:'domcontentloaded'});
     const main=page.locator('main.st-two:not([hidden])'), stage=main.getByRole('region',{name:'Distribution visualiser'});

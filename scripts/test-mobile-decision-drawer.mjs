@@ -12,7 +12,6 @@ const storeKey = 'arsenal-drawer-snap:decision%3Alinear:controls';
 try {
   for (const [device, layout] of [[devices['iPhone 13'], 'next'], [devices['Desktop Chrome'], 'next']]) {
     const context = await browser.newContext({ ...device, reducedMotion: motion, serviceWorkers: 'block' });
-    await context.addInitScript(choice => localStorage.setItem('arsenal-layout', JSON.stringify(choice)), layout);
     const page = await context.newPage();
     const errors = [];
     let phase = 'initial render';

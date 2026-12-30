@@ -15,7 +15,6 @@ const pause = ms => new Promise(r => setTimeout(r, ms));
 async function open(b, mode, layout, width, height, mobile = true) {
     const size = { width, height };
     const c = await b.newContext({ ...mobile ? devices['iPhone 13'] : {}, viewport: size, screen: size, deviceScaleFactor: 1, ignoreHTTPSErrors: true, reducedMotion: 'reduce' });
-    await c.addInitScript(v => localStorage.setItem('arsenal-layout', JSON.stringify(v)), layout);
     const p = await c.newPage();
     p.setDefaultTimeout(14000);
     p.on('pageerror', e => console.log('PAGE', String(e)));

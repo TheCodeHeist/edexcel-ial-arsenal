@@ -10,7 +10,7 @@
 <div class="statusbar"><p class="sb-l"><b>Gallery</b> · Every component, live. Open <code>starter/index.html</code> for a full page, and <code>DESIGN.md</code> for the rules.</p></div>
 <div class="gal" id="gal"></div></div>
 <script>
-const C=['Cover','TopBar','ThemePicker','Tabs','SegmentedControl','SubTabs','StatusLine','GlassPanel','Button','Chips','ReactionCard','Quiz','NotebookEntry','WhiteTile','BottomDrawer'];
+const C=['Cover','TopBar','Tabs','SegmentedControl','SubTabs','StatusLine','GlassPanel','Button','Chips','ReactionCard','Quiz','NotebookEntry','WhiteTile','BottomDrawer'];
 document.getElementById('gal').innerHTML=C.map(n=>`<section class="panel"><div class="ph"><h2>${n}</h2><a href="components/${n}.html">Open ↗</a></div><iframe src="components/${n}.html" loading="lazy" title="${n}"></iframe></section>`).join('');
 Playground.initTheme();Playground.themePicker(document.getElementById('theme'));Playground.glint('.panel,.tp-row');
 </script></body></html>

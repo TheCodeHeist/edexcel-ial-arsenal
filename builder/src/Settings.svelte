@@ -1,13 +1,19 @@
 <script lang="ts">
-  /* The studio's Settings: who the writer is (the name their work is credited to by default), and moving drafts
-     between devices. There are no accounts, so both live in this browser. */
+  /* The studio's Settings: who the writer is (the name their work is credited to by default), light or dark, and moving
+     drafts between devices. There are no accounts, so it all lives in this browser. */
+  import { onMount } from 'svelte';
   import { Button } from '../../src/components/ui/button';
   import { Card } from '../../src/components/ui/card';
   import { Input } from '../../src/components/ui/input';
+  import * as ToggleGroup from '../../src/components/ui/toggle-group';
+  import { getTheme, onTheme, setTheme, type Mode } from '../../src/lib/theme';
   import type { Credit } from '../../src/lib/contribute';
 
   let { you = $bindable(), onfile }: { you: Credit; onfile: (f: File) => void } = $props();
   let picker = $state<HTMLInputElement | null>(null);
+  const MODES: [Mode, string][] = [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']];
+  let mode = $state<Mode>(getTheme().mode);
+  onMount(() => onTheme((t) => (mode = t.mode)));
 </script>
 
 <div class="cms-body">
@@ -19,6 +25,11 @@
       <label class="f"><span>Your name</span><Input bind:value={you.name} autocomplete="name" placeholder="As you'd like to be credited" /></label>
       <label class="f"><span>GitHub username (optional)</span><Input bind:value={you.github} autocomplete="off" placeholder="So the credit links to you" /></label>
     </div>
+  </Card>
+  <Card class="set">
+    <h2>Appearance</h2>
+    <p class="hint">Auto follows your phone or computer.</p>
+    <div><ToggleGroup.Root label="Appearance mode" value={mode} options={MODES} onValueChange={(m, e) => setTheme({ mode: m }, e)} /></div>
   </Card>
   <Card class="set">
     <h2>Drafts on another device</h2>

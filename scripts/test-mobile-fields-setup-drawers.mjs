@@ -23,7 +23,6 @@ try{
     const p=await browser.newPage({...(mobile?devices['iPhone 13']:devices['Desktop Chrome']),reducedMotion:'reduce'});
     p.setDefaultTimeout(22000);
     await p.route('**/*',r=>new URL(r.request().url()).origin===new URL(base).origin?r.continue():r.abort());
-    await p.addInitScript(l=>localStorage.setItem('arsenal-layout',JSON.stringify(l)),layout);
     const errors=[];p.on('pageerror',e=>errors.push(e.message));
     for(const [slug,cls,variant,region,slider,result] of cases){
       await p.goto(base+'/physics/fields-lab/?case='+encodeURIComponent(String(variant))+'#'+slug,{waitUntil:'domcontentloaded'});

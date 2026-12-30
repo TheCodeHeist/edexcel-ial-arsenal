@@ -1,11 +1,10 @@
-/** Close a nonmodal New Design phone drawer only after a real tap outside.
+/** Close a nonmodal phone drawer only after a real tap outside.
  *  Do not intercept the stage: its own click, focus or native overlay wins. */
 export function outsideDrawerTap(
   inside: (target: Element) => boolean,
   dismiss: () => void,
 ): () => void {
-  const { surface, ui } = document.documentElement.dataset;
-  if (surface !== 'phone' || ui !== 'flat') return () => {};
+  if (document.documentElement.dataset.surface !== 'phone') return () => {};
 
   const topLayer = () => !!document.querySelector('dialog[open]')
     || (CSS.supports('selector(:popover-open)') && !!document.querySelector(':popover-open:not([role=tooltip]):not(.ui-tooltip)'));

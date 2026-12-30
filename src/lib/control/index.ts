@@ -82,7 +82,7 @@ function kernelItems(): CmdItem[] {
   const open = (view: 'chat' | 'history' | 'settings' | 'quiz') => () => { setTimeout(() => openKernel(view), 0); };
   const k = (id: string, title: string, sub: string, keywords: string, run: () => unknown, more: Partial<CmdItem> = {}): CmdItem =>
     ({ id: `kx-${id}`, title, sub, tag: 'Kernel', keywords: `kernel ai helper chat ${keywords}`, boost: 0.6, run, ...more });
-  const canDock = document.documentElement.dataset.ui === 'flat' && document.documentElement.dataset.surface === 'desktop';
+  const canDock = document.documentElement.dataset.surface === 'desktop';
   return [
     k('new', 'New chat', 'A fresh chat with Kernel', 'start ask', () => { newChat(); open('chat')(); }),
     k('open', 'Open Kernel', 'Back to the chat you had (Alt+K)', 'ask', open('chat')),

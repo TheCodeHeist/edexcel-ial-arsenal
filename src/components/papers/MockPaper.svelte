@@ -36,7 +36,7 @@
   interface Group { title: string; unit: string; points: Point[] }
   interface Unit { code: string; badge: string; title: string; questions: number; paperMarks: number; minutesPerMark: number; mcqShare: number; groups: Group[]; kinds: Record<string, number> }
 
-  let { subject, subjectName, units, flat = false }: { subject: string; subjectName: string; units: Unit[]; flat?: boolean } = $props();
+  let { subject, subjectName, units }: { subject: string; subjectName: string; units: Unit[] } = $props();
   const papersBase = $derived(`/papers/${subject}`);
   const topicsBase = $derived(`/papers/${subject}/topics`);
   let showFilters = $state(false);
@@ -97,14 +97,13 @@
   });
 
   $effect(() => {
-    if (!flat || phase === 'setup' || !questions.length) return;
+    if (phase === 'setup' || !questions.length) return;
     const d = mountExplorerDock((open) => { exOpen = open; });
     return d.destroy;
   });
 
   let wasExOpen = false;
   $effect(() => {
-    if (!flat) return;
     const open = exOpen;
     const restore = wasExOpen && !open && !document.documentElement.hasAttribute('data-explorer')
       && !!document.getElementById('pq-ex')?.contains(document.activeElement);
@@ -202,7 +201,7 @@
       mockKey = keyFor(query);
       initSolve(mockKey);   // before the answer areas mount, so they find this mock's answers
       poolInfo = p; questions = qs; seed = withSeed; scores = {}; cur = 0; exOpen = false; moreOpen = false;
-      if (flat) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: null }));
+      dispatchEvent(new CustomEvent('arsenal-booklet', { detail: null }));
       history.replaceState(null, '', `?${query}`);
       restoreTimer(query);
       phase = 'paper';
@@ -216,7 +215,7 @@
 
   function backToSetup() {
     stopTimer(); phase = 'setup'; mcq = true;   // an old mcq=0 link's choice doesn't carry over; types do
-    if (flat) dispatchEvent(new CustomEvent('arsenal-booklet', { detail: null }));
+    dispatchEvent(new CustomEvent('arsenal-booklet', { detail: null }));
     history.replaceState(null, '', location.pathname);
   }
 
@@ -346,11 +345,7 @@
   function startMarking() {
     stopTimer(); phase = 'marking'; moreOpen = false;
     store.set('mock-timer', null); saved = null;   // finished: no longer a mock to carry on with
-    if (flat) {
-      openQ(0);
-    } else {
-      requestAnimationFrame(() => document.getElementById('marking')?.scrollIntoView({ behavior: 'smooth' }));
-    }
+    openQ(0);
   }
   // ---- PDFs (pdf-lib is loaded only when asked for)
   let pdfBusy = $state('');
@@ -393,179 +388,97 @@
 </script>
 
 {#if phase === 'setup'}
-  {#if flat}
-    {#if saved}
-      {@const s = saved}
-      {@const togo = s.minutes * 60000 - s.elapsed}
-      <div class={cardClass({ class: 'mk-resume' })}>
-        <span>You have a <b>{s.unit}</b> mock on the go: <b>{clock(togo)}</b> {togo < 0 ? 'over time' : 'left'}.</span>
-        <Button disabled={loading} onclick={() => openFrom(`?${s.query}`)}>Carry on</Button>
-      </div>
-    {/if}
-    <UnitPicker {units} pressed={(u) => u.code === unitCode} onpick={(u) => pickUnit(u.code)} count={(u) => u.questions} noun={() => 'questions'} />
+  {#if saved}
+    {@const s = saved}
+    {@const togo = s.minutes * 60000 - s.elapsed}
+    <div class={cardClass({ class: 'mk-resume' })}>
+      <span>You have a <b>{s.unit}</b> mock on the go: <b>{clock(togo)}</b> {togo < 0 ? 'over time' : 'left'}.</span>
+      <Button disabled={loading} onclick={() => openFrom(`?${s.query}`)}>Carry on</Button>
+    </div>
+  {/if}
+  <UnitPicker {units} pressed={(u) => u.code === unitCode} onpick={(u) => pickUnit(u.code)} count={(u) => u.questions} noun={() => 'questions'} />
 
-    <div class="u-detail">
-      <div>
-        <span class="u-code">{unit.code}</span>
-        <h2>{unit.title}</h2>
-      </div>
-      <div class="pp-meta">
-        <span>{unit.questions} questions · {unit.paperMarks} marks full paper</span>
-      </div>
+  <div class="u-detail">
+    <div>
+      <span class="u-code">{unit.code}</span>
+      <h2>{unit.title}</h2>
+    </div>
+    <div class="pp-meta">
+      <span>{unit.questions} questions · {unit.paperMarks} marks full paper</span>
+    </div>
+  </div>
+
+  <div class={cardClass({ class: 'mock-setup mk-flat' })}>
+    <div class="mk-row">
+      <fieldset>
+        <legend>Length <small>in marks</small></legend>
+        <ToggleGroup.Root label="Length" bind:value={length} options={[
+          ['quick', `Quick · ${targets.quick} marks`, `Quick ${targets.quick}`],
+          ['half', `Half · ${targets.half} marks`, `Half ${targets.half}`],
+          ['full', `Full · ${targets.full} marks`, `Full ${targets.full}`],
+        ]} />
+        <p class="hint">About {Math.round(marks * unit.minutesPerMark)} min at Pearson's pace.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>Answer</legend>
+        <ToggleGroup.Root label="Answer" value={solve.on ? 'page' : 'paper'} onValueChange={(v) => setSolveOn(v === 'page')} options={[
+          ['paper', 'On paper', 'Paper'],
+          ['page', 'On this page', 'Here'],
+        ]} />
+        <p class="hint">{solve.on ? 'Type or write under each question; mark with Kernel.' : 'Work on paper or print a PDF, then mark at the end.'}</p>
+      </fieldset>
     </div>
 
-    <div class={cardClass({ class: 'mock-setup mk-flat' })}>
-      <div class="mk-row">
-        <fieldset>
-          <legend>Length <small>in marks</small></legend>
-          <ToggleGroup.Root label="Length" bind:value={length} options={[
-            ['quick', `Quick · ${targets.quick} marks`, `Quick ${targets.quick}`],
-            ['half', `Half · ${targets.half} marks`, `Half ${targets.half}`],
-            ['full', `Full · ${targets.full} marks`, `Full ${targets.full}`],
-          ]} />
-          <p class="hint">About {Math.round(marks * unit.minutesPerMark)} min at Pearson's pace.</p>
-        </fieldset>
-
-        <fieldset>
-          <legend>Answer</legend>
-          <ToggleGroup.Root label="Answer" value={solve.on ? 'page' : 'paper'} onValueChange={(v) => setSolveOn(v === 'page')} options={[
-            ['paper', 'On paper', 'Paper'],
-            ['page', 'On this page', 'Here'],
-          ]} />
-          <p class="hint">{solve.on ? 'Type or write under each question; mark with Kernel.' : 'Work on paper or print a PDF, then mark at the end.'}</p>
-        </fieldset>
+    <div class="mk-narrow">
+      <div class="mk-narrow-bar">
+        <Button aria-expanded={showFilters} onclick={() => (showFilters = !showFilters)}>
+          {showFilters ? 'Hide filters' : 'Filter by type or topic'}
+          {#if filterCount > 0}<Badge variant="count">{filterCount}</Badge>{/if}
+        </Button>
+        {#if filterCount > 0}
+          <Button onclick={() => { types = []; chosen = []; }}>Clear filters</Button>
+        {/if}
       </div>
-
-      <div class="mk-narrow">
-        <div class="mk-narrow-bar">
-          <Button aria-expanded={showFilters} onclick={() => (showFilters = !showFilters)}>
-            {showFilters ? 'Hide filters' : 'Filter by type or topic'}
-            {#if filterCount > 0}<Badge variant="count">{filterCount}</Badge>{/if}
-          </Button>
-          {#if filterCount > 0}
-            <Button onclick={() => { types = []; chosen = []; }}>Clear filters</Button>
-          {/if}
-        </div>
-        {#if showFilters}
-          <div class="mk-filters">
-            {#if kindChoices.length > 1}
-              <fieldset>
-                <legend>Question types <small>{types.length ? `${types.length} chosen` : 'any'}</small></legend>
-                <div class="tchips">
-                  {#each kindChoices as k (k.kind)}
-                    <Toggle pressed={types.includes(k.kind)} onclick={() => toggleType(k.kind)}>
-                      {k.label} <small>{unit.kinds[k.kind]}</small></Toggle>
-                  {/each}
-                </div>
-              </fieldset>
-            {/if}
+      {#if showFilters}
+        <div class="mk-filters">
+          {#if kindChoices.length > 1}
             <fieldset>
-              <legend>Topics <small>{chosen.length ? `${chosen.length} chosen` : 'any'}</small></legend>
-              <div class="topic-pick">
-                {#each unit.groups as g (g.unit + g.title)}
-                  <div class="tgroup">
-                    <h4>{g.unit === unit.code ? '' : `${g.unit} · `}{g.title}</h4>
-                    <div class="tchips">
-                      {#each g.points as p (p.id)}
-                        <Toggle pressed={chosen.includes(p.id)} title={p.text} onclick={() => toggle(p.id)}>
-                          {p.short} <small>{p.n}</small></Toggle>
-                      {/each}
-                    </div>
-                  </div>
+              <legend>Question types <small>{types.length ? `${types.length} chosen` : 'any'}</small></legend>
+              <div class="tchips">
+                {#each kindChoices as k (k.kind)}
+                  <Toggle pressed={types.includes(k.kind)} onclick={() => toggleType(k.kind)}>
+                    {k.label} <small>{unit.kinds[k.kind]}</small></Toggle>
                 {/each}
               </div>
             </fieldset>
-          </div>
-        {/if}
-      </div>
-
-      <div class="go">
-        <Button variant="primary" size="lg" disabled={loading} onclick={() => make()}>{loading ? 'Picking questions…' : 'Make my mock'}</Button>
-        {#if error}<p class={alertClass({ tone: 'bad', variant: 'inline', class: 'err' })} role="alert">{error}</p>{/if}
-      </div>
-    </div>
-  {:else}
-  <div class={cardClass({ class: 'mock-setup rise' })}>
-    <fieldset>
-      <legend>Unit</legend>
-      <div class="unit-picks">
-        {#each units as u (u.code)}
-          <button type="button" class="unit-pick" aria-pressed={u.code === unitCode} onclick={() => pickUnit(u.code)}>
-            <span class="n" class:wide={u.badge.length > 1}>{u.badge}</span>
-            <span><span class="code">{u.code}</span><b>{u.title}</b><small>{u.questions} questions</small></span>
-          </button>
-        {/each}
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Length</legend>
-      <ToggleGroup.Root label="Length" bind:value={length} options={[
-        ['quick', `Quick · ${targets.quick} marks`, `${targets.quick}`],
-        ['half', `Half paper · ${targets.half} marks`, `${targets.half}`],
-        ['full', `Full paper · ${targets.full} marks`, `${targets.full}`],
-      ]} />
-      <p class="hint">About {Math.round(marks * unit.minutesPerMark)} minutes, at Pearson's pace for {unit.code}.</p>
-    </fieldset>
-
-    {#if kindChoices.length > 1}
-      <fieldset>
-        <legend>Question types <small>{types.length ? `${types.length} chosen` : 'any'}</small></legend>
-        <p class="hint">Leave them all off for Pearson's usual mix, or pick the types you want to practise: every
-          question then has at least one part of a type you picked.</p>
-        <div class="tchips">
-          {#each kindChoices as k (k.kind)}
-            <Toggle pressed={types.includes(k.kind)} onclick={() => toggleType(k.kind)}>
-              {k.label} <small>{unit.kinds[k.kind]}</small></Toggle>
-          {/each}
-        </div>
-      </fieldset>
-    {/if}
-
-    <fieldset>
-      <legend>Topics <small>{chosen.length ? `${chosen.length} chosen` : 'any'}</small></legend>
-      <p class="hint">Leave them all off for a paper across the whole unit, or pick the ones you're revising: every
-        question then tests at least one of them.</p>
-      <div class="topic-tools">
-        <Button onclick={() => (showTopics = !showTopics)} aria-expanded={showTopics}>
-          {showTopics ? 'Hide topics' : 'Choose topics'}</Button>
-        {#if chosen.length}<Button onclick={() => (chosen = [])}>Clear</Button>{/if}
-      </div>
-      {#if showTopics}
-        <div class="topic-pick">
-          {#each unit.groups as g (g.unit + g.title)}
-            <div class="tgroup">
-              <h4>{g.unit === unit.code ? '' : `${g.unit} · `}{g.title}</h4>
-              <div class="tchips">
-                {#each g.points as p (p.id)}
-                  <Toggle pressed={chosen.includes(p.id)} title={p.text} onclick={() => toggle(p.id)}>
-                    {p.short} <small>{p.n}</small></Toggle>
-                {/each}
-              </div>
+          {/if}
+          <fieldset>
+            <legend>Topics <small>{chosen.length ? `${chosen.length} chosen` : 'any'}</small></legend>
+            <div class="topic-pick">
+              {#each unit.groups as g (g.unit + g.title)}
+                <div class="tgroup">
+                  <h4>{g.unit === unit.code ? '' : `${g.unit} · `}{g.title}</h4>
+                  <div class="tchips">
+                    {#each g.points as p (p.id)}
+                      <Toggle pressed={chosen.includes(p.id)} title={p.text} onclick={() => toggle(p.id)}>
+                        {p.short} <small>{p.n}</small></Toggle>
+                    {/each}
+                  </div>
+                </div>
+              {/each}
             </div>
-          {/each}
+          </fieldset>
         </div>
       {/if}
-    </fieldset>
-
-    <fieldset>
-      <legend>Answer</legend>
-      <ToggleGroup.Root label="Answer" value={solve.on ? 'page' : 'paper'} onValueChange={(v) => setSolveOn(v === 'page')} options={[
-        ['paper', 'On paper', 'Paper'],
-        ['page', 'On this page', 'Here'],
-      ]} />
-      <p class="hint">{solve.on
-        ? 'Type, or write with a pen or finger, under each question; Kernel marks it against the mark scheme when you ask, with your own AI allowance.'
-        : 'Work on paper and mark it yourself against the mark schemes at the end, or print it as a PDF.'}</p>
-    </fieldset>
+    </div>
 
     <div class="go">
       <Button variant="primary" size="lg" disabled={loading} onclick={() => make()}>{loading ? 'Picking questions…' : 'Make my mock'}</Button>
       {#if error}<p class={alertClass({ tone: 'bad', variant: 'inline', class: 'err' })} role="alert">{error}</p>{/if}
     </div>
   </div>
-  {/if}
-{:else if flat}
+{:else}
   <QuestionList.Root label="Mock questions" cap={`${phase === 'marking' ? 'Marking' : 'Questions'} · ${questions.length}`} title={`${poolInfo?.unit} mock`} noun="questions">
       <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
       <ul class="qt" bind:this={exTree} onkeydown={treeKeys} aria-label="Mock questions">
@@ -717,131 +630,6 @@
       <Button disabled={loading} onclick={() => make()}>Another mock like this</Button>
     </div>
   {/if}
-{:else}
-  <div class={cardClass({ class: 'mock-bar' })} class:tools-open={toolsOpen}>
-    <div class="mock-bar-top">
-      <div class="what"><b>{poolInfo?.unit} mock</b><span class="meta">{" · "}{total} marks · {minutes} min</span></div>
-      <div class="timer" class:over={left < 0} aria-live="off">
-        <span class="t">{left < 0 ? '+' : ''}{clock(left)}</span>
-        {#if phase === 'paper'}
-          {#if running}<Button onclick={stopTimer}>Pause</Button>
-          {:else}<Button variant="primary" onclick={startTimer}>{elapsed ? 'Resume' : 'Start'}</Button>{/if}
-        {/if}
-        <Button class="mock-tools-btn" aria-expanded={toolsOpen} onclick={() => (toolsOpen = !toolsOpen)}>
-          {toolsOpen ? 'Hide' : 'Tools'}
-        </Button>
-      </div>
-    </div>
-    <div class="acts">
-      {#if mockKey}<SolveBar paper={mockKey} place="top" />{/if}
-      <Button onclick={backToSetup}>Change options</Button>
-      <Button disabled={loading} onclick={() => make()}>New questions</Button>
-      <CopyButton look="default" text={() => location.href} label="Copy link" copied="Link copied" />
-      <Button onclick={() => print()}>Print</Button>
-    </div>
-    <div class="pdfs">
-      <span>For printing:</span>
-      <Button variant="primary" disabled={!!pdfBusy} onclick={() => pdf('paper')}>Question paper (PDF)</Button>
-      <Button disabled={!!pdfBusy} onclick={() => pdf('ms')}>Mark scheme (PDF)</Button>
-      {#if pdfBusy}<span class="busy" aria-live="polite">{pdfBusy}</span>{/if}
-      {#if error}<span class={alertClass({ tone: 'bad', variant: 'inline', class: 'err' })} role="alert">{error}</span>{/if}
-    </div>
-  </div>
-
-  <nav class="q-jump mock-jump" aria-label="Jump to mock question">
-    <span class="q-jump-lbl">Jump</span>
-    <div class="q-jump-track" use:carousel>
-    <button type="button" class="q-jump-arrow" data-dir="-1" aria-label="Earlier questions" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg></button>
-    <div class="q-jump-list">
-      {#each questions as q, i (q.paper + q.number)}
-        <a
-          class="q-jump-pill"
-          class:done={phase === 'marking' && scoreOf(i) !== undefined}
-          href={phase === 'marking' ? `#mm${i + 1}` : `#mq${i + 1}`}
-        >
-          Q{i + 1}<small>{phase === 'marking' && scoreOf(i) !== undefined ? `${scoreOf(i)}/${q.marks}` : `${q.marks}m`}</small>
-        </a>
-      {/each}
-    </div>
-    <button type="button" class="q-jump-arrow" data-dir="1" aria-label="Later questions" tabindex="-1"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></button>
-    </div>
-  </nav>
-
-  {#if phase === 'paper'}
-    <p class="mock-hint">Each question keeps the number printed on its original paper; the paper's name is shown with
-      its mark scheme, at the end.</p>
-  {/if}
-  <ol class="questions mock-qs">
-    {#each questions as q, i (q.paper + q.number)}
-      <QuestionCard.Root id={`mq${i + 1}`} data-kq={`${q.paper}_q${q.number}`}>
-        <QuestionCard.Head title={`Question ${i + 1}`} marks={q.marks} sizer={flat} />
-        {#if q.note}<Alert class="paper-note" title="Note">{q.note}</Alert>{/if}
-        {#if q.article}
-          {#if flat}
-            <div class="pq-article">
-              <span>Question {i + 1} is based on the pre-released scientific article ({q.article.length} pages).</span>
-              <Button onclick={() => openArticle(q, i + 1)}>Open article</Button>
-            </div>
-            <div class="mock-article-print">
-              <QuestionCard.Crops crops={q.article} alt={(pi) => `Scientific article page ${pi + 1}`} />
-            </div>
-          {:else}
-            <ArticlePanel pages={q.article} number={i + 1} />
-          {/if}
-        {/if}
-        <QuestionCard.Crops crops={q.stem} />
-        {#each q.parts as part, j}
-          <QuestionCard.Part>
-            {#if part.intro?.length && !sameIntro(part.intro, q.parts[j - 1]?.intro)}
-              <QuestionCard.Crops crops={part.intro} />
-            {/if}
-            <QuestionCard.Crops crops={part.qp} alt={`Question ${i + 1}, part ${part.label}`} />
-            {#if mockKey}
-              <PartAnswer paper={mockKey} q={`${q.paper}_q${q.number}`} label={part.label} id={partId(q, part)} kind={part.kind} marks={part.marks}
-                answer={part.kind === 'mcq' ? (part.answer as Letter | undefined) : undefined} why={part.kind === 'mcq' ? whyMap[partId(q, part)] : undefined} ctx={partCtx(q, part)} over={writable(q, j)} order={i * 100 + j} topics={learn(part.topics)} />
-            {/if}
-          </QuestionCard.Part>
-        {/each}
-      </QuestionCard.Root>
-    {/each}
-  </ol>
-
-  {#if mockKey}<SolveBar paper={mockKey} place="bottom" />{/if}
-
-  {#if phase === 'paper'}
-    <div class={cardClass({ class: 'mock-end' })}>
-      <p>Finished, or out of time? Mark it against Pearson's mark schemes.</p>
-      <Button variant="primary" size="lg" onclick={startMarking}>Mark my answers</Button>
-    </div>
-  {:else}
-    <section id="marking" class="marking">
-      <SectionHeader title="Mark scheme">Each question's own mark scheme, and the paper it came from. Give yourself the marks you'd get{solve.on ? '; questions you answered above and had marked fill in by themselves' : ''}.</SectionHeader>
-      <ol class="questions">
-        {#each questions as q, i (q.paper + q.number)}
-          <QuestionCard.Root id={`mm${i + 1}`}>
-            <QuestionCard.Head title={`Question ${i + 1}`} sizer={flat}>
-              <a class="src" href={`${papersBase}/${q.slug}/#q${q.number}`} target="_blank" rel="noopener">{q.source} · Q{q.number}</a>
-              <InputGroup.Root size="sm" mono class="score-wrap">
-                <InputGroup.Addon class="step"><InputGroup.Button aria-label={`Subtract 1 mark from question ${i + 1}`} onclick={() => stepScore(i, -1, q.marks)}>−</InputGroup.Button></InputGroup.Addon>
-                <InputGroup.Input type="number" inputmode="numeric" min="0" max={q.marks} value={scoreOf(i) ?? ''} class="score-num"
-                  title={scores[i] === undefined && auto(q) !== undefined ? 'From your answers above (Kernel and the MCQ keys); change it if you disagree' : undefined}
-                  oninput={(e) => setScore(i, e.currentTarget.value, q.marks)} aria-label={`Marks for question ${i + 1}`} />
-                <InputGroup.Addon>/ {q.marks}</InputGroup.Addon>
-                <InputGroup.Addon class="step"><InputGroup.Button aria-label={`Add 1 mark to question ${i + 1}`} onclick={() => stepScore(i, 1, q.marks)}>+</InputGroup.Button></InputGroup.Addon>
-              </InputGroup.Root>
-            </QuestionCard.Head>
-            <QuestionCard.MarkScheme as="bare" parts={q.parts} notes={q.msNotes} labels={q.parts.length > 1} />
-          </QuestionCard.Root>
-        {/each}
-      </ol>
-      <div class={cardClass({ class: 'mock-total' })} aria-live="polite">
-        <b>{scored} / {total}</b>
-        <span>{total ? Math.round((100 * scored) / total) : 0}%{marked < questions.length ? ` · ${questions.length - marked} question${questions.length - marked === 1 ? '' : 's'} not marked yet` : ''}</span>
-        <span class="spacer"></span>
-        <Button disabled={loading} onclick={() => make()}>Another mock like this</Button>
-      </div>
-    </section>
-  {/if}
 {/if}
 
 <style>
@@ -850,19 +638,6 @@
   legend { font: 600 12px/1.3 var(--f-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; padding: 0; }
   legend small { text-transform: none; letter-spacing: 0; margin-left: 6px; color: var(--accent); }
   .hint { margin: 8px 0 0; font-size: 13px; color: var(--muted); max-width: 70ch; }
-  .check { display: flex; gap: 8px; align-items: center; margin-top: 10px; font-size: 14px; }
-  .unit-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr)); gap: 8px; }
-  .unit-pick { display: flex; gap: 12px; align-items: center; text-align: left; padding: 10px 12px; border-radius: var(--r-md, 12px);
-    border: 1px solid var(--rim); background: var(--raised); color: var(--ink); cursor: pointer; font: inherit; }
-  .unit-pick:hover { border-color: var(--accent); }
-  .unit-pick[aria-pressed='true'] { border-color: var(--accent); background: var(--accent-soft); }
-  .unit-pick .n { flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-    font: 700 16px/1 var(--f-display); color: var(--hue); background: color-mix(in srgb, var(--hue) 13%, transparent); }
-  .unit-pick .n.wide { font-size: 12px; }
-  .unit-pick .code { display: block; font: 600 10.5px/1.3 var(--f-mono); letter-spacing: .08em; color: var(--muted); }
-  .unit-pick b { display: block; font-size: 13.5px; line-height: 1.25; }
-  .unit-pick small { color: var(--muted); font-size: 12px; }
-  .topic-tools { display: flex; gap: 8px; margin-top: 10px; }
   .topic-pick { margin-top: 12px; display: grid; gap: 12px; max-height: 60vh; overflow: auto; padding-right: 4px; }
   .tgroup h4 { margin: 0 0 6px; font: 600 12px/1.3 var(--f-mono); color: var(--muted); }
   .tchips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -873,19 +648,10 @@
   .mock-bar { position: sticky; top: 8px; z-index: 36; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center;
     padding: 10px 14px; margin-bottom: 14px; border-radius: var(--r-lg);
     background: color-mix(in srgb, var(--solid) 94%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
-  .mock-bar-top { display: contents; }
-  :global(.btn.mock-tools-btn) { display: none; }
-  .pdfs { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; font-size: 13px; color: var(--muted);
-    border-top: 1px dashed var(--line); padding-top: 8px; }
-  .pdfs .busy { font: 600 12px/1 var(--f-mono); color: var(--accent); }
-  .mock-hint { margin: -4px 0 12px; font-size: 13px; color: var(--muted); }
   .mock-bar .what { font-size: 14px; }
   .timer { display: flex; gap: 8px; align-items: center; }
   .timer .t { font: 700 20px/1 var(--f-mono); font-variant-numeric: tabular-nums; min-width: 4.5ch; }
   .timer.over .t { color: var(--redox); }
-  .acts { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
-  .mock-end { margin-top: 14px; padding: 16px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; border-radius: var(--r-lg); }
-  .mock-end p { margin: 0; }
   .marking { margin-top: 26px; }
   :global(.qhead) .src { font: 600 12px/1 var(--f-mono); color: var(--accent); text-decoration: none; }
   :global(.qhead) .src:hover { text-decoration: underline; }
@@ -897,40 +663,29 @@
   .mock-total b { font: 700 24px/1 var(--f-mono); }
   .mock-total .spacer { flex: 1; }
 
-  .mock-jump :global(.q-jump-pill.done) { border-color: var(--good); color: var(--good); background: color-mix(in srgb, var(--good) 12%, transparent); }
 
   /* Purpose-built Phone & Tablet Mock Generator UI */
   :global(:root[data-surface="phone"]) .mock-setup { padding: 14px; gap: 16px; }
-  :global(:root[data-surface="phone"]) .go :global(.btn.big),
-  :global(:root[data-surface="phone"]) .mock-end :global(.btn.big) { width: 100%; justify-content: center; min-height: 48px; }
+  :global(:root[data-surface="phone"]) .go :global(.btn.big) { width: 100%; justify-content: center; min-height: 48px; }
   :global(:root[data-surface="phone"]) .mock-bar {
     position: sticky; top: calc(54px + env(safe-area-inset-top, 0px)); z-index: 38;
     margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
     border-radius: 0; border-inline: 0; padding: 8px max(12px, env(safe-area-inset-right, 0px)) 8px max(12px, env(safe-area-inset-left, 0px));
     gap: 8px; margin-bottom: 10px;
   }
-  :global(:root[data-surface="phone"]) .mock-bar-top { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; }
   :global(:root[data-surface="phone"]) .mock-bar .what { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   :global(:root[data-surface="phone"]) .mock-bar .what .meta { display: none; }
   :global(:root[data-surface="phone"]) .timer { gap: 6px; }
   :global(:root[data-surface="phone"]) .timer .t { font-size: 17px; min-width: 4ch; }
   :global(:root[data-surface="phone"]) .timer :global(.btn) { min-height: 34px; padding: 4px 11px; font-size: 12.5px; }
-  :global(:root[data-surface="phone"]) :global(.btn.mock-tools-btn) { display: inline-flex; }
-  :global(:root[data-surface="phone"]) .mock-bar:not(.tools-open) .acts,
-  :global(:root[data-surface="phone"]) .mock-bar:not(.tools-open) .pdfs { display: none; }
-  :global(:root[data-surface="phone"]) .acts { margin-left: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
-  :global(:root[data-surface="phone"]) .acts :global(.btn),
-  :global(:root[data-surface="phone"]) .pdfs :global(.btn) { justify-content: center; min-height: 38px; font-size: 12.5px; }
-  :global(:root[data-surface="phone"]) .mock-jump { position: static; margin-inline: 0; border-radius: var(--r-lg); border-inline: 1px solid var(--rim); }
   :global(:root:is([data-surface="phone"],[data-surface="tablet"]) .score-wrap) { height: 40px; }
   :global(:root:is([data-surface="phone"],[data-surface="tablet"]) .score-wrap .ui-input-group-btn) { width: 30px; height: 30px; }
   :global(:root[data-surface="tablet"]) .mock-bar { top: calc(72px + env(safe-area-inset-top, 0px)); }
-  :global(:root[data-surface="tablet"]) .mock-jump { position: static; }
 
   .mock-article-print { display: none; }
 
   @media print {
-    .mock-bar, .mock-end, .mock-total :global(.btn), .mock-jump, :global(.score-wrap .step), .pq-article, .pq-ex, .pq-ex-bg, .pq-top, .pq-pager { display: none !important; }
+    .mock-bar, .mock-total :global(.btn), :global(.score-wrap .step), .pq-article, .pq-ex, .pq-ex-bg, .pq-top, .pq-pager { display: none !important; }
     .mock-article-print { display: block; }
     .pq-one :global(.qcard) { display: block !important; }
   }

@@ -32,7 +32,6 @@ async function check(browser, [layout, width, height, touch, native]) {
   page.setDefaultTimeout(12000);
   try {
     await page.addInitScript((selection) => {
-      localStorage.setItem('arsenal-layout', JSON.stringify(selection));
       localStorage.setItem('arsenal-motion', '"reduced"');
     }, layout);
     await page.goto(new URL('/maths/stats-lab/#tests', base).href, { waitUntil: 'domcontentloaded' });
