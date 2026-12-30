@@ -119,3 +119,14 @@ button.ui-notch:focus-visible{outline:2px solid var(--accent);outline-offset:1px
 :root[data-surface="phone"][data-ui="flat"] :is(.ui-dialog-box,.ui-popover[data-sheet],[data-sheet]) {
   --sheet-safe-top:env(safe-area-inset-top,0px);
 }
+
+/* Layer is for in-place surfaces that keep their own geometry. The native
+   dialog supplies the same scrim, inert background and top layer as Content. */
+.ui-dialog-layer-host{display:contents}
+.ui-dialog.ui-dialog-layer{padding:0;overflow:clip}
+.ui-dialog.ui-dialog-layer[open],.ui-dialog.ui-dialog-layer[data-exit-visual]{display:block}
+.ui-dialog.ui-dialog-layer[data-exit-visual]{pointer-events:none;z-index:var(--z-sheet)}
+.ui-dialog.ui-dialog-layer[data-exit-visual] *{pointer-events:none}
+.ui-dialog.ui-dialog-layer::before{transition:opacity .36s var(--ease-out)}
+:root[data-motion="reduced"] .ui-dialog.ui-dialog-layer::before{transition:none}
+@media(prefers-reduced-motion:reduce){.ui-dialog.ui-dialog-layer::before{transition:none}}
