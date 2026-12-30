@@ -249,6 +249,7 @@ def split(doc, paper_id=None):
             r, nxt = page_rows[0], page_rows[1]
             if r.kind == "body" and not r.texts and not r.label and nxt.kind == "header" and r.y1 - r.y0 < 12:
                 r.kind = "header"
+        shading_bottoms(page, page_rows)
         # Pictures below the page's last rule continue the last row: a page that is only a heading and its
         # example diagram, with no table around them (WCH12 Jan 2021 'Example of diagram for Q20bii'); the row
         # widens to the picture too, as a graph is often wider than the small table above it (WPH16 Oct 2020)
@@ -260,6 +261,32 @@ def split(doc, paper_id=None):
                     last.x0, last.x1 = min(last.x0, r.x0 - 2), max(last.x1, r.x1 + 2)
         spills(rows, pno, label_x)
     return rows
+
+
+def shading_bottoms(page, page_rows):
+    """Start a row under the shading of the header above it, not inside it. A shaded header cell can be painted
+    as boxes of slightly different heights, ending 1–2 pt apart, with the real border drawn under the tallest.
+    rules() keeps the first of heights under 3 pt apart, so the row below started at the shorter box's edge and
+    its crop showed a grey strip with the tails of the header's letters ('Additional guidance', WBI14 June 2026
+    page 27, at the top of 8(c)'s levels table). Moved only when the shading ends 1.5 pt or more below the border:
+    closer than that is rounding, which shows nothing (and would change crops no one has a reason to re-check)."""
+    m = page.rotation_matrix
+    fills = []
+    for d in page.get_drawings():
+        f = d.get("fill")
+        if f and len(f) == 3 and min(f) < 0.97 and max(f) > 0.3:      # shaded: not white, not a black hairline
+            fills.append(d["rect"] * m)
+    for above, row in zip(page_rows, page_rows[1:]):
+        if above.kind != "header" or row.kind != "body" or above.y1 != row.y0:
+            continue
+        low = [r.y1 for r in fills if r.width > 0.3 * (above.x1 - above.x0) and r.y0 < above.y1 - 2
+               and above.y1 + 1.5 <= r.y1 <= above.y1 + 4]
+        if not low:
+            continue
+        # just past the shading, so the 1 pt a crop keeps above its row is the border, not the grey
+        y = round(max(low) + 1, 1)
+        if y < min((t[1] - 8 for t in row.texts), default=row.y1):   # never into the row's first line
+            above.y1 = row.y0 = y
 
 
 def spills(rows, pno, label_x):
