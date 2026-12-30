@@ -67,7 +67,8 @@ try{
     await p.reload({waitUntil:'domcontentloaded'});await launch.waitFor();await launch.tap();await wait(true);
     assert.ok(near((await shell.boundingBox()).height,expanded.height),'expanded stop survives reload');
     await notch.focus();await notch.press('Home');await wait(true);
-    const target=await p.evaluate(()=>{const y=document.querySelector('.ui-persistent').getBoundingClientRect().top;for(let j=Math.floor(y)-8;j>90;j-=8) {const e=document.elementFromPoint(24,j);if(e&&!e.closest('button,input,select,a,.ui-persistent'))return [24,j];}return null;});
+    const target=await p.evaluate(()=>{const y=document.querySelector('.ui-persistent').getBoundingClientRect().top;// Well clear of the panel: Chrome moves a finger's tap to a button within a few pixels of it, here the grip.
+     for(let j=Math.floor(y)-32;j>90;j-=8) {const e=document.elementFromPoint(24,j);if(e&&!e.closest('button,input,select,a,.ui-persistent'))return [24,j];}return null;});
     assert.ok(target,'find non-interactive exposed stage');await p.touchscreen.tap(...target);await wait(false);
     await launch.tap();await wait(true);await p.evaluate(()=>location.hash='buffers');await p.waitForURL('**/#buffers');
     await p.locator('main.layout:not([hidden])').first().waitFor();

@@ -200,6 +200,7 @@ export class SheetMotion {
   private typing: { back: number } | null = null;   // raised for a text field; where to go back to
   private auto = false;                             // the engine, not the student, is moving it
   private gone = false;
+  private refitDue = false;                         // the space changed while a finger held the sheet
 
   private on(t: EventTarget, k: string, f: (e: never) => void, o?: AddEventListenerOptions) {
     t.addEventListener(k, f as EventListener, o);
@@ -248,6 +249,26 @@ export class SheetMotion {
   private set(y: number) {
     this.y = y;
     this.s.place(y);
+  }
+
+  /** The space the sheet has to fit in changed (a phone keyboard opened or closed): work out its stops again and
+     rest at the same one. A sheet being held waits until the finger lets go. */
+  refit(): Promise<void> {
+    if (this.gone || this.s.presented?.() === false) return Promise.resolve();
+    if (this.drag) { this.refitDue = true; return Promise.resolve(); }
+    this.refitDue = false;
+    this.measure();
+    return this.animateTo(this.offsets[this.index()] ?? 0, this.s.realMorph ? CALM_MS : 320,
+      this.s.realMorph ? CALM_EASE : SETTLE_EASE);
+  }
+
+  /** After a drag: take in a change of space that came during it, keeping the height the finger left. */
+  private refitAfterDrag() {
+    if (!this.refitDue) return;
+    this.refitDue = false;
+    const height = this.closedAt - this.y;
+    this.measure();
+    this.y = this.closedAt - height;
   }
 
   private animateTo(y: number, ms: number, easing: string): Promise<void> {
@@ -463,6 +484,7 @@ export class SheetMotion {
     if (this.drag?.source !== 'edge') return;
     this.drag = null;
     this.s.held(false);
+    this.refitAfterDrag();
     if (this.s.presented?.() !== false && !this.s.root.closest('[inert]')) {
       void this.animateTo(this.offsets[this.index()] ?? 0, this.s.realMorph ? CALM_MS : 320,
         this.s.realMorph ? CALM_EASE : SETTLE_EASE);
@@ -508,7 +530,12 @@ export class SheetMotion {
     if (!d || id !== d.id || source !== d.source) return;
     this.drag = null;
     this.s.held(false);
-    if (!d.moving) { if (this.s.prepare) this.s.settled?.(this.y); return; }
+    if (!d.moving) {
+      if (this.refitDue) void this.refit();
+      else if (this.s.prepare) this.s.settled?.(this.y);
+      return;
+    }
+    this.refitAfterDrag();
     this.dragged = true;
     setTimeout(() => { this.dragged = false; }, 0);
 

@@ -85,7 +85,7 @@ async function topStop(p,d,m,insets){
 }
 async function metrics(p,d){
   return d.rail.evaluate(el=>{
-    const r=el.getBoundingClientRect(), area=el.closest('.ui-persistent-area'), a=area?.getBoundingClientRect();
+    const r=el.closest('.ui-persistent-rail').getBoundingClientRect(), area=el.closest('.ui-persistent-area'), a=area?.getBoundingClientRect();
     return {rail:r.toJSON(),area:a?.toJSON(),height:document.documentElement.clientHeight,innerHeight,innerWidth,visibleH:visualViewport.height,visibleW:visualViewport.width};
   });
 }
@@ -218,11 +218,15 @@ async function narrowOrLandscape(width,height,{insets}={}){
     await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
     await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-20}]});
     await p.waitForFunction(()=>document.querySelector('.ui-persistent').hasAttribute('data-moving'));
-    const movement=await d.shell.evaluate(el=>[el.style.width,el.style.height,el.style.clipPath]);
+    const before=await box(d.shell);
     await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-Math.min(y-8,Math.round((expanded-compact)*.72))}]});
-    await p.waitForFunction(before=>document.querySelector('.ui-persistent').style.clipPath!==before,movement[2]);
-    assert.deepEqual(await d.shell.evaluate(el=>[el.style.width,el.style.height]),movement.slice(0,2));
+    // The panel's real height follows the finger; its width and lower edge stay put above the compact stop.
+    await p.waitForFunction(h=>document.querySelector('.ui-persistent').getBoundingClientRect().height>h+10,before.height);
+    const held=await box(d.shell);
+    near(held.width,before.width,'width while dragged up');near(held.y+held.height,before.y+before.height,'lower edge while dragged up');
     assert.deepEqual(await box(d.stage),stageBox);
+    // Rest before letting go: after a flick the browser itself ignores taps for about half a second.
+    await p.waitForTimeout(150);
     await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
     await drawn(d.shell,expanded);
     assert.equal(await scopeMem(p,'shapes'),'expanded');
@@ -230,7 +234,7 @@ async function narrowOrLandscape(width,height,{insets}={}){
     await p.waitForTimeout(500);
     assert.ok(await d.rail.evaluate(el=>{const r=el.getBoundingClientRect();return el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))}));
     await close(d);assert.deepEqual(await box(d.stage),stageBox);assert.deepEqual(errors,[]);
-    console.log('Atoms',width,height,'PASS native touch follows, no per-move box resize, stage unchanged');
+    console.log('Atoms',width,height,'PASS native touch follows, stage unchanged');
   }finally{await p.close()}
 }
 async function overflowProof(){

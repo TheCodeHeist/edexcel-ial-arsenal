@@ -59,8 +59,13 @@ try{
    const body=sheet.locator('.ui-persistent-body, .group-content, .group-pane, .ui-dialog-body').filter({visible:true}).first();
    const r=await body.boundingBox(), y=r.y+Math.min(14,r.height/4), x=r.x+r.width/2;
    assert.equal(await p.evaluate(([x,y])=>!!document.elementFromPoint(x,y)?.closest('[data-drag-handle]'),[x,y]),false);
-   const unchanged=await top();await swipe(x,y,35,async()=>near(await top(),unchanged));near(await top(),unchanged);
-   console.log('PASS',width,height,path,'left/right tap and drag, Enter, no drag below grip');
+   // The content is at its top edge, so a pull down takes the sheet with it, less the few pixels it takes to
+   // tell a pull from a tap. It's too short to close it: let go and it rests at a stop (on a
+   // sideways phone the two stops are close enough for this to reach the lower one).
+   const rest=await top();
+   await swipe(x,y,35,async()=>{const moved=(await top())-rest;assert.ok(moved>-3&&moved<=36,path+': body pull moved the sheet '+moved);});
+   const end=await top();assert.ok(Math.min(Math.abs(end-first),Math.abs(end-second))<3,`${path}: rests at ${end}, not at ${first} or ${second}`);
+   console.log('PASS',width,height,path,'left/right tap and drag, Enter, short pull on the content rests at a stop');
    await ctx.close();
   }
  }

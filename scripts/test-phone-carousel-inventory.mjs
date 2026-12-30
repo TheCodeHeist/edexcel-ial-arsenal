@@ -42,7 +42,7 @@ const probe=async(l)=>l.evaluate(e=>{
    return {rect:b,visible:s.display!=='none'&&s.visibility==='visible'&&s.pointerEvents!=='none',name:a.getAttribute('aria-label'),hit:hit(a,b.x+b.w/2,b.y+b.h/2),paint:rgba(g.backgroundColor),width:parseFloat(g.width)+(g.boxSizing==='border-box'?0:parseFloat(g.borderLeftWidth)+parseFloat(g.borderRightWidth)),height:parseFloat(g.height)+(g.boxSizing==='border-box'?0:parseFloat(g.borderTopWidth)+parseFloat(g.borderBottomWidth)),foreground:rgba(s.color),radius:g.borderRadius,shadow:s.boxShadow,border:s.borderWidth,gradient:g.backgroundImage,left:g.left,right:g.right,top:g.top,bottom:g.bottom};
   });
   const state=document.documentElement.dataset;
-  return {label:e.getAttribute('aria-label'),class:e.className,stage:e.closest('.stage')?.getAttribute('aria-label')??null,area:e.closest('[role=dialog],dialog,.drawer-panel,.sheet')?.getAttribute('aria-label')??null,marked:p.hasAttribute('data-carousel-lab'),r:rect(e),parent:rect(p),surface:state.surface,layout:state.ui,max:e.scrollWidth-e.clientWidth,sl:e.scrollLeft,padding:cs.padding,inlinePad:parseFloat(cs.paddingInlineStart)||0,wrap:cs.flexWrap,mask:cs.maskImage,arrows,first:physical(first),last:physical(last),choices:choices.map(choiceCss),listbg:rgba(cs.backgroundColor),frame:rgba(cs.getPropertyValue('--frame').trim()),surfacePaint:blend(e),parentPaint:blend(p),controls:controls.length,childCount:order.length};
+  return {label:e.getAttribute('aria-label'),class:e.className,stage:e.closest('.stage')?.getAttribute('aria-label')??null,area:e.closest('[role=dialog],dialog,.drawer-panel,.sheet')?.getAttribute('aria-label')??null,marked:p.hasAttribute('data-carousel-lab'),strip:p.hasAttribute('data-option-strip'),r:rect(e),parent:rect(p),surface:state.surface,layout:state.ui,max:e.scrollWidth-e.clientWidth,sl:e.scrollLeft,padding:cs.padding,inlinePad:parseFloat(cs.paddingInlineStart)||0,wrap:cs.flexWrap,mask:cs.maskImage,arrows,first:physical(first),last:physical(last),choices:choices.map(choiceCss),listbg:rgba(cs.backgroundColor),frame:rgba(cs.getPropertyValue('--frame').trim()),surfacePaint:blend(e),parentPaint:blend(p),controls:controls.length,childCount:order.length};
 });
 const flagsExpected=async(p,l,want)=>{
  const end=Date.now()+1000;
@@ -75,8 +75,10 @@ async function audit(p,l,id,out){
  if(!await flagsExpected(p,l,[false,overflow]))issues.push('incorrect start flags');
  const paintCheck=x=>{
   for(const [i,a] of x.arrows.entries())if(a.visible){
-   if(!(near(a.rect.x+(i===0?0:a.rect.w),i===0?x.r.x:x.r.right)&&near(a.rect.y+a.rect.h/2,x.r.y+x.r.h/2)&&near(a.rect.w,44)&&near(a.rect.h,44)))issues.push('circle not aligned to actual scrollport');
-   if(!near(a.width,32)||!near(a.height,32)||a.radius!=='50%'||a.gradient!=='none'||a.paint[3]!==255)issues.push('not a distinct opaque native 32px circle');
+   if(!(near(a.rect.x+(i===0?0:a.rect.w),i===0?x.r.x:x.r.right)&&near(a.rect.y+a.rect.h/2,x.r.y+x.r.h/2)&&near(a.rect.w,44)&&near(a.rect.h,x.strip?Math.max(44,x.r.h):44)))issues.push('arrow not aligned to actual scrollport');
+   // A row of choices has the flat 24px edge, as tall as the row; a row of tools has the 32px circle.
+   const [w,h,radius]=x.strip?[24,x.r.h,'0px']:[32,32,'50%'];
+   if(!near(a.width,w)||!near(a.height,h)||a.radius!==radius||a.gradient!=='none'||a.paint[3]!==255)issues.push(`not an opaque ${x.strip?'option strip edge':'32px circle'}: ${a.width}x${a.height} ${a.radius} ${a.paint}`);
    if(contrast(a.foreground,a.paint)<3)issues.push('edge contrast <3:1');
    if(!a.hit)warnings.push('center arrow not directly hit');
   }

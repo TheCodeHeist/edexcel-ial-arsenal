@@ -36,7 +36,7 @@ try {
         assert.ok(await inline.isVisible());
         assert.equal(await range.count(),0);
         const stage=main.locator('.stage').first(), stageRect=await stage.boundingBox();
-        const launcher=drawer.getByRole('button',{name:'Controls',exact:true});
+        const launcher=page.locator('.ui-persistent-rail').getByRole('button',{name:'Controls',exact:true});
         await launcher.press('Enter');
         const drawerRange=drawer.getByRole(role,{name:new RegExp(control,'i')}).first();
         await drawerRange.waitFor();

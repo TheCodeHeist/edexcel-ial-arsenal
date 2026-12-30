@@ -38,7 +38,10 @@ With `bare`, give the child row the `car-list` class as usual.
 </Carousel>
 ```
 
-New Design phone labs use the shared 32px circular arrow inside a 44px touch target. Each arrow overlays its
+Add `optionStrip` when the row is a set of choices (a reaction, a molecule, a machine). Its ends are then a flat 24px
+edge as tall as the row, with the arrow in it, on the colour behind the row. A row of tools or actions (Graph Lab's canvas
+tools, the launch examples, a star's stages) leaves it out and gets the shared 32px circular arrow. Both sit in a touch
+target at least 44px each way. Each arrow overlays its
 own scroll edge, centered vertically on the actual list rather than the wrapper margins. It has a solid
 theme fill and there is no background fade on these strips. It never reserves a gutter. Show only Later at the start, only Earlier at the end, both when both directions overflow, and
 neither when the choices fit. Earlier/later follow the reading direction in LTR and RTL. Preserve rows that
@@ -49,7 +52,7 @@ and calculator actions, feedback, and themed-family controls retain their own st
 
 For a local browser check, start the site with `pnpm dev`. Test an overflowing and a fitting row in a phone
 viewport with the new design, then switch to Classic and desktop. Verify the inactive arrow never blocks the
-first or last option, the solid circles work in light and dark without a fade, and earlier/later reverse in RTL.
+first or last option, the solid arrows work in light and dark without a fade, and earlier/later reverse in RTL.
 Ordinary non-lab Carousels still use the standard edge fade.
 For optional automation, install Playwright in a scratch project with `pnpm add -D playwright` and
 `pnpm exec playwright install chromium`. Playwright is not needed for the app build.

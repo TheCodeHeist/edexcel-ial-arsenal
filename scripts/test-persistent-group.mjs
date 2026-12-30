@@ -123,7 +123,8 @@ try {
     await page.waitForFunction(()=>document.querySelector('.group-shell').hasAttribute('data-moving'));
     let previousHeight = (await bounds(shell)).height;
     const readingWidth = await page.locator('.group-pane:visible').evaluate(el=>el.offsetWidth);
-    for (const dy of [45,70,100]) {
+    // Past half-way between the stops, so letting go at rest goes on to the upper one.
+    for (const dy of [.3,.5,.7].map(part => Math.round((expanded-compact)*part))) {
       await client.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-dy}]});
       await page.waitForFunction(before=>document.querySelector('.group-shell').getBoundingClientRect().height>before,previousHeight);
       previousHeight = (await bounds(shell)).height;

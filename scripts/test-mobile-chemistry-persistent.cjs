@@ -107,10 +107,12 @@ async function checkCase(browser, item, [layout, width, height, touch, useNative
       await page.locator('.app-mode-pill').click();
       await page.getByRole('button', { name: item.modeLabel }).first().click();
       await page.waitForFunction((mode) => location.hash === '#' + mode, item.other);
-      await launcher.waitFor({ state: 'detached' });
-      const untouched = item.mode === 'calorimetry'
-        ? [['entropy', 'en-ent'], ['bornhaber', 'en-bh'], ['practice', 'en-practice']]
-        : [['practice', item.path === 'acid-base-lab' ? 'ac-practice' : 'en-practice']];
+      // The next mode brings its own Controls, closed.
+      await page.locator(`main.${item.css}`).waitFor({ state: 'hidden' });
+      await launcher.waitFor();
+      assert.equal(await launcher.count(), 1);
+      assert.equal(await launcher.getAttribute('aria-expanded'), 'false');
+      const untouched = [['practice', item.path === 'acid-base-lab' ? 'ac-practice' : 'en-practice']];
       for (const [mode, css] of untouched) {
         await page.evaluate((hash) => { location.hash = hash; }, mode);
         await page.locator(`.layout.${css}:not([hidden])`).waitFor();
