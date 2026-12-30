@@ -1,0 +1,198 @@
+/* New Design's phone hub navigation; independent from the labs' persistent drawer family. */
+.nav-dock-frame,.nav-edit-top,.nav-edit-shade{display:none}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame{
+  --nav-side:max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+  /* Approved phone pill geometry: a modest 26px capsule opens to 24px, never an oversized radius. */
+  --nav-pill-radius:26px;--nav-sheet-radius:24px;
+  /* Rest just above the home-indicator safe area, without adding a second full gap. */
+  --nav-base-bottom:max(4px,calc(2px + env(safe-area-inset-bottom,0px)));
+  --nav-bottom:var(--nav-base-bottom);
+  position:fixed;display:flex;justify-content:center;left:var(--nav-side);right:var(--nav-side);
+  bottom:var(--nav-bottom);z-index:calc(var(--z-chrome) - 5);pointer-events:none;
+  transition:bottom .24s var(--ease-out);
+}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame.editing{z-index:calc(var(--z-chrome) + 2)}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame .nav-dock.app-tabbar{
+  display:flex;flex-direction:column-reverse;position:relative;inset:auto;align-items:stretch;z-index:auto;padding:0;
+  --nav-rail-height:60px;
+  --nav-picker-shell-height:min(310px,calc(100dvh - 66px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));
+  --nav-picker-height:calc(var(--nav-picker-shell-height) - var(--nav-rail-height) - 2px);
+  max-width:100%;height:62px;overflow:visible;border:1px solid transparent;border-radius:var(--nav-pill-radius);background:transparent;
+  box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:auto;
+  transition:width .24s var(--ease-out),height .36s var(--ease-out);
+}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame .nav-dock[data-display="icons"]:not(.editing):not(.choosing){height:54px}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame .nav-dock.editing{
+  height:min(420px,calc(100dvh - 145px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px)));
+  min-height:140px;border-radius:var(--nav-sheet-radius);
+}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame .nav-dock.swiping{transition:none}
+/* Paint the expanding sheet separately. The actual rail is viewport-fixed,
+   with no moving ancestor clip, transform, or inherited radius to re-raster its
+   icons while the drawer grows. Only the panel viewport clips the content. */
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame .nav-dock.app-tabbar::before{
+  content:"";position:absolute;inset:-1px;border:1px solid var(--hair);border-radius:inherit;
+  background:var(--panel);box-shadow:var(--overlay-shadow);pointer-events:none
+}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame .nav-dock.app-tabbar[data-display="icons"]:not(.edit-ready){--nav-rail-height:52px}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame .nav-dock.app-tabbar.editing.edit-ready{--nav-rail-height:66px}
+.nav-rail-viewport{
+  position:fixed;left:var(--nav-side);right:var(--nav-side);bottom:calc(var(--nav-bottom) + 1px);margin-inline:auto;
+  width:min(calc(100dvw - 2 * var(--nav-side) - 2px),calc(var(--nav-rest-width) - 2px));
+  overflow:hidden;touch-action:pan-y;isolation:isolate;contain:layout paint;
+  transition:bottom .24s var(--ease-out)
+}
+.nav-dock.swiping .nav-rail-viewport{
+  width:min(calc(100dvw - 2 * var(--nav-side) - 2px),calc(var(--nav-painted-width) - 2px))
+}
+.nav-dock.editing.edit-ready .nav-rail-viewport{
+  width:min(calc(100dvw - 2 * var(--nav-side) - 2px),418px)
+}
+.nav-panel-viewport{
+  position:absolute;inset:0 0 var(--nav-rail-height);overflow:hidden;border-radius:inherit;
+  border-bottom-left-radius:0;border-bottom-right-radius:0;display:flex;justify-content:center;
+  pointer-events:none
+}
+.nav-panel-viewport > :is(.nav-picker,.nav-editor){pointer-events:auto}
+.nav-panel-viewport > [inert]{pointer-events:none}
+.nav-dock:not(.editing).pointer-input .nav-slot:focus-visible{outline:none;box-shadow:none}
+.nav-rail,.nav-visual-rail{display:flex;gap:3px;padding:4px;align-items:stretch;width:100%;box-sizing:border-box}
+.nav-rail-viewport.swiping>.nav-rail{opacity:0}
+.nav-visual-rail{position:absolute;left:50%;top:0;pointer-events:none;will-change:transform}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock .nav-slot{
+  min-width:0;flex:1;height:52px;min-height:44px;padding:2px 0;display:flex;flex-direction:column;justify-content:center;
+  align-items:center;gap:2px;border-radius:999px;border:0;background:transparent;color:var(--muted);font:700 11px/1.2 var(--f-body);text-decoration:none;touch-action:pan-y;user-select:none;
+}
+/* Unlike legacy tab links, the stationary rail must not scale on touch.
+   This also avoids capturing a compressed glyph in the hub route transition. */
+:root[data-ui="flat"][data-surface="phone"] .nav-dock a.nav-slot{transition:color .2s;transform:none}
+.nav-dock .nav-slot span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock[data-display="icons"]:not(.edit-ready) .nav-slot{height:44px}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock .nav-slot.chosen{background:var(--accent);color:var(--accent-ink)}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock .nav-slot.edit-slot{border:1px solid var(--hair);border-radius:var(--r-md);color:var(--ink);touch-action:none}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock .nav-slot.picked{outline:2px solid var(--accent);outline-offset:-2px}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock .nav-slot.add-slot{border-style:dashed;color:var(--accent)}
+.nav-dock .nav-slot.drop{outline:2px dashed var(--accent);background:var(--accent-soft)}
+@keyframes nav-slot-wiggle{0%,100%{transform:rotate(-1.3deg)}50%{transform:rotate(1.3deg)}}
+.nav-dock.editing .nav-rail .edit-slot:not(.add-slot){animation:nav-slot-wiggle .32s ease-in-out infinite}
+.nav-dock.editing .nav-rail .edit-slot:nth-child(even){animation-delay:-.16s}
+.nav-dock:is(.pressing,.lifting,.swiping) .nav-rail .edit-slot{animation-play-state:paused}
+/* Compact visual marker, with independent larger hit targets above the resting rail.
+   The page count never changes the rail's bottom safe-area position. */
+.nav-pagination{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);display:flex;align-items:center;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .16s var(--ease-out)}
+.nav-pagination::before{content:"";position:absolute;inset:7px 5px;border-radius:999px;background:var(--panel);box-shadow:0 2px 8px var(--shadow);pointer-events:none}
+.nav-pagination.visible{opacity:1;visibility:visible;pointer-events:auto}
+.nav-pagination[inert]{pointer-events:none}
+.nav-pagination .nav-dot{border-radius:0}
+.nav-dot{position:relative;display:grid;place-items:center;width:24px;min-height:28px;padding:0;border:0;border-radius:999px;background:none;cursor:pointer;color:var(--muted)}
+.nav-dot i{width:4px;height:4px;border-radius:50%;background:currentColor}
+.nav-dot[aria-current="true"]{color:var(--accent)}.nav-dot[aria-current="true"] i{width:6px;height:6px}
+:root[data-ui="flat"][data-surface="phone"] .nav-edit-shade{display:block;position:fixed;inset:0;z-index:var(--z-chrome);background:var(--scrim);animation:nav-shade .36s var(--ease-out)}
+@keyframes nav-shade{from{opacity:0}to{opacity:1}}
+:root[data-ui="flat"][data-surface="phone"] .nav-edit-top{display:grid;gap:3px;position:fixed;top:max(8px,env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);width:min(calc(100% - 2*max(8px,env(safe-area-inset-left,0px),env(safe-area-inset-right,0px))),360px);z-index:calc(var(--z-chrome) + 3);padding:8px;border-radius:var(--r-xl);background:var(--panel);box-shadow:var(--overlay-shadow);animation:nav-shade .36s var(--ease-out)}
+.nav-edit-top .seg{display:flex;background:var(--raised);border:1px solid var(--hair)}.nav-edit-top .seg button{flex:1}
+.nav-top-line{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;gap:8px}
+.nav-top-line .ui-switch{min-height:36px;gap:6px;font-size:11px}
+.nav-edit-top small{font-size:10px;text-align:center;color:var(--muted)}
+.nav-editor{flex:1;min-height:0;min-width:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:none;padding:8px 10px 16px;text-align:left}
+.nav-editor::-webkit-scrollbar{display:none}
+.nav-editor-head{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.nav-editor-head h2{font-size:clamp(12px,3.4vw,15px);margin:0;white-space:nowrap}
+.nav-slot-actions{display:flex;align-items:center;gap:0;flex:none}
+.nav-dock .nav-icon-btn{min-width:44px;width:44px;height:44px;padding:0;display:grid;place-items:center;background:none;border:0;box-shadow:none}
+.nav-icon-btn svg{width:19px;height:19px}
+.nav-dock .nav-done{min-width:58px;min-height:44px;padding-inline:10px;border-radius:999px;font-size:12px}
+.nav-hint{font-size:12px;color:var(--muted);margin:4px 0 10px}
+.nav-page-head{display:flex;align-items:center;justify-content:space-between;gap:4px}
+.nav-page-head small,.nav-modules>small,.nav-page-list>small{font:650 11px/1.4 var(--f-mono);color:var(--muted)}
+.nav-edit-pager{display:flex;align-items:center;gap:0}
+.nav-edit-pager .nav-dot{min-height:44px;width:25px}
+.nav-dock .nav-edit-pages{display:flex;margin-left:auto;min-height:44px;margin-bottom:4px}
+.nav-module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 12px}
+.nav-module{min-height:55px;padding:6px 3px;border:1px solid var(--hair);border-radius:var(--r-md);background:var(--raised);color:var(--ink);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;text-align:center;font:650 10px/1.2 var(--f-body);touch-action:pan-y}
+.nav-module.assigned{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.nav-page-list{display:grid;gap:6px}
+.nav-page-preview{display:flex;align-items:center;gap:2px;border:1px solid var(--hair);border-radius:var(--r-md);padding:3px;background:var(--panel);position:relative}
+.nav-page-preview.current{border-color:var(--accent)}.nav-page-preview.source{border-style:dashed;background:transparent}
+.nav-page-preview.source>*{opacity:.2}
+.nav-page-preview.before::before,.nav-page-preview.after::after{content:"";position:absolute;left:4px;right:4px;height:3px;border-radius:8px;background:var(--accent)}
+.nav-page-preview.before::before{top:-5px}.nav-page-preview.after::after{bottom:-5px}
+.nav-page-handle{touch-action:none;cursor:grab}
+.nav-preview-select{flex:1;min-width:0;padding:4px 0;text-align:left;border:0;background:none;color:var(--ink);min-height:44px;cursor:pointer}
+.nav-preview-select strong{display:block;font-size:11px;margin-bottom:4px}
+.nav-preview-icons{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:9px;color:var(--muted)}
+.nav-preview-icons>span{display:flex;flex-direction:column;align-items:center;gap:2px}.nav-preview-icons small{font-size:9px}
+.nav-dock .nav-add-page{width:100%;min-height:44px;border-style:dashed;display:flex;justify-content:center;gap:5px}
+.nav-ghost{position:fixed;z-index:calc(var(--z-chrome) + 4);transform:translate(-50%,-110%) scale(1.025);pointer-events:none;display:flex;align-items:center;gap:6px;padding:10px;border-radius:var(--r-md);border:1px solid var(--accent);background:var(--panel);color:var(--ink);box-shadow:var(--overlay-shadow);font-size:12px;font-weight:700}
+.nav-ghost.remove{border-color:var(--redox);color:var(--redox)}
+:root[data-ui="flat"][data-surface="phone"] body.flat[data-nav-paged] .foot{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+/* Hide the entire fixed dock from hit testing and sequential focus while the
+   question explorer is open; descendants can otherwise override visibility. */
+:root[data-ui="flat"][data-surface="phone"][data-ex-open] .nav-dock-frame{display:none}
+@media(max-width:350px){.nav-editor-head h2{font-size:12px}.nav-dock .nav-done{min-width:54px}}
+@media(prefers-reduced-motion:reduce){.nav-dock-frame,.nav-dock,.nav-rail-viewport,.nav-pagination{transition:none!important}.nav-edit-shade,.nav-edit-top,.nav-dock.editing .edit-slot{animation:none!important}.nav-ghost{transform:translate(-50%,-110%)}}
+:root[data-motion="reduced"] .nav-dock-frame,:root[data-motion="reduced"] .nav-dock,:root[data-motion="reduced"] .nav-rail-viewport,:root[data-motion="reduced"] .nav-pagination{transition:none!important}
+:root[data-motion="reduced"] .nav-edit-shade,:root[data-motion="reduced"] .nav-edit-top,:root[data-motion="reduced"] .nav-dock.editing .edit-slot{animation:none!important}
+@media print{.nav-dock-frame,.nav-edit-shade,.nav-edit-top{display:none!important}}
+
+:root[data-ui="flat"][data-surface="phone"] .nav-edit-shade,:root[data-ui="flat"][data-surface="phone"] .nav-edit-top{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .24s var(--ease-out),visibility .24s;animation:none}
+:root[data-ui="flat"][data-surface="phone"] .nav-edit-shade.active,:root[data-ui="flat"][data-surface="phone"] .nav-edit-top.active{opacity:1;visibility:visible;pointer-events:auto}
+.nav-edit-shade{touch-action:none;overscroll-behavior:contain}
+.nav-ghost.page-ghost{transform:scale(1.025);transform-origin:top left}
+@media(prefers-reduced-motion:reduce){.nav-edit-shade,.nav-edit-top{transition:none!important}.nav-ghost.page-ghost{transform:none}}
+
+/* Match the approved calm dock geometry throughout the same 360ms trajectory. */
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame{
+  --nav-calm:cubic-bezier(.2,.8,.23,1);
+}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame .nav-dock.app-tabbar{
+  transition:width .36s var(--nav-calm),height .36s var(--nav-calm),border-radius .36s var(--nav-calm);
+}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame .nav-dock.swiping,
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame.destination-swap .nav-dock.app-tabbar{transition:none}
+.nav-dock-frame.destination-swap .nav-pagination{transition:none}
+.nav-dock.editing.edit-ready :is(.nav-rail,.nav-visual-rail){padding:9px 9px 5px}
+.nav-dock.editing.edit-ready :is(.nav-rail,.nav-visual-rail) .edit-slot{border-radius:calc(var(--r-xl) - 9px)}
+.nav-dock .nav-done{display:inline-flex;justify-content:center;align-items:center;line-height:1;min-height:44px;text-align:center}
+.nav-edit-top .nav-display-label{font:650 11px/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.08em;text-align:left;color:var(--muted);margin:0}
+:root[data-ui="flat"][data-surface="phone"] .nav-edit-shade,:root[data-ui="flat"][data-surface="phone"] .nav-edit-top{transition:opacity .36s cubic-bezier(.2,.8,.23,1),visibility .36s}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock-frame .nav-dock.choosing{
+  height:var(--nav-picker-shell-height);
+  border-radius:var(--nav-sheet-radius)
+}
+/* The clip follows the shell; the unscaled picker retains its final viewport
+   and scroll geometry throughout opening/closing, even at fractional height. */
+.nav-picker{flex:0 0 auto;min-height:0;height:var(--nav-picker-height);width:min(calc(100dvw - 2 * var(--nav-side) - 2px),418px);align-self:flex-start;contain:layout paint;overflow:auto;scrollbar-width:none;overscroll-behavior:contain;padding:8px 12px 16px;text-align:left}
+.nav-picker::-webkit-scrollbar{display:none}
+.nav-picker-hint{display:block;margin:4px 0 8px;font:650 11px/1.4 var(--f-mono);color:var(--muted)}
+.nav-picker-subjects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+/* The subject catalog shares Button for links and actions. Explicitly override the
+   old app-tabbar anchor layout so both tags paint exactly the same card. */
+:root[data-ui="flat"][data-surface="phone"] .nav-dock .nav-picker .nav-picker-choice{
+  display:flex;align-items:center;height:auto;font-size:12px;white-space:normal;line-height:1.3;
+  color:var(--ink);border-radius:var(--r-md)
+}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock .nav-picker .nav-subject-choice{
+  flex-direction:column;justify-content:center;gap:2px;min-height:48px;
+  padding:4px 2px;text-align:center
+}
+.nav-picker-list{display:grid;gap:7px;margin-top:8px}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock .nav-picker .nav-lab-choice{
+  flex-direction:row;justify-content:space-between;gap:6px;min-height:44px;
+  text-align:left;padding:8px
+}
+:root[data-ui="flat"][data-surface="phone"] .nav-dock .nav-picker .nav-lab-choice svg{
+  flex:none;width:16px;height:16px
+}
+:root[data-motion="reduced"] .nav-edit-shade,:root[data-motion="reduced"] .nav-edit-top{transition:none!important}
+@media(prefers-reduced-motion:reduce){.nav-edit-shade,.nav-edit-top{transition:none!important}}
+
+/* The prepaint rail is populated from trusted templates, then handed to the
+   hydrated one after its preference geometry is settled. No default flash. */
+[data-nav-boot-rail][hidden]{display:none!important}
+:root[data-nav-boot] [data-nav-dock],:root[data-nav-boot] [data-nav-dock] *{visibility:hidden!important;pointer-events:none!important;transition:none!important;animation:none!important}
+:root[data-ui="flat"][data-surface="phone"][data-nav-boot] [data-nav-dock] .nav-dock.app-tabbar{
+  transition:none;view-transition-name:none
+}
+:root[data-nav-boot] [data-nav-dock] .nav-pagination,
+:root[data-nav-boot] [data-nav-boot-rail] .nav-pagination{transition:none}
