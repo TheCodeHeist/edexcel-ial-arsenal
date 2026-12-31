@@ -476,10 +476,10 @@ export const TOOLS: Tool[] = [
   {
     name: 'open_formula_booklet',
     label: 'open the formula booklet and data tables',
-    description: 'Open the site\'s formula and data booklet over the page (the IAL physics/chemistry data booklet, or the maths formula book and statistical tables).',
+    description: 'Open the site\'s formula and data booklet over the page (the Physics list, the Chemistry Data Booklet with the Periodic Table, or the Maths formula book and statistical tables). It marks what is and isn\'t given in the exam, and has an Exam Mode.',
     parameters: { type: 'object', properties: { subject: SUBJECT } },
     async run(a, host) {
-      window.dispatchEvent(new CustomEvent('arsenal-booklet', str(a.subject).toLowerCase() === 'maths' ? { detail: 'maths' } : undefined));
+      window.dispatchEvent(new CustomEvent('arsenal-booklet', { detail: a.subject ? str(a.subject).toLowerCase() : 'open' }));
       host.note('Opened the formula booklet');
       return { text: 'The booklet is now open over the page.' };
     },

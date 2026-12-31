@@ -40,6 +40,12 @@ usually after the alternative was tried. Add a short entry when you make a new d
   the page must not put answer boxes on every paper opened afterwards.
 - **The docked booklet stays open from page to page** in the same tab, at the same section and place. Each page has its
   own copy of the panel, so the last one leaves a note in sessionStorage for the next.
+- **The booklet stands in for the paper ones** (owner, 2026-12-31): the same sections in the same order, with the printed
+  page numbers, copied from Pearson's own PDFs. What a paper comes with was read off the specifications and the papers
+  themselves: Physics prints its list in every paper, up to that paper's unit; the Chemistry Data Booklet comes with Units
+  2, 4 and 5 and the Periodic Table with all six; Maths gives the whole book; Biology gives nothing. Things to know by heart
+  go in sections of their own (`learn` in `src/data/booklet.ts`), never among the given ones, so Exam Mode can hide them.
+  Eight Physics papers from 2021–22 printed every constant; the booklet shows what the rest of them print.
 - **The question list (paper, topic, mock and bank pages) behaves like the booklet** (owner, 2026-12-16). It's a side
   window or a dropdown, whichever was used last; hiding the side window only tucks it away, so the question bar brings
   it back as a side window. Its width is dragged from the gutter and kept. One controller does all four pages

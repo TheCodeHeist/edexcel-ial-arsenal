@@ -336,7 +336,9 @@ export function convert(typed: string): Answer[] {
 
 /* ---------- molar mass ---------- */
 
-const AR = new Map(ELEMENTS.map((e) => [e.sym, Number(e.ar)]));
+const AR = new Map(ELEMENTS.map((e) => [e.sym, Number(e.ar.replace(/[[\]]/g, ''))]));
+/* Typed without capitals, only the elements that turn up in the course are tried: "no" is NO, never nobelium. */
+const USUAL = new Set([...ELEMENTS.filter((e) => e.z <= 30 || (e.z >= 35 && e.z <= 38)).map((e) => e.sym), 'Ag', 'I', 'Ba', 'Pt', 'Au', 'Pb', 'U']);
 type Count = Map<string, number>;
 
 /* Every way of reading a formula. Typed with its capitals there is one; "co2" could be CO₂ or Co₂. */
@@ -360,7 +362,7 @@ function readings(s: string, strict: boolean): { count: Count; text: string }[] 
       const raw = s.slice(i, i + len);
       if (raw.length < len || /[^a-zA-Z]/.test(raw)) continue;
       const sym = strict ? raw : raw[0].toUpperCase() + raw.slice(1).toLowerCase();
-      if (!AR.has(sym)) continue;
+      if (!(strict ? AR : USUAL).has(sym)) continue;
       const n = /^\d*/.exec(s.slice(i + len))![0];
       step(i + len + n.length, put({ ...top, count: add(top.count, new Map([[sym, Number(n || 1)]])) }), text + sym + sub(n));
     }

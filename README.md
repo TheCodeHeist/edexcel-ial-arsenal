@@ -107,7 +107,7 @@ It's in beta, so it can get things wrong. Check its working against the mark sch
 ### 🎨 And the little things
 
 - **Seven colour themes** (Catppuccin, Tokyo Night, Nord, Rosé Pine, Gruvbox, Everforest and our own grayscale **Monochrome**), each with light and dark modes. Pick one once and every tool follows it.
-- **A formula and data booklet** one keypress away (Alt+B): Physics equations, Chemistry data, the periodic table, and the full IAL Maths formula book with its statistical tables (normal, binomial, Poisson, χ², correlation).
+- **The formula and data booklets** one keypress away (Alt+B), section by section as Pearson prints them: the Physics list, the Chemistry Data Booklet, the full Periodic Table, and the Maths formula book with its statistical tables. Each part says which papers you get it in, and Exam Mode hides everything you won't be given.
 - **A control centre** (Ctrl+K or ⌘K): one box that finds any lab, paper or topic, changes any setting ("dark", "bigger text"), runs commands ("mock p1 45 min", "timer 25", "wph11 jan 2019 q3"), answers sums, unit conversions and molar masses, and passes anything else to Kernel.
 - **Study packs for your own AI**: "Use in your own AI" on any paper, topic or question bank search makes one PDF of the questions and official mark schemes to attach in Claude, ChatGPT or Gemini, and gives you instructions that set the app up as a tutor.
 - **Ready for your browser's own AI**: the site supports [WebMCP](https://webmachinelearning.github.io/webmcp/), a new web standard still in testing. Where the browser has it, its AI can find papers, open questions, build mocks and drive the labs here.

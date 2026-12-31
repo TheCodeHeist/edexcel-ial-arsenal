@@ -4,12 +4,12 @@
      correlation critical values are typed in from the booklet. Each table has a small look-up above it. */
   import { phi, binomCdf, poissonCdf, dp4, NORMAL_Z, NORMAL_POINTS, BINOM_N, BINOM_P, POISSON_L, binomBlock, poissonBlock } from '../../lib/stats';
   import { Input } from './input';
-  import { CHI_P, CHI2, CORR } from '../../data/mathsbooklet';
+  import { CHI_P, CHI2, CORR, RANDOM } from '../../data/mathsbooklet';
   import * as ToggleGroup from './toggle-group';
 
-  type T = 'normal' | 'points' | 'binom' | 'poisson' | 'chi' | 'corr';
+  type T = 'normal' | 'points' | 'binom' | 'poisson' | 'chi' | 'corr' | 'random';
   const TABLES: readonly [T, string][] = [
-    ['normal', 'Normal Φ(z)'], ['points', '% points'], ['binom', 'Binomial'], ['poisson', 'Poisson'], ['chi', 'χ²'], ['corr', 'Correlation'],
+    ['normal', 'Normal Φ(z)'], ['points', '% points'], ['binom', 'Binomial'], ['poisson', 'Poisson'], ['chi', 'χ²'], ['corr', 'Correlation'], ['random', 'Random numbers'],
   ];
   let t = $state<T>('normal');
 
@@ -101,7 +101,7 @@
       <tbody>{#each CHI2 as row, i}<tr><th>{i + 1}</th>{#each row as v}<td>{v}</td>{/each}</tr>{/each}</tbody>
     </table>
   </div>
-{:else}
+{:else if t === 'corr'}
   <p class="mt-cap">Critical values for testing ρ = 0: the smallest sample coefficient significant at each level, on a one-tailed test.</p>
   <div class="mt-scroll">
     <table class="mt-table">
@@ -111,5 +111,10 @@
       </thead>
       <tbody>{#each CORR as r}<tr><th>{r.n}</th>{#each r.pmcc as v}<td>{v}</td>{/each}{#each r.spearman as v, k}<td class="sp" class:gap={k === 0}>{v}</td>{/each}</tr>{/each}</tbody>
     </table>
+  </div>
+{:else}
+  <p class="mt-cap">Random digits in pairs, as printed.</p>
+  <div class="mt-scroll">
+    <table class="mt-table mt-random"><tbody>{#each RANDOM as r}<tr>{#each r as v}<td>{v}</td>{/each}</tr>{/each}</tbody></table>
   </div>
 {/if}
