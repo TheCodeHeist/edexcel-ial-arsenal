@@ -106,7 +106,7 @@
     } else if (which === 'cmd') {
       window.dispatchEvent(new CustomEvent('arsenal-cmd'));
     } else if (which === 'booklet') {
-      window.dispatchEvent(new CustomEvent('arsenal-booklet', fromQuick ? { detail: 'open' } : undefined));
+      window.dispatchEvent(new CustomEvent('arsenal-booklet', { detail: 'open' }));
     } else {
       // Defer 1 tick so click-outside listener on PerfPicker doesn't immediately close it
       setTimeout(() => window.dispatchEvent(new CustomEvent('arsenal-settings')), 0);

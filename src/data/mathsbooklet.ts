@@ -1,7 +1,9 @@
 /* Pearson Edexcel IAL Mathematics "Mathematical Formulae and Statistical Tables" (Issue 2, January 2021), for P1–P4,
    FP1–FP3, M1–M3 and S1–S3. Copied from the booklet unit by unit, in its order and wording; only the layout is ours.
    Each item keeps a plain-text `eq` (search, fallback) beside the KaTeX `tex` the booklet modal renders. The normal, binomial and Poisson tables are computed in
-   src/lib/stats.ts; the χ² and correlation tables are typed in below exactly as printed (ν = 1, 10%: 2.705). */
+   src/lib/stats.ts; the χ² and correlation tables are typed in below exactly as printed (ν = 1, 10%: 2.705).
+   `learn` is the other half: the formulae Pearson's specification (Issue 3, April 2019) says students must know and
+   won't find in the booklet. It has no such list for FP2, FP3 or D1. */
 
 export const MATHS_BOOKLET_URL =
   'https://qualifications.pearson.com/content/dam/pdf/International%20Advanced%20Level/Mathematics/2018/Specification-and-Sample-Assessment/IAL-Mathematics-Formula-Book.pdf';
@@ -25,14 +27,34 @@ export interface MathsUnit {
   title: string;
   also?: string;       // the booklet's "may also require" line
   note?: string;
+  /** The printed page the unit starts on. */
+  page: number;
   sections: MathsSection[];
+  /** What the specification says must be known and is not in the booklet (section "Notation and formulae"). */
+  learn?: MathsItem[];
 }
 
 const BINOM_1PX = t`(1+x)^n = 1 + nx + \frac{n(n-1)}{1\times 2}x^2 + \cdots + \frac{n(n-1)\cdots(n-r+1)}{1\times 2\times\cdots\times r}x^r + \cdots \quad (|x|<1,\ n\in\mathbb{R})`;
 
 export const MATHS_UNITS: MathsUnit[] = [
   {
-    badge: 'P1', code: 'WMA11', title: 'Pure Mathematics 1',
+    badge: 'P1', code: 'WMA11', title: 'Pure Mathematics 1', page: 3,
+    learn: [
+      { label: 'Roots of ax² + bx + c = 0', eq: 'x = (−b ± √(b² − 4ac)) / 2a',
+        tex: [t`x = \frac{-b\pm\sqrt{b^2-4ac}}{2a}`] },
+      { label: 'Sine rule', eq: 'a/sin A = b/sin B = c/sin C',
+        tex: [t`\frac{a}{\sin A} = \frac{b}{\sin B} = \frac{c}{\sin C}`] },
+      { label: 'Area of a triangle', eq: '½ab sin C',
+        tex: [t`\tfrac12ab\sin C`] },
+      { label: 'Arc length', eq: 'rθ',
+        tex: [t`r\theta`] },
+      { label: 'Area of a sector', eq: '½r²θ',
+        tex: [t`\tfrac12r^2\theta`] },
+      { label: 'Differentiate xⁿ', eq: 'nxⁿ⁻¹',
+        tex: [t`nx^{n-1}`] },
+      { label: 'Integrate xⁿ', eq: 'xⁿ⁺¹/(n + 1) + c, n ≠ −1',
+        tex: [t`\frac{1}{n+1}x^{n+1} + c,\ n\neq-1`] },
+    ],
     sections: [
       { title: 'Mensuration', items: [
         { label: 'Surface area of sphere', eq: '4πr²', tex: [t`S = 4\pi r^2`] },
@@ -42,7 +64,15 @@ export const MATHS_UNITS: MathsUnit[] = [
     ],
   },
   {
-    badge: 'P2', code: 'WMA12', title: 'Pure Mathematics 2',
+    badge: 'P2', code: 'WMA12', title: 'Pure Mathematics 2', page: 3,
+    learn: [
+      { label: 'Laws of logarithms', eq: 'logₐ x + logₐ y ≡ logₐ(xy)  ·  logₐ x − logₐ y ≡ logₐ(x/y)  ·  k logₐ x ≡ logₐ(xᵏ)',
+        tex: [t`\log_a x + \log_a y \equiv \log_a(xy)`, t`\log_a x - \log_a y \equiv \log_a\left(\frac{x}{y}\right)`, t`k\log_a x \equiv \log_a(x^k)`] },
+      { label: 'Trigonometry', eq: 'sin² A + cos² A ≡ 1  ·  tan θ ≡ sin θ/cos θ',
+        tex: [t`\sin^2A + \cos^2A \equiv 1`, t`\tan\theta \equiv \frac{\sin\theta}{\cos\theta}`] },
+      { label: 'Area under a curve', eq: '∫ₐᵇ y dx (y ≥ 0)',
+        tex: [t`\int_a^b y\,dx\quad(y\geq0)`] },
+    ],
     sections: [
       { title: 'Arithmetic series', items: [
         { label: 'nth term', eq: 'uₙ = a + (n − 1)d', tex: [t`u_n = a + (n-1)d`] },
@@ -67,7 +97,43 @@ export const MATHS_UNITS: MathsUnit[] = [
     ],
   },
   {
-    badge: 'P3', code: 'WMA13', title: 'Pure Mathematics 3', also: 'P1 and P2',
+    badge: 'P3', code: 'WMA13', title: 'Pure Mathematics 3', page: 4,
+    learn: [
+      { label: 'Trigonometry', eq: 'cos² A + sin² A ≡ 1  ·  sec² A ≡ 1 + tan² A  ·  cosec² A ≡ 1 + cot² A',
+        tex: [t`\cos^2A + \sin^2A \equiv 1`, t`\sec^2A \equiv 1 + \tan^2A`, t`\operatorname{cosec}^2A \equiv 1 + \cot^2A`] },
+      { label: 'Double angles', eq: 'sin 2A ≡ 2 sin A cos A  ·  cos 2A ≡ cos² A − sin² A  ·  tan 2A ≡ 2 tan A/(1 − tan² A)',
+        tex: [t`\sin2A \equiv 2\sin A\cos A`, t`\cos2A \equiv \cos^2A - \sin^2A`, t`\tan2A \equiv \frac{2\tan A}{1-\tan^2A}`] },
+      { label: 'Differentiate sin kx', eq: 'k cos kx',
+        tex: [t`k\cos kx`] },
+      { label: 'Differentiate cos kx', eq: '−k sin kx',
+        tex: [t`-k\sin kx`] },
+      { label: 'Differentiate eᵏˣ', eq: 'keᵏˣ',
+        tex: [t`ke^{kx}`] },
+      { label: 'Differentiate ln x', eq: '1/x',
+        tex: [t`\frac1x`] },
+      { label: 'Differentiate f(x) + g(x)', eq: 'f′(x) + g′(x)',
+        tex: [t`f'(x) + g'(x)`] },
+      { label: 'Differentiate f(x) g(x)', eq: 'f′(x) g(x) + f(x) g′(x)',
+        tex: [t`f'(x)g(x) + f(x)g'(x)`] },
+      { label: 'Differentiate f(g(x))', eq: 'f′(g(x)) g′(x)',
+        tex: [t`f'(g(x))\,g'(x)`] },
+      { label: 'Differentiate aˣ', eq: 'aˣ ln a',
+        tex: [t`a^x\ln a`] },
+      { label: 'Integrate cos kx', eq: '(1/k) sin kx + c',
+        tex: [t`\frac1k\sin kx + c`] },
+      { label: 'Integrate sin kx', eq: '−(1/k) cos kx + c',
+        tex: [t`-\frac1k\cos kx + c`] },
+      { label: 'Integrate eᵏˣ', eq: '(1/k) eᵏˣ + c',
+        tex: [t`\frac1ke^{kx} + c`] },
+      { label: 'Integrate 1/x', eq: 'ln |x| + c, x ≠ 0',
+        tex: [t`\ln|x| + c,\ x\neq0`] },
+      { label: 'Integrate f′(x) + g′(x)', eq: 'f(x) + g(x) + c',
+        tex: [t`f(x) + g(x) + c`] },
+      { label: 'Integrate f′(g(x)) g′(x)', eq: 'f(g(x)) + c',
+        tex: [t`f(g(x)) + c`] },
+      { label: 'Integrate aˣ', eq: 'aˣ/ln a + c',
+        tex: [t`\frac{a^x}{\ln a} + c`] },
+    ], also: 'P1 and P2',
     sections: [
       { title: 'Logarithms and exponentials', items: [{ label: 'aˣ', ltex: t`a^x`, eq: 'e^(x ln a) = aˣ', tex: [t`e^{x\ln a} = a^x`] }] },
       { title: 'Trigonometric identities', items: [
@@ -95,7 +161,11 @@ export const MATHS_UNITS: MathsUnit[] = [
     ],
   },
   {
-    badge: 'P4', code: 'WMA14', title: 'Pure Mathematics 4', also: 'P1, P2 and P3',
+    badge: 'P4', code: 'WMA14', title: 'Pure Mathematics 4', page: 5,
+    learn: [
+      { label: 'Scalar product', eq: '(x, y, z) • (a, b, c) = xa + yb + zc',
+        tex: [t`\begin{pmatrix}x\\y\\z\end{pmatrix}\bullet\begin{pmatrix}a\\b\\c\end{pmatrix} = xa + yb + zc`] },
+    ], also: 'P1, P2 and P3',
     sections: [
       { title: 'Binomial series', items: [
         { label: '(1 + x)ⁿ', ltex: t`(1+x)^n`, eq: '(1 + x)ⁿ = 1 + nx + n(n − 1)/(1×2) x² + … + n(n − 1)…(n − r + 1)/(1×2×…×r) xʳ + …   (|x| < 1, n ∈ ℝ)', tex: [BINOM_1PX] },
@@ -108,7 +178,13 @@ export const MATHS_UNITS: MathsUnit[] = [
     ],
   },
   {
-    badge: 'FP1', code: 'WFM01', title: 'Further Pure Mathematics 1', also: 'P1 and P2',
+    badge: 'FP1', code: 'WFM01', title: 'Further Pure Mathematics 1', page: 6,
+    learn: [
+      { label: 'Roots of ax² + bx + c = 0', eq: 'α + β = −b/a  ·  αβ = c/a',
+        tex: [t`\alpha+\beta = -\frac{b}{a}`, t`\alpha\beta = \frac{c}{a}`] },
+      { label: 'Sum of the first n integers', eq: 'Σᵣ₌₁ⁿ r = ½n(n + 1)',
+        tex: [t`\sum_{r=1}^{n}r = \tfrac12n(n+1)`] },
+    ], also: 'P1 and P2',
     sections: [
       { title: 'Summations', items: [
         { label: 'Σ r²', ltex: t`\sum r^2`, eq: 'Σᵣ₌₁ⁿ r² = ⅙n(n + 1)(2n + 1)', tex: [t`\sum_{r=1}^{n} r^2 = \tfrac16 n(n+1)(2n+1)`] },
@@ -130,7 +206,7 @@ export const MATHS_UNITS: MathsUnit[] = [
     ],
   },
   {
-    badge: 'FP2', code: 'WFM02', title: 'Further Pure Mathematics 2', also: 'FP1, and P1, P2, P3 and P4',
+    badge: 'FP2', code: 'WFM02', title: 'Further Pure Mathematics 2', page: 7, also: 'FP1, and P1, P2, P3 and P4',
     sections: [
       { title: 'Area of a sector', items: [{ label: 'Polar coordinates', eq: 'A = ½ ∫ r² dθ', tex: [t`A = \frac12\int r^2\,d\theta`] }] },
       { title: 'Complex numbers', items: [
@@ -151,7 +227,7 @@ export const MATHS_UNITS: MathsUnit[] = [
     ],
   },
   {
-    badge: 'FP3', code: 'WFM03', title: 'Further Pure Mathematics 3', also: 'FP1, and P1, P2, P3 and P4',
+    badge: 'FP3', code: 'WFM03', title: 'Further Pure Mathematics 3', page: 8, also: 'FP1, and P1, P2, P3 and P4',
     sections: [
       { title: 'Vectors', items: [
         { label: 'Resolved part of a in the direction of b', eq: 'a.b / |b|', tex: [t`\frac{\mathbf{a}\cdot\mathbf{b}}{|\mathbf{b}|}`] },
@@ -217,12 +293,26 @@ export const MATHS_UNITS: MathsUnit[] = [
     ],
   },
   {
-    badge: 'M1', code: 'WME01', title: 'Mechanics 1', also: 'P1 and P2',
+    badge: 'M1', code: 'WME01', title: 'Mechanics 1', page: 13,
+    learn: [
+      { label: 'Momentum', eq: 'mv',
+        tex: [t`mv`] },
+      { label: 'Impulse', eq: 'mv − mu',
+        tex: [t`mv - mu`] },
+      { label: 'Constant acceleration', eq: 'v = u + at  ·  s = ut + ½at²  ·  s = vt − ½at²  ·  v² = u² + 2as  ·  s = ½(u + v)t',
+        tex: [t`v = u + at`, t`s = ut + \tfrac12at^2`, t`s = vt - \tfrac12at^2`, t`v^2 = u^2 + 2as`, t`s = \tfrac12(u+v)t`] },
+    ], also: 'P1 and P2',
     note: 'There are no formulae given for M1 in addition to those candidates are expected to know.',
     sections: [],
   },
   {
-    badge: 'M2', code: 'WME02', title: 'Mechanics 2', also: 'P1, P2, P3 and P4',
+    badge: 'M2', code: 'WME02', title: 'Mechanics 2', page: 13,
+    learn: [
+      { label: 'Kinetic energy', eq: '½mv²',
+        tex: [t`\tfrac12mv^2`] },
+      { label: 'Potential energy', eq: 'mgh',
+        tex: [t`mgh`] },
+    ], also: 'P1, P2, P3 and P4',
     sections: [
       { title: 'Centres of mass (uniform bodies)', items: [
         { label: 'Triangular lamina', eq: '⅔ along median from vertex', tex: [t`\tfrac23 \text{ along median from vertex}`] },
@@ -232,7 +322,15 @@ export const MATHS_UNITS: MathsUnit[] = [
     ],
   },
   {
-    badge: 'M3', code: 'WME03', title: 'Mechanics 3', also: 'M2, and P1, P2, P3 and P4',
+    badge: 'M3', code: 'WME03', title: 'Mechanics 3', page: 13,
+    learn: [
+      { label: 'Tension in an elastic string', eq: 'λx/l',
+        tex: [t`\frac{\lambda x}{l}`] },
+      { label: 'Energy stored in an elastic string', eq: 'λx²/2l',
+        tex: [t`\frac{\lambda x^2}{2l}`] },
+      { label: 'Simple harmonic motion', eq: 'ẍ = −ω²x  ·  x = a cos ωt or x = a sin ωt  ·  v² = ω²(a² − x²)  ·  T = 2π/ω',
+        tex: [t`\ddot{x} = -\omega^2x`, t`x = a\cos\omega t\ \text{or}\ x = a\sin\omega t`, t`v^2 = \omega^2(a^2-x^2)`, t`T = \frac{2\pi}{\omega}`] },
+    ], also: 'M2, and P1, P2, P3 and P4',
     sections: [
       { title: 'Motion in a circle', items: [
         { label: 'Transverse velocity', eq: 'v = rθ̇', tex: [t`v = r\dot\theta`] },
@@ -249,7 +347,25 @@ export const MATHS_UNITS: MathsUnit[] = [
     ],
   },
   {
-    badge: 'S1', code: 'WST01', title: 'Statistics 1', also: 'P1 and P2',
+    badge: 'S1', code: 'WST01', title: 'Statistics 1', page: 14,
+    learn: [
+      { label: 'Mean', eq: 'x̄ = Σx/n or Σfx/Σf',
+        tex: [t`\bar{x} = \frac{\sum x}{n}\ \text{or}\ \frac{\sum fx}{\sum f}`] },
+      { label: 'Standard deviation', eq: '√(variance)',
+        tex: [t`\sqrt{\text{variance}}`] },
+      { label: 'Interquartile range', eq: 'IQR = Q₃ − Q₁',
+        tex: [t`\text{IQR} = Q_3 - Q_1`] },
+      { label: 'Complement', eq: 'P(A′) = 1 − P(A)',
+        tex: [t`P(A') = 1 - P(A)`] },
+      { label: 'Independent events A and B', eq: 'P(B | A) = P(B), P(A | B) = P(A)  ·  P(A ∩ B) = P(A) P(B)',
+        tex: [t`P(B\mid A) = P(B),\ P(A\mid B) = P(A)`, t`P(A\cap B) = P(A)\,P(B)`] },
+      { label: 'Linear functions', eq: 'E(aX + b) = aE(X) + b  ·  Var(aX + b) = a² Var(X)',
+        tex: [t`E(aX+b) = aE(X) + b`, t`\operatorname{Var}(aX+b) = a^2\operatorname{Var}(X)`] },
+      { label: 'Cumulative distribution function (discrete)', eq: 'F(x₀) = P(X ≤ x₀) = Σ p(x) for x ≤ x₀',
+        tex: [t`F(x_0) = P(X\leq x_0) = \sum_{x\leq x_0}p(x)`] },
+      { label: 'Standardised normal', eq: 'Z = (X − μ)/σ where X ∼ N(μ, σ²)',
+        tex: [t`Z = \frac{X-\mu}{\sigma}\ \text{where}\ X\sim N(\mu,\sigma^2)`] },
+    ], also: 'P1 and P2',
     sections: [
       { title: 'Probability', items: [
         { label: 'Addition', eq: 'P(A ∪ B) = P(A) + P(B) − P(A ∩ B)', tex: [t`P(A\cup B) = P(A) + P(B) - P(A\cap B)`] },
@@ -269,15 +385,19 @@ export const MATHS_UNITS: MathsUnit[] = [
         { label: 'Sₓₓ', ltex: t`S_{xx}`, eq: 'Sₓₓ = Σ(xᵢ − x̄)² = Σ xᵢ² − (Σ xᵢ)²/n', tex: [t`S_{xx} = \sum(x_i-\bar x)^2 = \sum x_i^2 - \frac{\left(\sum x_i\right)^2}{n}`] },
         { label: 'Sᵧᵧ', ltex: t`S_{yy}`, eq: 'Sᵧᵧ = Σ(yᵢ − ȳ)² = Σ yᵢ² − (Σ yᵢ)²/n', tex: [t`S_{yy} = \sum(y_i-\bar y)^2 = \sum y_i^2 - \frac{\left(\sum y_i\right)^2}{n}`] },
         { label: 'Sₓᵧ', ltex: t`S_{xy}`, eq: 'Sₓᵧ = Σ(xᵢ − x̄)(yᵢ − ȳ) = Σ xᵢyᵢ − (Σ xᵢ)(Σ yᵢ)/n', tex: [t`S_{xy} = \sum(x_i-\bar x)(y_i-\bar y) = \sum x_iy_i - \frac{\left(\sum x_i\right)\left(\sum y_i\right)}{n}`] },
-        { label: 'Product moment correlation coefficient', eq: 'r = Sₓᵧ / √(Sₓₓ Sᵧᵧ) = Σ(xᵢ − x̄)(yᵢ − ȳ) / √{Σ(xᵢ − x̄)² Σ(yᵢ − ȳ)²}',
-          tex: [t`r = \frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}} = \frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sqrt{\left\{\sum(x_i-\bar x)^2\right\}\left\{\sum(y_i-\bar y)^2\right\}}}`] },
+        { label: 'Product moment correlation coefficient', eq: 'r = Sₓᵧ / √(Sₓₓ Sᵧᵧ) = Σ(xᵢ − x̄)(yᵢ − ȳ) / √{Σ(xᵢ − x̄)² Σ(yᵢ − ȳ)²} = (Σ xᵢyᵢ − (Σ xᵢ)(Σ yᵢ)/n) / √{(Σ xᵢ² − (Σ xᵢ)²/n)(Σ yᵢ² − (Σ yᵢ)²/n)}',
+          tex: [t`r = \frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}} = \frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sqrt{\left\{\sum(x_i-\bar x)^2\right\}\left\{\sum(y_i-\bar y)^2\right\}}}`, t`= \frac{\sum x_iy_i - \frac{(\sum x_i)(\sum y_i)}{n}}{\sqrt{\left(\sum x_i^2 - \frac{(\sum x_i)^2}{n}\right)\left(\sum y_i^2 - \frac{(\sum y_i)^2}{n}\right)}}`] },
         { label: 'Regression coefficient of y on x', eq: 'b = Sₓᵧ / Sₓₓ = Σ(xᵢ − x̄)(yᵢ − ȳ) / Σ(xᵢ − x̄)²', tex: [t`b = \frac{S_{xy}}{S_{xx}} = \frac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2}`] },
         { label: 'Least squares regression line of y on x', eq: 'y = a + bx,  where a = ȳ − bx̄', tex: [t`y = a + bx,`, t`\text{where } a = \bar y - b\bar x`] },
       ] },
     ],
   },
   {
-    badge: 'S2', code: 'WST02', title: 'Statistics 2', also: 'S1, and P1, P2, P3 and P4',
+    badge: 'S2', code: 'WST02', title: 'Statistics 2', page: 18,
+    learn: [
+      { label: 'Continuous random variable, p.d.f. f(x)', eq: 'P(a < X ≤ b) = ∫ₐᵇ f(x) dx  ·  f(x) = dF(x)/dx',
+        tex: [t`P(a<X\leq b) = \int_a^b f(x)\,dx`, t`f(x) = \frac{dF(x)}{dx}`] },
+    ], also: 'S1, and P1, P2, P3 and P4',
     sections: [
       { title: 'Discrete distributions', items: [
         { label: 'Binomial B(n, p)', eq: 'P(X = x) = (n x) pˣ(1 − p)ⁿ⁻ˣ  ·  mean np  ·  variance np(1 − p)', tex: [t`P(X = x) = \binom{n}{x}p^x(1-p)^{n-x}`, t`\text{mean } np`, t`\text{variance } np(1-p)`] },
@@ -293,7 +413,11 @@ export const MATHS_UNITS: MathsUnit[] = [
     ],
   },
   {
-    badge: 'S3', code: 'WST03', title: 'Statistics 3', also: 'S1 and S2, and P1, P2, P3 and P4',
+    badge: 'S3', code: 'WST03', title: 'Statistics 3', page: 25,
+    learn: [
+      { label: 'X ∼ N(μₓ, σₓ²) and Y ∼ N(μᵧ, σᵧ²), independent', eq: 'aX ± bY ∼ N(aμₓ ± bμᵧ, a²σₓ² + b²σᵧ²)',
+        tex: [t`aX\pm bY\sim N(a\mu_x\pm b\mu_y,\ a^2\sigma_x^2+b^2\sigma_y^2)`] },
+    ], also: 'S1 and S2, and P1, P2, P3 and P4',
     sections: [
       { title: 'Expectation algebra (X, Y independent)', items: [
         { label: 'E(XY)', ltex: t`E(XY)`, eq: 'E(XY) = E(X) E(Y)', tex: [t`E(XY) = E(X)\,E(Y)`] },
@@ -314,7 +438,7 @@ export const MATHS_UNITS: MathsUnit[] = [
     ],
   },
   {
-    badge: 'D1', code: 'WDM11', title: 'Decision Mathematics 1',
+    badge: 'D1', code: 'WDM11', title: 'Decision Mathematics 1', page: 1,
     note: 'No formulae are required for D1.',
     sections: [],
   },
@@ -391,3 +515,27 @@ export const CORR: { n: number; pmcc: string[]; spearman: string[] }[] = [
   { n: 90, pmcc: ['0.1364', '0.1745', '0.2072', '0.2449', '0.2702'], spearman: ['0.1745', '0.2074', '0.2453'] },
   { n: 100, pmcc: ['0.1292', '0.1654', '0.1966', '0.2324', '0.2565'], spearman: ['0.1654', '0.1967', '0.2327'] },
 ];
+
+/** Random numbers, page 28: 20 rows of 20 two-digit numbers, taken from the PDF's own text. */
+export const RANDOM: string[][] = [
+  '8613841007303905979688073726048913481920',
+  '6078481299470946913317210394790008504016',
+  '7848063782260106646594411726746661932497',
+  '8056907966941840977993204151250420717604',
+  '9909392566317056301552178755311110689823',
+  '5632327291659736566112799517571653589636',
+  '6602499397449915568680571178402358408614',
+  '3177539405935614712360460533237293108123',
+  '9879724314765477662984098856758641670442',
+  '5097921510015701873373177018402124206662',
+  '9051945012488895093409302227255640760159',
+  '3199522413432788113941650084130631797497',
+  '2296233446126711480699241483783765733947',
+  '0684554127067459142920144575311605412296',
+  '0864893025257135333104561267037407164932',
+  '8687624315117649791378809389095707144074',
+  '9444971377043502127660919340810685857284',
+  '6325551466479990029083431601196911788716',
+  '1122839815211857534291912652891386004761',
+  '0170108394711367111236545332904379019515',
+].map((r) => r.match(/../g)!);

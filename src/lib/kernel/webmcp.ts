@@ -54,7 +54,7 @@ const OFFERS: Record<string, Offer> = {
   },
   open_formula_booklet: {
     title: 'Open the formula booklet',
-    description: 'Open the formula and data booklet over the page: the Physics, Chemistry and Biology one, or the Maths formula book with its statistical tables.',
+    description: 'Open the formula and data booklet over the page: the Physics list, the Chemistry Data Booklet, the Periodic Table, or the Maths formula book with its statistical tables.',
   },
 };
 

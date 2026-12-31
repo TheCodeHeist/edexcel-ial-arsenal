@@ -7,7 +7,7 @@
    To add something it can do, add an entry: a place (places.ts), a setting (settings.ts), an action for the open page
    (page.ts) or a command that takes details (commands.ts). */
 import { PAPER_SUBJECTS } from '../../data/paperSubjects';
-import { CONSTANTS, PHYS_EQNS, CHEM_DATA, ELEMENTS } from '../../data/databooklet';
+import { CONSTANTS, PHYS_EQNS, PHYS_EXTRA, CHEM_CONSTANTS, CHEM_IR, CHEM_ELECTRODE, CHEM_INDICATORS, CHEM_LEARN, ELEMENTS, type BookGroup } from '../../data/databooklet';
 import { TOOLS } from '../../data/tools';
 import { indexItems, rank, type CmdAction, type CmdItem, type SearchIndex } from '../searchIndex';
 import { HELP, clearChats, dockKernel, kernel, newChat, openKernel, selectChat } from '../kernel/store.svelte';
@@ -55,20 +55,30 @@ export const clearRecent = () => store.set(RECENT, []);
 
 /* ---------- entries made from the site's other parts ---------- */
 
-const BOOKLET = (): CmdAction[] => [{ title: 'Open the data booklet', run: () => { dispatchEvent(new CustomEvent('arsenal-booklet')); } }];
+const BOOKLET = (): CmdAction[] => [{ title: 'Open the data booklet', run: () => { dispatchEvent(new CustomEvent('arsenal-booklet', { detail: 'open' })); } }];
 const fact = (id: string, big: string, sub: string, keywords: string, copied = big): CmdItem =>
   ({ id: `fact-${id}`, title: big, big, sub, tag: 'Booklet', keywords, boost: 0.2, keep: true, run: () => copy(copied), more: BOOKLET });
 /* Searched by the thing's name; what's shown large is its value. */
+const facts = (id: string, groups: BookGroup[], about: string, keywords: string) =>
+  groups.flatMap((g) => g.rows.map((x, i) => fact(`${id}-${g.title ?? ''}-${i}`, x.eq, `${x.label} · ${[g.title, about].filter(Boolean).join(' · ')}`, `${x.label} ${g.title ?? ''} ${keywords}`)));
 const FACTS: CmdItem[] = [
-  ...CONSTANTS.map((c) => fact(`c-${c.name}`, `${c.sym} = ${c.val} ${c.unit}`, c.name, `${c.name} ${c.sym} constant value data booklet`, `${c.val} ${c.unit}`)),
-  ...PHYS_EQNS.flatMap((g) => g.items.map((x) => fact(`p-${g.unit}-${x.label}`, x.eq, `${x.label} · ${g.unit} ${g.title}`, `${x.label} equation formula formulae physics ${g.unit}`))),
-  ...CHEM_DATA.map((x) => fact(`d-${x.group}-${x.key}`, x.val, `${x.key} · ${x.group}${x.note ? ` · ${x.note}` : ''}`, `${x.key} ${x.group} ${x.note ?? ''} chemistry data`)),
-  ...ELEMENTS.map((e) => fact(`e-${e.sym}`, `${e.name}, ${e.sym}: Ar ${e.ar}`, `Proton number ${e.z} · periodic table`, `${e.name} ${e.sym} element atomic mass number periodic table ar`, e.ar)),
+  ...CONSTANTS.map((c) => fact(`c-${CHEM_CONSTANTS.includes(c) ? 'chem-' : ''}${c.name}`, `${c.sym} = ${c.val} ${c.unit}`, c.name, `${c.name} ${c.sym} constant value data booklet`, `${c.val} ${c.unit}`)),
+  ...PHYS_EQNS.flatMap((u) => facts(`p-${u.unit}`, u.groups, `Physics Unit ${u.unit}`, `equation formula formulae physics ${u.code}`)),
+  ...facts('px', PHYS_EXTRA, 'Physics, not printed in the exam', 'equation formula formulae physics'),
+  ...facts('ir', CHEM_IR, 'cm⁻¹', 'ir infrared peak wavenumber spectroscopy chemistry data'),
+  ...facts('e0', [{ rows: CHEM_ELECTRODE.map((x) => ({ ...x, eq: `${x.eq} V` })) }], 'standard electrode potential', 'electrode potential e° chemistry data'),
+  ...CHEM_INDICATORS.map((x) => fact(`ind-${x.name}`, `${x.name}: pH ${x.range}`, `${x.acid} in acid, ${x.alkaline} in alkali${x.pk ? ` · pKin ${x.pk}` : ''}`, `${x.name} indicator ph range colour chemistry data`)),
+  ...facts('cl', CHEM_LEARN, 'Chemistry, not given in the exam', 'equation formula chemistry data'),
+  ...ELEMENTS.map((e) => fact(`e-${e.sym}`, `${e.name}, ${e.sym}: Ar ${e.ar}`, `Proton number ${e.z} · periodic table${e.en ? ` · electronegativity ${e.en}` : ''}`, `${e.name} ${e.sym} element atomic mass number periodic table ar`, e.ar)),
 ];
 
 const ACTIONS: CmdItem[] = [
   { id: 'act-booklet', title: 'Open Formula & Data Booklet', sub: 'Constants, equations, IR peaks and the periodic table (Alt+B)', tag: 'Action', keywords: 'formula data booklet constants periodic table equations', boost: 1,
-    run: () => { dispatchEvent(new CustomEvent('arsenal-booklet')); } },
+    run: () => { dispatchEvent(new CustomEvent('arsenal-booklet', { detail: 'open' })); } },
+  { id: 'act-periodic', title: 'Open the Periodic Table', sub: 'All 111 elements, laid out as in the exam', tag: 'Action', keywords: 'periodic table elements atomic mass proton number chemistry', boost: 1,
+    run: () => { dispatchEvent(new CustomEvent('arsenal-booklet', { detail: 'pt' })); } },
+  { id: 'act-chem-booklet', title: 'Open the Chemistry Data Booklet', sub: 'Infrared, NMR, electronegativities, indicators and electrode potentials', tag: 'Action', keywords: 'chemistry data booklet infrared ir nmr electronegativity indicators electrode potentials',
+    run: () => { dispatchEvent(new CustomEvent('arsenal-booklet', { detail: 'chem' })); } },
   { id: 'act-maths-booklet', title: 'Open Maths Formulae & Statistical Tables', sub: 'P1–P4, FP1–FP3, M1–M3, S1–S3, and the normal, binomial, Poisson and χ² tables', tag: 'Action',
     keywords: 'maths formula book formulae statistical tables normal binomial poisson chi squared critical values pure further mechanics statistics', run: () => { dispatchEvent(new CustomEvent('arsenal-booklet', { detail: 'maths' })); } },
   { id: 'act-progress', title: 'Open Revision Progress & Backup', sub: `Your scores in all ${TOOLS.length} labs, and a copy to save or load`, tag: 'Action', keywords: 'progress scores stats mastery export import backup save load',
