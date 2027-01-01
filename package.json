@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/ui-check.mjs && astro check && svelte-check --threshold warning && astro build && node scripts/a11y-check.mjs && node scripts/address-check.mjs && astro build --config astro.builder.config.mjs",
+    "build": "node scripts/ui-check.mjs && node scripts/test-exam-dates.mjs && astro check && svelte-check --threshold warning && astro build && node scripts/a11y-check.mjs && node scripts/address-check.mjs && astro build --config astro.builder.config.mjs",
     "a11y": "node scripts/a11y-check.mjs",
     "preview": "astro preview",
     "dev:builder": "astro dev --config astro.builder.config.mjs --port 4400",

@@ -28,6 +28,7 @@ export const ICONS = {
   play: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-2 6.5v7l6-3.5Z',
   quiz: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM9.1 9a3 3 0 0 1 5.8 1c0 2-2.9 2.6-2.9 4M12 17.5h.01',
   pencil: 'M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z',
+  calendar: 'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM8 3v4M16 3v4M3 10h18',
   // a whole past paper
   paper: 'M6 3h9l4 4v14H6ZM14 3v5h5M9 12h7M9 16h7',
 } as const;

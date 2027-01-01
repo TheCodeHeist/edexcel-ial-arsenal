@@ -62,6 +62,23 @@ the MCQ explanations for the new papers (see below; the owner made them part of 
 existing paper had them). Maths 'A' papers need their Answer Book regions added to
 `registry/maths/answer-book.json` by hand.
 
+### New exam dates
+
+The home page's exam tracker reads `src/data/examDates.ts`, and nothing else needs touching. Look at
+[Pearson's timetables](https://qualifications.pearson.com/en/support/support-topics/exams/exam-timetables.html) about
+three times a year, after each session.
+
+1. Use a **Final** timetable only, never a provisional one.
+2. Copy a session's block in the file, change the year, links and dates, and keep one line per paper, in date order, only
+   for units the site covers. The comment at the top of the file explains each part.
+3. Compare every line with the PDF, then set `checked` to today. The build stops on a wrong weekday, an unknown paper code or a
+   paper listed twice, but it can't tell a wrong date that happens to have the right weekday.
+4. Add `results` once Pearson lists it under
+   [key dates for results](https://qualifications.pearson.com/en/support/support-topics/results-certification/key-dates-for-results.html).
+
+`node scripts/test-exam-dates.mjs` checks the countdown itself. It names a few 2027 dates, so update it if those change.
+An old session can be deleted once its results are out.
+
 ### After a segmenter change
 
 Run `survey.py` (or `maths/survey.py`) per unit and `recut.py` to see every question that moves, and look at each

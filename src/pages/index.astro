@@ -1,17 +1,23 @@
 ---
 import SectionHeader from '../components/blocks/section-header/SectionHeader.astro';
 /* The home page (flat shell, Shell.astro). Order, top to bottom: the masthead (in the shell),
-   the hero, the subjects, then every tool with search and a subject filter.
+   the hero, the student's exams (or an invitation to pick them), the subjects, then every tool with search and a subject filter.
    Each fact appears once: the subject cards are the only subject list and carry the counts, search lives in the
    bar (the tool box only filters the grid), and the bar itself stays empty here until the wordmark scrolls away. */
 import Button from '../components/ui/button/Button.astro';
 import Shell from '../layouts/Shell.astro';
+import ExamTracker from '../components/exams/ExamTracker.svelte';
 import ToolFinder from '../components/ToolFinder.svelte';
 import NowChip from '../components/ui/NowChip.svelte';
 import type { SubjectId } from '../data/subjects';
 import { NEXT_SUBJECTS } from '../data/paperSubjects';
 import { TOOLS, toolsFor } from '../data/tools';
+import { examDateProblems } from '../lib/exams';
 import { papersFor } from '../lib/papers/registry';
+
+// a wrong exam date is worse than no build: stop here and say which line of src/data/examDates.ts to fix
+const problems = examDateProblems();
+if (problems.length) throw new Error(`src/data/examDates.ts needs fixing:\n  ${problems.join('\n  ')}`);
 
 const papers = Object.fromEntries(NEXT_SUBJECTS.map((s) => [s.id, papersFor(s.id).length]));
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
@@ -33,6 +39,8 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
       <Button size="lg" href="#all-tools">See every tool</Button>
     </div>
   </section>
+
+  <ExamTracker client:load />
 
   <section class="sec" aria-labelledby="subjects-h">
     <SectionHeader id="subjects-h" title="Subjects">Every unit, from the 2018 specifications.</SectionHeader>
