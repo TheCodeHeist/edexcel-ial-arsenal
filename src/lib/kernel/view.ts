@@ -39,6 +39,11 @@ export function onScreen(): OnScreen | null {
   return parseRef(ref);
 }
 
+/** Whether the formula booklet is showing. Its pop-up leaves an empty .db-modal box in every page while it's closed (the
+    Dialog keeps its <dialog>, and only fills it when it opens), so finding the box isn't enough: the dialog has to be
+    open. Docked beside the page it isn't a dialog, and .db-tucked means it has been hidden. */
+export const bookletOpen = (root: ParentNode = document) => !!root.querySelector('dialog[open] .db-modal, .db-dock:not(.db-tucked)');
+
 /* Words in view, top to bottom, with pictures by their descriptions. Kernel's own window is left out. */
 const SKIP = '#kernel-panel, .kx-fab, script, style, noscript, select, [aria-hidden="true"], [inert], .sr-only';
 export function wordsInView(max: number): string {
@@ -91,6 +96,6 @@ export async function pageView(words = 1200): Promise<string> {
     const t = wordsInView(words);
     if (t) lines.push(`Words in view: ${t}`);
   }
-  if (document.querySelector('.db-modal:not(.db-tucked)')) lines.push('The formula and data booklet is open too.');
+  if (bookletOpen()) lines.push('The formula and data booklet is open too.');
   return lines.join('\n');
 }
