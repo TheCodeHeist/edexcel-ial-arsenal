@@ -24,7 +24,7 @@
   const surface = getSurface().surface;
   const wide = surface === 'desktop';
   const releases = forDevice(all, surface);
-  let chosen = $state(releases[0]);
+  let chosen = $state.raw(releases[0]);   // raw, so it stays the same object as the one in the list
   let panel = $state<HTMLElement>();
 
   const TONE: Record<Kind, 'accent' | 'good' | 'neutral'> = { New: 'accent', Better: 'good', Fixed: 'neutral' };
@@ -94,7 +94,8 @@
 </Dialog.Root>
 
 <style>
-  .wn-cols{display:grid;grid-template-columns:190px minmax(0,1fr);flex:1;min-height:0}
+  /* one height for every version, so the window doesn't jump when another is chosen */
+  .wn-cols{display:grid;grid-template-columns:190px minmax(0,1fr);height:min(510px,70dvh);min-height:0}
   .wn-rail{display:flex;flex-direction:column;gap:2px;padding:12px 10px;border-right:1px solid var(--line);overflow-y:auto}
   .wn-rail button{display:flex;flex-direction:column;gap:2px;padding:9px 12px;border:0;border-radius:var(--r-md);background:none;color:var(--muted);
     font:inherit;font-size:12.5px;text-align:left;cursor:pointer}
@@ -103,15 +104,15 @@
   .wn-rail button[aria-current]{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--ink)}
   .wn-rail button[aria-current] b{color:color-mix(in srgb,var(--accent) 80%,var(--ink))}
   .wn-rail button:focus-visible,.wn-panel:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-  .wn-panel{min-height:min(440px,60dvh);overflow-y:auto;overscroll-behavior:contain}
+  .wn-panel{overflow-y:auto;overscroll-behavior:contain}
   :global(.ui-dialog-body.wn-body){padding:0 0 20px}
 
   /* drafting paper: a fine grid, a stronger line every fifth, and a centre line under the number */
   .wn-hero{display:flex;align-items:center;gap:18px;padding:20px 22px;border-bottom:1px solid var(--line);background:
-    linear-gradient(color-mix(in srgb,var(--line) 75%,transparent) 1px,transparent 1px) -1px -1px/80px 80px,
-    linear-gradient(90deg,color-mix(in srgb,var(--line) 75%,transparent) 1px,transparent 1px) -1px -1px/80px 80px,
-    linear-gradient(color-mix(in srgb,var(--line) 35%,transparent) 1px,transparent 1px) -1px -1px/16px 16px,
-    linear-gradient(90deg,color-mix(in srgb,var(--line) 35%,transparent) 1px,transparent 1px) -1px -1px/16px 16px,
+    linear-gradient(color-mix(in srgb,var(--line) 60%,transparent) 1px,transparent 1px) -1px -1px/80px 80px,
+    linear-gradient(90deg,color-mix(in srgb,var(--line) 60%,transparent) 1px,transparent 1px) -1px -1px/80px 80px,
+    linear-gradient(color-mix(in srgb,var(--line) 28%,transparent) 1px,transparent 1px) -1px -1px/16px 16px,
+    linear-gradient(90deg,color-mix(in srgb,var(--line) 28%,transparent) 1px,transparent 1px) -1px -1px/16px 16px,
     var(--bg)}
   .wn-num{position:relative;margin:0;padding:0 14px;font:700 58px/1 var(--f-display);letter-spacing:-.02em;color:var(--accent)}
   /* measured like a drawing: a line between two ticks, as wide as the number */
