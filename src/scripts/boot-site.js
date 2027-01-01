@@ -5,6 +5,8 @@
   var pal = g('palette', null); if (!pal) pal = matchMedia('(prefers-contrast: more)').matches ? 'hc' : 'catppuccin';
   r.setAttribute('data-palette', pal); r.setAttribute('data-mode', m);
   if (g('contrib-banner', true) === false) r.setAttribute('data-contrib-banner', 'off');
+  // a student who follows exams: the home page keeps room for their card instead of flashing the invitation (ExamTracker.svelte)
+  var ex = g('exams', null); if (ex && ex.picked && ex.picked.length) r.setAttribute('data-exams', '');
   // the one surface rule (src/scripts/surface-rule.js), pasted in front of this script by src/lib/bootScript.ts
   var sr = arsenalSurface(g('surface', 'auto')), sf = sr.surface, dm = sr.desktopModeBypass, w = window.innerWidth;
   /* Kernel or the booklet was open beside the last page: make room now, so the page doesn't jump when it loads
