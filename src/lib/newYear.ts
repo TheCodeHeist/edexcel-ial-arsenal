@@ -3,7 +3,8 @@
    pages. Never a lab, a paper or a mock. It waits until the page has settled, and if a window is already open, or the
    student has started typing, it leaves it for the next page. The window and its drawing are only downloaded when it's
    about to open.
-   After 7 January this does nothing and can be deleted, with src/components/news/NewYear.svelte and its drawings. */
+   After 7 January this does nothing and can be deleted, with src/components/news/NewYear.svelte, its
+   Fireworks.svelte and its drawings. */
 import { isPhone } from './surface';
 import { store } from './util';
 

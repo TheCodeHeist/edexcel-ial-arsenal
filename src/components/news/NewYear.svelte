@@ -5,6 +5,7 @@
      follows every palette, and light or dark, like the rest of the page. It comes from our own files only. */
   import * as Dialog from '../ui/dialog';
   import { Button } from '../ui/button';
+  import Fireworks from './Fireworks.svelte';
 
   let { open = $bindable(true), picture, phone, onClosed }: {
     open?: boolean;
@@ -24,6 +25,7 @@
 
 <Dialog.Root bind:open>
   <Dialog.Content size="lg" align="center" fitInitialSnap {onClosed}>
+    {#snippet behind()}<Fireworks />{/snippet}
     <Dialog.Header title="Happy New Year!" closeLabel="Close the New Year message" />
     <Dialog.Body class="ny-body">
       <div class="ny-art">{@html picture}</div>
