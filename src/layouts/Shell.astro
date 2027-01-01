@@ -197,6 +197,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
     import { initWebMcp } from '../lib/webmcp';
     import { initSoftNav, onPage } from '../lib/softnav';
     import { initCropZoom } from '../lib/ui/cropZoom';
+    import { newYear } from '../lib/newYear';
     /* Once per tab: these hold for every page, including ones swapped in by the soft navigation (src/lib/softnav.ts). */
     initSurface();
     initSoftNav();
@@ -231,6 +232,7 @@ Astro.csp?.insertScriptHash(await scriptHash(SPECULATION_RULES));
       /* past papers and labs: remember the exact place (src/lib/resume.ts); a lab also names itself, for its score */
       const { resumeTitle, tool } = document.body.dataset;
       if (resumeTitle) trackResume({ title: resumeTitle, tool });
+      newYear(signal);
       /* the "help improve the site" ribbon: hidden for good on this device once closed */
       document.querySelector('.contrib-banner .cb-close')?.addEventListener('click', () => {
         const el = document.querySelector<HTMLElement>('.contrib-banner')!;
