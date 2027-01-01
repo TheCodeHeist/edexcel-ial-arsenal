@@ -16,7 +16,7 @@
 
   let {
     label, size = 'md', align = 'top', kind = 'dialog', snapPoints, snap = $bindable(0), dismissible = true,
-    closeThreshold = 0.3, fitInitialSnap = false, sheetPreset, onEscape, onClosed, syncSheetScrim = false, class: cls = '', children, ...rest
+    closeThreshold = 0.3, fitInitialSnap = false, sheetPreset, onEscape, onClosed, syncSheetScrim = false, class: cls = '', behind, children, ...rest
   }: Omit<HTMLDialogAttributes, 'class' | 'children' | 'open'> & {
     /** what a screen reader announces, when the dialog has no <Dialog.Title> */
     label?: string;
@@ -46,6 +46,8 @@
     /** Keep the scrim in step with this sheet's movement instead of its independent CSS fade. */
     syncSheetScrim?: boolean;
     class?: string;
+    /** Decoration over the dimmed page and behind the window. It can't be clicked and isn't read out. */
+    behind?: Snippet;
     children: Snippet;
   } = $props();
 
@@ -210,6 +212,7 @@
   onclose={() => { if (el?.open || releasedEarly) return; ctx.open = false; if (shown) finish(); }}
   onpointerdown={(e) => { downOnBackdrop = e.target === el; }}
   onclick={(e) => { if (downOnBackdrop && e.target === el && dismissible) ctx.open = false; downOnBackdrop = false; }}>
+  {#if behind && shown}<div class="ui-dialog-behind" aria-hidden="true">{@render behind()}</div>{/if}
   <div bind:this={box} class="ui-dialog-box {cls}" tabindex="-1" data-snaps>
     <Notch engine={() => engine} steps={multi} />
     {#if shown}{@render children()}{/if}
