@@ -3,7 +3,8 @@
    still to load may be gone from the server.
    A tab notes the live version (/version.json) when it opens and looks again when it's come back to, at most every few
    minutes. It never refreshes by itself, and says nothing while a mock is being sat. */
-export interface Version { id: string; at: string }
+/** `release` is the newest version in What's New (lib/whatsNew). */
+export interface Version { id: string; at: string; release?: string }
 
 const EVERY = 10 * 60_000;
 const KEY = 'arsenal-version';   // this tab's version, for when the browser unloads a tab and brings back the old page
@@ -28,6 +29,8 @@ export async function checkVersion(): Promise<{ state: 'new' | 'same' | 'offline
   if (!mine) note(v);
   return { state: v.id === mine!.id ? 'same' : 'new', version: v };
 }
+/** The version this tab is running: asked once, then remembered. Null when it can't be found out. */
+export const runningVersion = async () => mine ?? (await checkVersion()).version;
 function note(v: Version) { mine = v; try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch { /* storage blocked */ } }
 
 /** Loads the page again. `all`: after throwing away the copies of pages and files this browser kept for offline use, for

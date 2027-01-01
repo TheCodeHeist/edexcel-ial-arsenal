@@ -19,6 +19,7 @@
   import * as Popover from './popover';
   import KeyboardHelp from './KeyboardHelp.svelte';
   import { Switch } from './switch';
+  import { Badge } from './badge';
 
   let { navigationDock = false }: { navigationDock?: boolean } = $props();
   let editNavigationQueued = false;
@@ -32,6 +33,8 @@
   let open = $state(false);
   let upd = $state<'' | 'busy' | 'new' | 'same' | 'offline'>('');
   let updDate = $state('');
+  /** a version in What's New this browser hasn't seen (lib/whatsNew): looked at each time Settings opens */
+  const news = $derived(open && document.documentElement.hasAttribute('data-news'));
   async function checkUpdate() {
     upd = 'busy';
     const { state, version } = await checkVersion();
@@ -355,6 +358,7 @@
         {:else}
           <Button size="sm" disabled={upd === 'busy'} onclick={checkUpdate}>{upd === 'busy' ? 'Checking…' : 'Check for updates'}</Button>
         {/if}
+        <Button size="sm" aria-haspopup="dialog" onclick={() => { open = false; window.dispatchEvent(new CustomEvent('arsenal-whats-new')); }}>What’s new{#if news}<Badge tone="accent">New</Badge>{/if}</Button>
         <Button size="sm" title="Throws away this browser's copies of pages and files and loads them again" onclick={() => refresh(true)}>Reload everything</Button>
       </div>
       <p class="pp-hint" role="status">{upd === 'new' ? `A newer version is ready, from ${updDate}.` : upd === 'same' ? `You have the newest version, from ${updDate}.` : upd === 'offline' ? 'Couldn’t check. Are you online?' : 'If something looks wrong, reload everything. Your saved answers, chats and scores stay.'}</p>

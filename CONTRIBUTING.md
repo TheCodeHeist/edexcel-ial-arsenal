@@ -176,6 +176,8 @@ past-paper pipeline has its own [README](pipeline/README.md).
 
 A few house rules:
 
+- If students will notice your change, add a line to [`src/data/whats-new.md`](src/data/whats-new.md), which the site's
+  What's New window shows. The top of the file says how.
 - Use the shared components in `src/components/ui/` and the design tokens (`var(--accent)` and friends), not new
   one-off styles or hard-coded colours. Every reusable piece of UI is its own component, named after shadcn/ui's
   list: [docs/components.md](docs/components.md) explains how, and the build checks that no new copies appear.

@@ -43,6 +43,8 @@
     if (a11y.colorBlind === true) r.setAttribute('data-colorblind', 'on');
     if (a11y.readAsText === true) r.setAttribute('data-read-text', 'on');
   }
+  /* has this browser used the site before this visit? Asked before anything on the page saves something (lib/whatsNew) */
+  try { if (!sessionStorage.getItem('arsenal-visit')) { sessionStorage.setItem('arsenal-visit', '1'); for (var i = 0; i < localStorage.length; i++) if (localStorage.key(i).indexOf('arsenal-') === 0) { sessionStorage.setItem('arsenal-returning', '1'); break; } } } catch (e) {}
   /* the big rise-in plays on the first page of a visit only */
   try { if (!osRm && !(pf && pf.reducedMotion) && !sessionStorage.getItem('arsenal-booted')) { r.classList.add('booting'); sessionStorage.setItem('arsenal-booted', '1'); setTimeout(function () { r.classList.remove('booting'); }, 1600); } } catch (e) {}
 })();

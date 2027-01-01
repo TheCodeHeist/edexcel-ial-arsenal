@@ -9,6 +9,7 @@
 - [ ] Screenshots for UI changes: light and dark, plus phone if the layout changed
 - [ ] No hand edits to `registry/<subject>/papers/*.json`, no PDFs, crops or secrets
 - [ ] Anything students revise from (keys, answers, spec points, explanations) comes from Pearson's papers or was checked by a person
+- [ ] If students will notice it: added a line to `src/data/whats-new.md` (plain words; the top of the file says how)
 - [ ] Updated `docs/STATUS.md` / `docs/decisions.md` if this changes where things stand
 
 ```

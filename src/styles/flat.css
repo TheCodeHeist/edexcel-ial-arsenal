@@ -684,8 +684,9 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
 .flat .foot-by{margin:4px 0 0;color:var(--muted)}
 .flat .foot-by a{color:var(--accent);font-weight:500}
 .flat .foot nav{gap:22px}
-.flat .foot nav a{color:var(--ink);font-weight:500}
-.flat .foot nav a:hover{color:var(--accent)}
+.flat .foot nav :is(a,button){color:var(--ink);font-weight:500}
+.flat .foot nav button{padding:0;border:0;background:none;font:inherit;font-weight:500;cursor:pointer}
+.flat .foot nav :is(a,button):hover{color:var(--accent)}
 .flat .foot-legal{margin:18px 0 0;font:500 11px/1.5 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 
 /* ---------- motion: calm, short, and all of it off under reduced motion (Eco, the setting, or the OS) ----------
@@ -953,7 +954,7 @@ body.flat{background:var(--frame);padding:0 var(--gap) var(--gap);line-height:1.
   .flat .topics .chip,.flat .res-by a,.flat .res-recall-add,.flat .if-more{padding-block:6px}
   .flat .contrib-banner .cb-link{padding-block:7px;margin-block:-7px}
   .flat .contrib-banner .cb-close{width:32px;height:32px;margin-block:-4px}
-  .flat .foot nav a,.flat .foot-by a{display:inline-block;padding-block:7px}
+  .flat .foot nav :is(a,button),.flat .foot-by a{display:inline-block;padding-block:7px}
   .flat :is(.res-title,.res-prac-link,.res-gh-action,.tp-print,.u-papers){padding-block:5px}
   .flat .pq-credit a{padding-block:4px}
 }
