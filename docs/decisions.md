@@ -36,6 +36,12 @@ usually after the alternative was tried. Add a short entry when you make a new d
 - **The live version is in `/version.json` only, never in the pages** (`src/lib/update.ts`). Stamped into every page, it would make
   them all new on every deploy, and Vercel keeps a copy of each. A tab notes the version when it opens and offers a refresh when a
   newer one is live. It never refreshes by itself, and stays quiet during a mock.
+- **What's New has version numbers, and they are about news, not releases** (owner, 2027-01-01). Every merge goes live, so a
+  number per merge would mean nothing. `src/data/whats-new.md` gets a new version when there is something students will
+  notice; `package.json`'s version isn't used. The newest number travels in `/version.json`, never in the pages, for the reason above.
+- **A window that opens by itself keeps to `src/lib/greet.ts`** (owner, 2027-01-01): only on the home and subject pages, never
+  over another window or while someone types, and one a visit at most. What's New opens by itself for a new first or second
+  number (2.1 to 2.2) and only for students who have used the site before; a third number (2.1.1) is only marked New in Settings.
 - **The Solve switch is remembered for papers and for mocks apart** (`solve-on`, `solve-mock-on`): answering a mock on
   the page must not put answer boxes on every paper opened afterwards.
 - **The docked booklet stays open from page to page** in the same tab, at the same section and place. Each page has its

@@ -84,6 +84,7 @@ const ACTIONS: CmdItem[] = [
   { id: 'act-progress', title: 'Open Revision Progress & Backup', sub: `Your scores in all ${TOOLS.length} labs, and a copy to save or load`, tag: 'Action', keywords: 'progress scores stats mastery export import backup save load',
     run: () => { dispatchEvent(new CustomEvent('arsenal-progress')); } },
   { id: 'act-shortcuts', title: 'Keyboard shortcuts', sub: 'Every key that does something (?)', tag: 'Action', keywords: 'keyboard shortcuts help keys navigation accessibility', run: () => { dispatchEvent(new CustomEvent('arsenal-shortcuts')); } },
+  { id: 'act-news', title: 'What’s new', sub: 'What changed on the site, version by version', tag: 'Action', keywords: 'whats new changes version update changelog release news', run: () => { dispatchEvent(new CustomEvent('arsenal-whats-new')); } },
   { id: 'act-forget', title: 'Clear recent', sub: 'Forget what you opened from here. Favourites stay', tag: 'Action', keywords: 'recent history forget clear', changes: true, keep: true, run: () => { clearRecent(); return 'Cleared'; } },
 ];
 
