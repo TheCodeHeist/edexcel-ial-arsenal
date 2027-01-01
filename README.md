@@ -16,6 +16,7 @@
 <p align="center">
   <a href="https://ial-arsenal.thecodeheist.is-a.dev"><b>🌐 Open the site</b></a> ·
   <a href="#-whats-inside">🧪 What's inside</a> ·
+  <a href="#-revision-courses">🎓 Courses</a> ·
   <a href="#-kernel-your-ai-study-buddy-beta">🤖 Kernel</a> ·
   <a href="#-run-it-yourself">🛠️ Run it</a> ·
   <a href="#-credits--thank-yous">💐 Credits</a> ·
@@ -28,7 +29,7 @@
   <img alt="three.js" src="https://img.shields.io/badge/three.js-3D-000000?style=flat-square&logo=threedotjs&logoColor=white">
   <img alt="Works offline" src="https://img.shields.io/badge/PWA-works%20offline-89b4fa?style=flat-square">
   <img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-a6e3a1?style=flat-square">
-  <img alt="No accounts, no ads, no tracking" src="https://img.shields.io/badge/accounts%20%C2%B7%20ads%20%C2%B7%20paywalls-none-cba6f7?style=flat-square">
+  <img alt="No accounts, no ads, no paywalls" src="https://img.shields.io/badge/accounts%20%C2%B7%20ads%20%C2%B7%20paywalls-none-cba6f7?style=flat-square">
 </p>
 
 ---
@@ -37,11 +38,27 @@
 
 Ever stared at a page of transition-metal colours and thought *"there's no way I'm memorising all that"*? Or read about a cyclotron three times and still couldn't picture it? Same. That's how this place started.
 
-**Edexcel IAL Arsenal** is a hobby project: a growing pile of interactive labs, drills and past-paper tools for Pearson Edexcel International A Level students. You don't just read about a reaction, you *run* it. You don't just learn SUVAT, you fire a cannon off a cliff and watch it happen. Then the past-paper section lets you practise on the real questions, sorted by topic, and **Kernel**, a free AI study buddy, is there when you get stuck.
+**Edexcel IAL Arsenal** is a hobby project: a growing pile of interactive labs, revision courses and past-paper tools for Pearson Edexcel International A Level students. You don't just read about a reaction, you *run* it. You don't just learn SUVAT, you fire a cannon off a cliff and watch it happen. Then the past-paper section lets you practise on the real questions, sorted by topic, and **Kernel**, a free AI study buddy, is there when you get stuck.
 
 Everything runs in your browser. No sign-ups, no ads, no paywalls, no "unlock premium to see the answer". Your scores and theme stay on your own device. Just open it and start learning. ✨
 
 > **Why?** Good revision resources shouldn't depend on where you live or what you can pay. Lots of IAL students study on their own, often with patchy access to labs, tutors or decent materials. If a free website can stand in for some of that, it should exist. So here it is. 💛
+
+### 🚀 New here? Start with one of these
+
+| You want to… | Go to |
+|---|---|
+| Practise real exam questions | [Physics](https://ial-arsenal.thecodeheist.is-a.dev/papers/physics/), [Chemistry](https://ial-arsenal.thecodeheist.is-a.dev/papers/chemistry/), [Biology](https://ial-arsenal.thecodeheist.is-a.dev/papers/biology/) or [Maths](https://ial-arsenal.thecodeheist.is-a.dev/papers/maths/) past papers |
+| Learn or revise a unit from start to finish | [Revision courses](#-revision-courses) |
+| Finally *see* the thing you keep memorising | [The 16 labs](#-whats-inside) |
+| Ask someone at 2 am | [Kernel](#-kernel-your-ai-study-buddy-beta), the **Ask** button on every page |
+
+### 👀 A quick look
+
+| | |
+|:---:|:---:|
+| <img src="assets/readme/home.webp" alt="The home page: Revise by doing, not rereading"><br>**The home page** | <img src="assets/readme/circuit-builder.webp" alt="Circuit Builder: a working series circuit with an ammeter and a voltmeter"><br>**Circuit Builder**, one of 16 labs |
+| <img src="assets/readme/kinetics-lab.webp" alt="Kinetics Lab: the Maxwell–Boltzmann distribution with the activation energy marked"><br>**Kinetics Lab**, with the theory beside it | <img src="assets/readme/courses.webp" alt="The Maths revision courses, one card for each unit"><br>**Revision courses**, unit by unit |
 
 ---
 
@@ -80,13 +97,23 @@ Everything runs in your browser. No sign-ups, no ads, no paywalls, no "unlock pr
 
 Maths is a full subject here: its own page and unit map (P1–P4, FP1–FP3, M1–M3, S1–S3, D1), thousands of past-paper questions, and the formula book in the booklet. More tools will follow.
 
+### 🎓 Revision courses
+
+Free courses for **[Maths](https://ial-arsenal.thecodeheist.is-a.dev/maths/courses/)**, **[Physics](https://ial-arsenal.thecodeheist.is-a.dev/physics/courses/)** and **[Chemistry](https://ial-arsenal.thecodeheist.is-a.dev/chemistry/courses/)**, unit by unit, built around videos by teachers who share them freely on YouTube, with the teacher's name on every course.
+
+- 🎬 **A lesson at a time**: the video, short notes where a topic needs them, then real past-paper questions on exactly that topic.
+- 🧭 **Nothing hidden**: each course shows which spec points it covers, and which it doesn't yet.
+- ✅ **Picks up where you left off**, and ticks lessons off as you finish them.
+- 🏗️ **Build your own** in [Course Studio](https://arsenal-studio.pages.dev), with no coding. Send it in and a maintainer checks it before it goes live.
+
 ### 📚 Past papers
 
 Real Edexcel IAL past papers for **Physics, Chemistry, Biology and Maths** (Pure, Further Pure, Mechanics, Statistics, Decision), about 700 papers from 2019 to June 2026, cut out question by question with their mark schemes. October 2026 questions are up too, ahead of their mark schemes.
 
 - 🗂️ **Browse by paper** or **by topic**: every question tagged to the bit of the spec it tests.
 - ✍️ **Solve on the page**: pick A–D, type, write with a pen or attach a photo of your working. MCQs check themselves, and you can mark the rest yourself against the mark scheme or have Kernel mark it, a question or a whole paper at a time. Answers stay in your browser, with a backup file to move them between devices.
-- 💡 **MCQ explanations** *(rolling out)*: after a check, why the key is right and why your pick isn't, plus Ask Kernel to talk it through.
+- 💡 **MCQ explanations** for Physics, Chemistry and Biology: after a check, why the key is right and why your pick isn't, plus Ask Kernel to talk it through.
+- 🎥 **Worked solutions on video** for many questions, from the teachers who made them.
 - 🔍 **Question bank**: search every checked question of a subject with a simple form, or a small SQL-like query (`unit in (WPH14, WPH15) and year >= 2020 and marks >= 3 order by year desc`). The link holds the search, so you can share it.
 - 📝 **Mock papers**: pick a unit, mark total and topics, and get a mock made of real questions in Pearson's mix, with a timer, marking against the mark schemes and a PDF download. A mock is its own link, so friends can sit the same one.
 - 📊 **Insights**: patterns across a unit's papers, including how often each spec point comes up, which ones haven't appeared lately, questions that have been set before, and how papers are made up.
@@ -95,18 +122,18 @@ Real Edexcel IAL past papers for **Physics, Chemistry, Biology and Maths** (Pure
 
 ### 🤖 Kernel, your AI study buddy *(beta)*
 
-Kernel is a chat helper that lives in the corner of every page. It doesn't just talk, it can actually *use* the site for you:
+Kernel is a chat helper behind the **Ask** button at the top of every page (or press Alt+K). It doesn't just talk, it can actually *use* the site for you:
 
 - 📄 **Explains past-paper questions** with the question and mark scheme in front of it. Answers come with proper maths (KaTeX) and Markdown.
 - 🔎 **Finds things**: papers, topics and labs, then opens them for you. It can build a real mock paper with the site's own builder, or open the formula booklet.
 - 🧪 **Drives the labs**: each lab gives Kernel its own tools while it's open. Ask it to wire a bridge rectifier in Circuit Builder, make a complex on the d-block bench or run a synthesis in Carbon Alchemy, and watch it happen.
-- 💸 **Free, and the site never pays or holds a key.** Kernel runs on your own free [Puter](https://puter.com) account by default, or on your own Google Gemini key if you'd rather. Your key stays in your browser and only ever goes straight to Google. There's no server or database of ours in the middle, and your chat history stays on your device.
+- 💸 **Free, and the site never pays or holds a key.** Kernel runs on your own free [Puter](https://puter.com) account by default, or on your own key for Google Gemini or another AI service if you'd rather. Your key stays in your browser and only ever goes straight to that service. There's no server or database of ours in the middle, and your chat history stays on your device.
 
 It's in beta, so it can get things wrong. Check its working against the mark scheme, just like you would a friend's.
 
 ### 🎨 And the little things
 
-- **Seven colour themes** (Catppuccin, Tokyo Night, Nord, Rosé Pine, Gruvbox, Everforest and our own grayscale **Monochrome**), each with light and dark modes. Pick one once and every tool follows it.
+- **Seven colour themes** (Catppuccin, Tokyo Night, Nord, Rosé Pine, Gruvbox, Everforest and our own grayscale **Monochrome**) and a **High Contrast** one, each with light and dark modes. Pick one once and every tool follows it.
 - **The formula and data booklets** one keypress away (Alt+B), section by section as Pearson prints them: the Physics list, the Chemistry Data Booklet, the full Periodic Table, and the Maths formula book with its statistical tables. Each part says which papers you get it in, and Exam Mode hides everything you won't be given.
 - **A control centre** (Ctrl+K or ⌘K): one box that finds any lab, paper or topic, changes any setting ("dark", "bigger text"), runs commands ("mock p1 45 min", "timer 25", "wph11 jan 2019 q3"), answers sums, unit conversions and molar masses, and passes anything else to Kernel.
 - **Study packs for your own AI**: "Use in your own AI" on any paper, topic or question bank search makes one PDF of the questions and official mark schemes to attach in Claude, ChatGPT or Gemini, and gives you instructions that set the app up as a tutor.
@@ -114,12 +141,13 @@ It's in beta, so it can get things wrong. Check its working against the mark sch
 - **Works offline.** Install it as an app (it's a PWA), and the pages you've visited keep working with no signal.
 - **Revision progress** across every lab, with a backup file you can export and import to move it to another device.
 - **Performance settings** for older phones and laptops: a flat UI mode, 3D quality, bloom and frame-rate controls, and auto-tuning that picks sensible defaults for your device.
+- **Made to be readable**: bigger text, a dyslexia-friendly font, a colour-blind mode, a reading guide, keyboard shortcuts and screen-reader support ([accessibility](https://ial-arsenal.thecodeheist.is-a.dev/accessibility/)).
 - **Edexcel spellings and notation** throughout: sulfur, aluminium, colourless, the works.
 - **Works on your phone**, because let's be honest, that's where most revision happens.
 
 ### 🌱 Coming soon™
 
-More labs (Maths especially), MCQ explanations for every paper with a mark scheme ([#4](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/4)), difficulty ratings on past-paper questions ([#5](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/5)), topic-sorted notes and lectures ([#6](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/6)), and **Biology** tools beyond its past papers, once someone who actually survived it joins in (hint hint 👀).
+More labs (Maths especially), difficulty ratings on past-paper questions ([#5](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/5)), more topic-sorted notes and lectures ([#6](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues/6)), and **Biology** tools beyond its past papers, once someone who actually survived it joins in (hint hint 👀).
 
 ---
 
@@ -148,6 +176,9 @@ The past-paper pipeline (the Python scripts that turn PDFs into the question lib
 
 ## 🗺️ Finding your way around
 
+<details>
+<summary><b>Every folder, and what lives there</b></summary>
+
 | Path | What lives there |
 |---|---|
 | `src/data/` | Tools, subjects, units and palettes. **`tools.ts` lists every tool**, and the cards, subject pages, unit maps and stats all read from it |
@@ -167,7 +198,10 @@ The past-paper pipeline (the Python scripts that turn PDFs into the question lib
 | `pipeline/` | Offline Python tools that build the registry from PDFs |
 | `design-system/` | The original design-system export and brand book (`DESIGN.md`, `PALETTES.md`) |
 
-### ✏️ Adding a new simulation
+</details>
+
+<details>
+<summary><b>✏️ Adding a new simulation</b></summary>
 
 1. Make `src/sims/<name>/` with `data.ts`, an `App.svelte` that renders `SimHeader` + `StatusLine` + its views, and `<name>.css` for its own layout.
 2. Add `src/pages/<subject>/<slug>.astro`:
@@ -184,9 +218,14 @@ The past-paper pipeline (the Python scripts that turn PDFs into the question lib
 
 Reach for `src/components/ui/` and the classes in `sim-blocks.css` before inventing new ones (design book §1.4).
 
-### 🎨 Theming
+</details>
+
+<details>
+<summary><b>🎨 Theming</b></summary>
 
 One theme for the whole site. The palette and mode are saved in `localStorage` as `arsenal-palette` / `arsenal-mode` (JSON strings), and the hub and every simulation read and write the same keys. Every colour is a CSS variable (`var(--accent)` and friends), so please never hard-code a hex.
+
+</details>
 
 ---
 
@@ -194,7 +233,7 @@ One theme for the whole site. The palette and mode are saved in `localStorage` a
 
 This is a student project and it's always happy to have more hands. Some ways to help:
 
-- 🐛 **Spotted a mistake?** A wrong MCQ answer, a dodgy mark scheme crop, wrong topic tags? Press **Suggest a fix** on the question. A short form opens with the paper and question filled in, you send it with one press, a bot checks it, and once a maintainer approves it the fix goes live. No code needed: [here's how it works](https://ial-arsenal.thecodeheist.is-a.dev/contribute/). Accuracy matters a lot here, so every report helps.
+- 🐛 **Spotted a mistake?** A wrong MCQ answer, a dodgy mark scheme crop, wrong topic tags? Press **Suggest a fix** on the question. A short form opens with the paper and question filled in, you send it with one press, a bot checks it, and once a maintainer approves it the fix goes live. No code and no GitHub account needed: [here's how it works](https://ial-arsenal.thecodeheist.is-a.dev/contribute/). Accuracy matters a lot here, so every report helps.
 - 🎥 **Found a video that made a topic click?** Press **Share a video or notes** on its topic page and it can go in that topic's "Learn it" box, credited to its creator (and to you, if you like).
 - ✍️ **Know why an MCQ's answer is right?** After checking an MCQ, press **Explain it for others**. Students who pick the wrong option will see your explanation.
 - 🧬 **Took Biology?** We'd love a co-maintainer for that side. Its past papers are up, but nobody here has taken it, and we'd rather not guess at its tools.
@@ -218,13 +257,18 @@ The past-paper tools simply would not exist without these two:
 
 We collected the papers from their public archives ourselves. They didn't hand them to us, and nothing here means they endorse this project. Every paper page on the site names which archive it came from and links back to it, so please go show them some love. If you run one of these archives and want something credited differently or taken down, [open an issue](https://github.com/TheCodeHeist/edexcel-ial-arsenal/issues) and we'll sort it out quickly.
 
+### 🎓 The teachers in our courses
+
+The courses are built around videos by **[Maths Deity](https://www.youtube.com/@MathsDeity)**, **[A Level Maths Tutorials](https://www.youtube.com/@alevelmathstutorials)**, **[Mr Hassaan's Maths Channel](https://www.youtube.com/@MrHassaansMathsChannel)**, **[Doctor No Does Science](https://www.youtube.com/@doctor_no_)**, **[Science Shorts](https://www.youtube.com/@ScienceShorts)**, **[Physics Online](https://www.youtube.com/@PhysicsOnline)**, **[A2Z Physics](https://www.youtube.com/@physicsA2Z)**, **[Dr Hanaa Assil](https://www.youtube.com/channel/UCJRXXr3FXswyixXsNVFGXsw)**, **[Allery Chemistry](https://www.youtube.com/@AlleryChemistry)** and **[Miss Natalie Chemistry](https://www.youtube.com/@MissNatalieChemistry)**. Their videos play from their own channels, and they don't endorse this project. Please subscribe to the ones who help you. 💛
+
 ### 🧰 Built with
 
 - **[Astro](https://astro.build)** builds the site, **[Svelte 5](https://svelte.dev)** powers every interactive bit, and **[TypeScript](https://www.typescriptlang.org)** keeps it all in check.
-- **[three.js](https://threejs.org)** draws the 3D in Star Lab and Particle Lab.
+- **[three.js](https://threejs.org)** draws the 3D in the Physics and Chemistry labs.
 - **[GeoGebra](https://www.geogebra.org)** powers the 2D and 3D graphing engine in Graph Lab.
 - **[pdf-lib](https://pdf-lib.js.org)** turns your mock papers into downloadable PDFs.
 - **[KaTeX](https://katex.org)**, **[marked](https://marked.js.org)** and **[DOMPurify](https://github.com/cure53/DOMPurify)** render Kernel's answers safely, maths and all.
+- **[MathLive](https://github.com/arnog/mathlive)** is the equation editor for typed answers, **[perfect-freehand](https://github.com/steveruizok/perfect-freehand)** smooths the pen, and **[svelte-sonner](https://svelte-sonner.vercel.app)** shows the small notices.
 - **[Puter.js](https://puter.com)** and **[Google Gemini](https://ai.google.dev)** power Kernel, on the student's own account or key.
 - The past-paper pipeline relies on the Python open-source ecosystem (see [`pipeline/requirements.txt`](pipeline/requirements.txt)), and some topic tagging was drafted with help from AI models.
 
@@ -232,12 +276,12 @@ We collected the papers from their public archives ourselves. They didn't hand t
 
 - **A few small Pearson Edexcel-style touches** appear here and there, so things feel familiar to IAL students. Those styles are Pearson's, and we don't own or claim them in any way.
 - **Palettes** are adapted from much-loved community colour schemes: **[Catppuccin](https://catppuccin.com)**, **[Tokyo Night](https://github.com/folke/tokyonight.nvim)**, **[Nord](https://www.nordtheme.com)**, **[Rosé Pine](https://rosepinetheme.com)**, **[Gruvbox](https://github.com/morhetz/gruvbox)** and **[Everforest](https://github.com/sainnhe/everforest)**, and mapped onto our own colour tokens. Huge thanks to their creators and communities.
-- **Typefaces** are **[Geist](https://vercel.com/font)**, **[PT Serif](https://fonts.google.com/specimen/PT+Serif)** and **[JetBrains Mono](https://www.jetbrains.com/lp/mono/)**, all open-licence fonts served by [Google Fonts](https://fonts.google.com).
+- **Typefaces** are **[Geist](https://vercel.com/font)**, **[PT Serif](https://fonts.google.com/specimen/PT+Serif)** and **[JetBrains Mono](https://www.jetbrains.com/lp/mono/)**, all open-licence fonts, with **Atkinson Hyperlegible** for the dyslexia-friendly setting. The site serves them itself, so no font company sees your visit.
 - **Badges** in this README come from [Shields.io](https://shields.io).
 
 ### ☁️ Hosting
 
-- The site is hosted on **[Vercel](https://vercel.com)**, and the past-paper images are served by **[GitHub Pages](https://pages.github.com)**.
+- The site is hosted on **[Vercel](https://vercel.com)**, whose analytics count page visits without third-party cookies, and the past-paper images are served by **[GitHub Pages](https://pages.github.com)**.
 - The domain comes from **[is-a.dev](https://is-a.dev)**, which gives developers free subdomains.
 
 ### ⚠️ Not affiliated. Please read!
