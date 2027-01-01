@@ -54,7 +54,7 @@
     clearAllProgress();
     confirmClear = false;
     refresh();
-    notice = 'Progress cleared (theme, performance & accessibility settings kept).';
+    notice = 'Progress cleared (your exams and your theme, performance & accessibility settings kept).';
   }
 
   onMount(() => {

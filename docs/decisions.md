@@ -46,6 +46,11 @@ usually after the alternative was tried. Add a short entry when you make a new d
   the page must not put answer boxes on every paper opened afterwards.
 - **The docked booklet stays open from page to page** in the same tab, at the same section and place. Each page has its
   own copy of the panel, so the last one leaves a note in sessionStorage for the next.
+- **The exam tracker shows no start times of its own** (2027-01-01). Pearson sets them country by country, they differ
+  between January, summer and October, and a school may start up to 30 minutes either side, so a time from us would be
+  wrong for someone. Students can type in the ones their school gave them. Dates are plain calendar days and are never
+  converted between time zones. What a student picks stays in `arsenal-exams` in their browser, and "Clear progress"
+  leaves it alone.
 - **The booklet stands in for the paper ones** (owner, 2026-12-31): the same sections in the same order, with the printed
   page numbers, copied from Pearson's own PDFs. What a paper comes with was read off the specifications and the papers
   themselves: Physics prints its list in every paper, up to that paper's unit; the Chemistry Data Booklet comes with Units
