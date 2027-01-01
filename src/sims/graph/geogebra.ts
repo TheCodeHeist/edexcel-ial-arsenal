@@ -988,11 +988,16 @@ export class GeoGebraEngine implements GraphEngine {
             return { ...pt, kind };
           });
 
-          // Asymptotes
+          // Asymptotes. GeoGebra gives a straight line as its own asymptote, so a line (degree 1) or a constant
+          // (degree 0) is left without any. Degree is undefined for anything that isn't a polynomial.
           const asymptotes: string[] = [];
+          const degLbl = `${SCRATCH_PREFIX}deg`;
+          scratch.push(degLbl);
+          const straight = evalScratch(`${degLbl} = Degree(${lbl})`).length > 0 && this.api!.isDefined(degLbl) && this.api!.getValue(degLbl) <= 1;
+          this.deleteLabels(scratch);
           const asymLbl = `${SCRATCH_PREFIX}asym`;
           scratch.push(asymLbl);
-          if (evalScratch(`${asymLbl} = Asymptote(${lbl})`).length && this.api!.isDefined(asymLbl)) {
+          if (!straight && evalScratch(`${asymLbl} = Asymptote(${lbl})`).length && this.api!.isDefined(asymLbl)) {
             const vs = this.api!.getValueString(asymLbl).replace(/^[^=]*=\s*/, '').trim();
             const inner = vs.replace(/^\{|\}$/g, '').trim();
             if (inner) {

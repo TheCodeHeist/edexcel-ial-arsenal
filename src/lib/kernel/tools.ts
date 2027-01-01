@@ -44,6 +44,16 @@ const str = (v: unknown) => (typeof v === 'string' ? v.trim() : typeof v === 'nu
 const words = (s: string) => s.toLowerCase().normalize('NFKD').replace(/[^a-z0-9.]+/g, ' ').split(' ').filter((w) => w.length > 1);
 /** a query word matches a word in the text: the same, or one a form of the other (quadratic/quadratics, integrate/integration) */
 const hit = (q: string, h: string) => h === q || (Math.min(q.length, h.length) >= 4 && (h.startsWith(q) || q.startsWith(h) || h.slice(0, 6) === q.slice(0, 6)));
+/** the same word, or its plural: moments is moment, but not momentum */
+const same = (q: string, h: string) => h === q || [`${q}s`, `${q}es`].includes(h) || [`${h}s`, `${h}es`].includes(q);
+/** How well a spec point fits the words of a query. A word counts most in the point's short name, and the word itself
+    counts more than one only like it: hit() takes moments and momentum for forms of one word, so without that
+    "moments" found momentum first. */
+function topicScore(q: string[], t: Index['topics'][number]): number {
+  const short = words(t.short), rest = words(`${t.text} ${t.group}`);
+  return q.reduce((n, w) => n + (short.some((h) => same(w, h)) ? 3 : short.some((h) => hit(w, h)) ? 2
+    : rest.some((h) => same(w, h)) ? 1 : rest.some((h) => hit(w, h)) ? 0.5 : 0), 0);
+}
 const MONTH: Record<string, string> = { jan: 'January', january: 'January', jun: 'June', june: 'June', may: 'June', oct: 'October', october: 'October', nov: 'October' };
 /* words that say nothing about which question is meant */
 const STOP = new Set('the and for with from that this are was were is in on of to an it its by as at be or question questions paper about which what one student'.split(' '));
@@ -269,11 +279,7 @@ export const TOOLS: Tool[] = [
       const subject = str(a.subject).toLowerCase();
       const scored = idx.topics
         .filter((t) => !subject || t.subject === subject)
-        .map((t) => {
-          const hay = words(`${t.short} ${t.text} ${t.group}`), short = words(t.short);
-          const score = q.reduce((n, w) => n + (short.some((h) => hit(w, h)) ? 3 : hay.some((h) => hit(w, h)) ? 1 : 0), 0);
-          return { t, score };
-        })
+        .map((t) => ({ t, score: topicScore(q, t) }))
         .filter((x) => x.score > 0)
         .sort((x, y) => y.score - x.score || y.t.parts - x.t.parts)
         .slice(0, 6);
@@ -301,12 +307,16 @@ export const TOOLS: Tool[] = [
       const subject = str(a.subject).toLowerCase();
       const ids = new Set((Array.isArray(a.spec_points) ? a.spec_points : str(a.spec_points).split(/[\s,/]+/)).map(str).filter(Boolean));
       const q = words(str(a.query));
-      // words pick the spec points they match, so "moments" finds resources tagged with the moments point
+      // words pick the spec points they match, so "moments" finds resources tagged with the moments point; what is on
+      // a point with the very words comes before what is on one with words only like them (momentum)
+      const sure = new Set<string>();
       if (!ids.size && q.length) {
         for (const t of idx.topics) {
           if (subject && t.subject !== subject) continue;
           const hay = words(`${t.short} ${t.text}`);
-          if (q.filter((w) => hay.some((h) => hit(w, h))).length >= Math.min(2, q.length)) ids.add(t.id);
+          const fits = (like: typeof hit) => q.filter((w) => hay.some((h) => like(w, h))).length >= Math.min(2, q.length);
+          if (fits(hit)) ids.add(t.id);
+          if (fits(same)) sure.add(t.id).add(t.unit);
         }
       }
       // a guide for a point's whole unit helps with that point too: resources tagged with a unit code count
@@ -314,6 +324,7 @@ export const TOOLS: Tool[] = [
       const name = (sub: string, id: string) => idx.topics.find((t) => t.subject === sub && t.id === id);
       const found = (idx.resources ?? [])
         .filter((r) => (!subject || r.subject === subject) && (ids.size ? r.points.some((p) => ids.has(p)) : q.some((w) => words(`${r.title} ${r.why}`).some((h) => hit(w, h)))))
+        .sort((x, y) => Number(y.points.some((p) => sure.has(p))) - Number(x.points.some((p) => sure.has(p))))
         .slice(0, 8);
       host.note(`Looked for videos and notes${ids.size ? ` · spec ${[...ids].slice(0, 4).join(', ')}` : a.query ? `: “${str(a.query)}”` : ''}`);
       const pages = (subject ? [subject] : ['physics', 'chemistry', 'biology', 'maths']).map((x) => `/papers/${x}/resources/`).join(', ');
@@ -389,9 +400,8 @@ export const TOOLS: Tool[] = [
         const exact = own.find((x) => x.id === t);
         if (exact) { topics.push(exact.id); continue; }
         const w = words(t);
-        const score = (x: (typeof own)[number]) => w.reduce((n, q) => n + (words(x.short).some((h) => hit(q, h)) ? 3 : words(`${x.text} ${x.group}`).some((h) => hit(q, h)) ? 1 : 0), 0);
         // the chosen unit's own topics first; other units' only if none of its own match
-        const rank = (list: typeof own) => list.map((x) => ({ x, score: score(x) })).filter((m) => m.score >= 1).sort((p, q) => q.score - p.score)[0];
+        const rank = (list: typeof own) => list.map((x) => ({ x, score: topicScore(w, x) })).filter((m) => m.score > 0).sort((p, q) => q.score - p.score)[0];
         const best = rank(own.filter((x) => x.unit === unit.code)) ?? rank(own);
         if (best) topics.push(best.x.id); else unmatched.push(t);
       }
@@ -432,7 +442,7 @@ export const TOOLS: Tool[] = [
       const unit = idx.units.find((u) => u.code === codes[0])!;
       const said = str(a.topic), w = words(said);
       const own = idx.topics.filter((t) => t.subject === unit.subject && t.unit === unit.code);
-      const scored = own.map((t) => ({ t, n: w.reduce((n, q) => n + (words(t.short).some((h) => hit(q, h)) ? 3 : words(`${t.text} ${t.group}`).some((h) => hit(q, h)) ? 1 : 0), 0) })).filter((x) => x.n > 0);
+      const scored = own.map((t) => ({ t, n: topicScore(w, t) })).filter((x) => x.n > 0);
       const top = Math.max(0, ...scored.map((x) => x.n));
       const exact = own.filter((t) => t.id === said);
       const topics = exact.length ? exact : scored.filter((x) => x.n === top).map((x) => x.t);
