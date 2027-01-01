@@ -40,7 +40,7 @@ export function onScreen(): OnScreen | null {
 }
 
 /** Whether the formula booklet is showing. Its pop-up leaves an empty .db-modal box in every page while it's closed (the
-    Dialog keeps its <dialog>, and only fills it when it opens), so finding the box isn't enough: the dialog has to be
+    Dialog stays in the page, and is only filled when it opens), so finding the box isn't enough: the dialog has to be
     open. Docked beside the page it isn't a dialog, and .db-tucked means it has been hidden. */
 export const bookletOpen = (root: ParentNode = document) => !!root.querySelector('dialog[open] .db-modal, .db-dock:not(.db-tucked)');
 
