@@ -15,8 +15,9 @@ To add a version, copy a whole section, paste it above the newest one and change
 Only list what students will notice. The build checks this file and says which line is wrong.
 -->
 
-## 2.1 | 2027-01-02 | Your exam booklets, now complete
+## 2.1 | 2027-01-02 | Exam countdowns, and complete booklets
 
+- New: **Exam date tracker.** Pick your papers on the [home page](/) and count the days to each one.
 - New: **Exam Mode** in the booklet. Choose your paper and only what you're given in that exam stays.
 - New: **All 111 elements** in the periodic table, laid out as Pearson prints it.
 - New: **The whole Chemistry Data Booklet**, with infrared, NMR and electrode potentials.
