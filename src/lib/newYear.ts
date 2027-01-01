@@ -1,7 +1,7 @@
 /* Wishes students a happy New Year, once in each browser, from 1 to 7 January 2027 by their own clock, with the manners
    in greet.ts. The window and its drawing are only downloaded when it's about to open.
-   After 7 January this does nothing and can be deleted, with src/components/news/NewYear.svelte, its drawings, and
-   whatsNew's look at newYearDue(). */
+   After 7 January this does nothing and can be deleted, with src/components/news/NewYear.svelte, its
+   Fireworks.svelte and drawings, and whatsNew's look at newYearDue(). */
 import { busy, greeted, quietPage, setGreeted, settled, GONE_AFTER } from './greet';
 import { isPhone } from './surface';
 import { store } from './util';
