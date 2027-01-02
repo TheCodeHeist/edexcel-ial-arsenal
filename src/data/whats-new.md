@@ -28,6 +28,7 @@ Only list what students will notice. The build checks this file and says which l
 - New: **What's New**, this window. Open it again from Settings, the foot of any page or the search box.
 - New (phones): **Your own bottom bar.** Choose its buttons in Settings, under “Edit bottom navigation bar”.
 - Better: **The Physics formula list** now has every formula, unit by unit.
+- Fixed: **Sharing notes** takes a whole Chemistry topic at once, even one split into parts like 3A to 3D.
 - Fixed: **Searching for “moments”** finds moments first, not momentum. Mocks and quizzes pick the right topic too.
 - Fixed: **Graph Lab** no longer gives a straight line an asymptote.
 - Fixed (phones): **Lab panels** stay on the screen when the keyboard opens.

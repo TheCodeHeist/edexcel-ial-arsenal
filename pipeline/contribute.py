@@ -235,8 +235,10 @@ def find_part(paper, text, whole_question_ok=False):
 
 
 def topic_index(subject):
+    """Each spec point by its id, with the topic it's in. Chemistry prints some topics in lettered parts (3A to 3D), but
+    students share notes on the whole of Topic 3, so the letter is dropped. Practical sections (U3.A) stay apart."""
     data = json.loads((REG / subject / "topics.json").read_text())
-    return {p["id"]: {**p, "group": f"{u['code']} {g['id']}"} for u in data["units"] for g in u["groups"]
+    return {p["id"]: {**p, "group": f"{u['code']} {re.sub(r'(?<=[0-9])[A-Z]$', '', g['id'])}"} for u in data["units"] for g in u["groups"]
             for p in g["points"]}
 
 
