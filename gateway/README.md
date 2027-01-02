@@ -28,7 +28,7 @@ The form shares its checking code with the Worker, so after changing `src/lib/co
 
 ```sh
 cd gateway
-pnpm install --ignore-workspace
+pnpm install
 pnpm run check
 pnpm test        # runs the Worker in Cloudflare's runtime on your computer, with a pretend GitHub
 ```
