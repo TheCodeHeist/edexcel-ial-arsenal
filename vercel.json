@@ -1,12 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
-    {"source": "/next/:subject(physics|chemistry|biology|maths)/papers/:rest(.*)", "destination": "/papers/:subject/:rest", "permanent": false},
-    {"source": "/next/:subject(physics|chemistry|biology|maths)/papers", "destination": "/papers/:subject/", "permanent": false},
-    {"source": "/next/:subject(physics|chemistry|biology|maths)/:view(topics|mock|bank|insights|resources)/:rest(.*)", "destination": "/papers/:subject/:view/:rest", "permanent": false},
-    {"source": "/next/:subject(physics|chemistry|biology|maths)/:view(topics|mock|bank|insights|resources)", "destination": "/papers/:subject/:view/", "permanent": false},
-    {"source": "/next/:rest([a-zA-Z0-9].*|)", "destination": "/:rest", "permanent": false},
-    {"source": "/next", "destination": "/", "permanent": false}
+    {"source": "/next/:subject(physics|chemistry|biology|maths)/papers/:rest(.*)", "destination": "/papers/:subject/:rest", "permanent": true},
+    {"source": "/next/:subject(physics|chemistry|biology|maths)/papers", "destination": "/papers/:subject/", "permanent": true},
+    {"source": "/next/:subject(physics|chemistry|biology|maths)/:view(topics|mock|bank|insights|resources)/:rest(.*)", "destination": "/papers/:subject/:view/:rest", "permanent": true},
+    {"source": "/next/:subject(physics|chemistry|biology|maths)/:view(topics|mock|bank|insights|resources)", "destination": "/papers/:subject/:view/", "permanent": true},
+    {"source": "/next/:rest([a-zA-Z0-9].*|)", "destination": "/:rest", "permanent": true},
+    {"source": "/next", "destination": "/", "permanent": true}
   ],
   "headers": [
     {
