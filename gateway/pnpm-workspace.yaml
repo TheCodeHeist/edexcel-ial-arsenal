@@ -1,0 +1,5 @@
+# Security fixes for packages that other packages bring in, at versions Dependabot can't move by itself. Remove a line
+# once the package named in its comment asks for a fixed version.
+overrides:
+  # miniflare (the Worker's local test runtime) asks for exactly ws 8.23.1.
+  miniflare>ws: ^8.23.4
