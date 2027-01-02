@@ -126,6 +126,11 @@ before any other work. Dependabot opens security-fix PRs as soon as a fix is out
 monthly (`.github/dependabot.yml`). Check those PRs' Vercel preview before merging: a package update can break a
 lab without failing the build.
 
+When a Dependabot run fails with `security_update_not_possible`, another package is holding the unsafe version back.
+The fix is an override in a `pnpm-workspace.yaml` beside that `package.json` (see `gateway/pnpm-workspace.yaml`), not
+in `package.json` itself, because newer pnpm versions, Dependabot's included, don't read overrides there. Each one says
+which package it is waiting for. Take it out when that package catches up.
+
 ### WebMCP origin trial
 
 Until Chrome and Edge turn WebMCP on for everyone, a visitor's browser offers our tools to its AI only if the visitor

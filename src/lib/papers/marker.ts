@@ -8,6 +8,7 @@
 import { ask, getAI, type AIError } from '../ai';
 import { inkPicture } from './ink';
 import { photoBlob } from './photo';
+import { parseTexJson } from './texJson';
 import { forKernel } from './typedMath';
 import { answered, parts, setResult, solve, whenOnline, type Answer, type PartInfo } from './solve.svelte';
 
@@ -116,13 +117,14 @@ export async function markQuestion(items: MarkItem[], signal?: AbortSignal, onSt
   return read(reply, items, noMs);
 }
 
-/** Pulls the marks out of Kernel's reply; tolerant of code fences, chatter and a model that skipped the JSON. */
+/** Pulls the marks out of Kernel's reply; tolerant of code fences, chatter, LaTeX whose backslashes weren't
+    doubled (texJson.ts) and a model that skipped the JSON. */
 function read(reply: string, items: MarkItem[], noMs: boolean): PartMark[] {
   let parsed: { label?: string; marks?: unknown; feedback?: unknown }[] = [];
   const a = reply.indexOf('{'), b = reply.lastIndexOf('}');
   if (a >= 0 && b > a) {
     try {
-      const j = JSON.parse(reply.slice(a, b + 1)) as { parts?: unknown };
+      const j = parseTexJson(reply.slice(a, b + 1)) as { parts?: unknown };
       if (Array.isArray(j.parts)) parsed = j.parts as typeof parsed;
       else if (j && typeof j === 'object' && 'marks' in j) parsed = [j as (typeof parsed)[number]];
     } catch { /* fall through */ }

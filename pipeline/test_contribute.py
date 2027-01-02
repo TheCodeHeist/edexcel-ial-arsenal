@@ -171,6 +171,14 @@ def test_resource():
     for pts in [", ".join(p["id"] for p in topic), f"{first}-{last}", f"{first} \u2013 {last}"]:
         c = contribute.check("resource", body({**pdf, "Link": "https://example.org/topic.pdf", "Spec points": pts}))
         assert c["ok"] and c["comment"].count("`") >= 2 * len(topic), (pts, c)
+    # a Chemistry topic printed in lettered parts (3A to 3D) is still one topic; two topics, or practical sections, aren't
+    (tmp / "registry/chemistry").mkdir()
+    shutil.copy(REAL / "registry/chemistry/topics.json", tmp / "registry/chemistry/topics.json")
+    chem = {**pdf, "Subject": "Chemistry", "Link": "https://example.org/chemistry.pdf"}
+    for pts in ("3.1-3.22", "4.1-4.18", "3.1, 3.4-3.6, 3.8-3.22"):
+        assert contribute.check("resource", body({**chem, "Spec points": pts}))["ok"], pts
+    for pts in ("3.20-4.5", "3.1-4.18", "U3.1-U3.7"):
+        assert "at most 6" in contribute.check("resource", body({**chem, "Spec points": pts}))["comment"], pts
     others = [p["id"] for p in topic[:6]] + ["WPH14"]
     assert "at most 6" in contribute.check("resource", body({**pdf, "Spec points": ", ".join(others)}))["comment"]
     assert not contribute.check("resource", body({**pdf, "Spec points": f"{last}-{first}"}))["ok"]   # backwards

@@ -3,7 +3,7 @@
 import type { APIRoute } from 'astro';
 import { PAPER_SUBJECTS } from '../../data/paperSubjects';
 import { hasMarkScheme, isPublished, papersFor, seriesName, topicList } from '../../lib/papers/registry';
-import type { SubjectData, SuggestPart } from '../../lib/suggestionData';
+import { wholeTopics, type SubjectData, type SuggestPart } from '../../lib/suggestionData';
 
 export const getStaticPaths = () => PAPER_SUBJECTS.map((s) => ({ params: { subject: s.id } }));
 
@@ -16,7 +16,7 @@ export const GET: APIRoute = ({ params }) => {
       questions: p.questions.filter(isPublished).map((q) => [q.number,
         q.parts.map((x): SuggestPart => (x.kind === 'mcq' ? [x.label, x.answer ?? ''] : [x.label]))]),
     })),
-    groups: (topicList(s.id)?.units ?? []).flatMap((u) => u.groups.map((g) => ({ unit: u.code, points: g.points.map((p) => p.id) }))),
+    groups: wholeTopics(topicList(s.id)?.units ?? []),
   };
   return new Response(JSON.stringify(data), { headers: { 'Content-Type': 'application/json' } });
 };

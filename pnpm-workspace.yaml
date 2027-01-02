@@ -1,0 +1,5 @@
+# Security fixes for packages that other packages bring in, at versions Dependabot can't move by itself. Remove a line
+# once the package named in its comment asks for a fixed version.
+overrides:
+  # svgo (part of Astro's build) -> css-select 6 still asks for domutils 3, which has no fixed version.
+  css-select@6>domutils: ^4.1.0

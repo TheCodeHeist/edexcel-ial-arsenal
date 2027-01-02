@@ -16,6 +16,12 @@ for (const [subject, name] of Object.entries({ physics: 'Physics', chemistry: 'C
     data.groups.reduce((a, g) => (g.points.length > a.length ? g.points : a), []).join(','), '', ',', '999', 'W1', `${all[3]}-${all[0]}`, `${all[0]}-`])
     for (const units of [true, false]) cases.push({ subject, text, units, problem: pointsProblem(data, name, text, units) });
 }
+// Chemistry prints some topics in lettered parts (3A to 3D): notes on all of Topic 3 are fine, on two topics aren't.
+for (const [text, ok] of [['3.1-3.22', true], ['4.1-4.18', true], ['3.1, 3.4-3.6, 3.8-3.22', true], ['3.20-4.5', false], ['U3.1-U3.7', false]]) {
+  const problem = pointsProblem(list('chemistry'), 'Chemistry', text, true);
+  assert.equal(!problem, ok, `${text}: ${problem}`);
+  cases.push({ subject: 'chemistry', text, units: true, problem });
+}
 const bot = JSON.parse(execFileSync('python3', ['-c', `
 import json, sys
 sys.path.insert(0, "pipeline")
