@@ -28,6 +28,19 @@ export const loadResources = () => load<SuggestResource[]>('resources');
 export const subjectNow = (subject: string) => ready.get(subject) as SubjectData | undefined;
 export const resourcesNow = () => ready.get('resources') as SuggestResource[] | undefined;
 
+/** The spec points topic by topic, for `groups` above. Chemistry prints some topics in lettered parts (3A to 3D), but
+    students share notes on the whole of Topic 3, so those parts are joined (topic_index in contribute.py). Practical
+    sections (U3.A) stay apart. */
+export function wholeTopics(units: { code: string; groups: { id: string; points: { id: string }[] }[] }[]): SubjectData['groups'] {
+  const topics = new Map<string, SubjectData['groups'][number]>();
+  for (const u of units) for (const g of u.groups) {
+    const key = `${u.code} ${g.id.replace(/(?<=\d)[A-Z]$/, '')}`;
+    if (!topics.has(key)) topics.set(key, { unit: u.code, points: [] });
+    topics.get(key)!.points.push(...g.points.map((p) => p.id));
+  }
+  return [...topics.values()];
+}
+
 /** How this subject writes its spec points: 1–22 in Physics, 1.1–1.12 in Chemistry, P1.1.1–P1.1.12 in Maths. */
 export function pointsExample(data: SubjectData) {
   const { unit, points } = data.groups[0];
